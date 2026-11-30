@@ -1,7 +1,7 @@
 # Harness overlay for the review agent.
-# Base harness: fullsend-ai/agents v0.57.0 (41f89529).
+# Base harness: fullsend-ai/agents v0.57.1 (ea29de9b).
 # Per-key merge: unset keys inherit from the base harness (ADR 0045/0055).
-base: https://raw.githubusercontent.com/fullsend-ai/agents/41f89529863ea6c26e804a348f56953423d294a3/harness/review.yaml#sha256=6d6e0941f5ce10edb1b5d104a896c2c871a3ca08259577ae2faf6f8932ff80aa
+base: https://raw.githubusercontent.com/fullsend-ai/agents/ea29de9bb8b1729b04c0597b48a5c7aae62deb71/harness/review.yaml#sha256=c31ab2ff59b288ad1b8e3755751549c00c1606649cdb239bbbe5df58ba6f3112
 
 forge:
   github:
