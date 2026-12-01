@@ -101,7 +101,9 @@ $pf-page-v6--height-breakpoint-map: build-breakpoint-map("base", "sm", "md", "lg
   --#{$page}__sidebar-header--BorderBlockEndColor: var(--pf-t--global--border--color--default);
   --#{$page}__sidebar-header--PaddingBlockStart: var(--pf-t--global--spacer--sm);
   --#{$page}__sidebar-header--PaddingBlockEnd: var(--pf-t--global--spacer--md);
-  --#{$page}__sidebar-title--PaddingInlineStart: var(--pf-t--global--spacer--lg);
+  --#{$page}__sidebar-header--MarginInlineStart: var(--pf-t--global--spacer--inset--page-chrome);
+  --#{$page}__sidebar-header--MarginInlineEnd: calc(var(--pf-t--global--spacer--inset--page-chrome) / 2);
+  --#{$page}__sidebar-title--PaddingInlineStart: 0;
   --#{$page}__sidebar-title--FontSize: var(--pf-t--global--font--size--heading--xs);
   --#{$page}__sidebar-title--LineHeight: var(--pf-t--global--font--line-height--heading);
   --#{$page}__sidebar-title--FontFamily: var(--pf-t--global--font--family--heading);
@@ -646,6 +648,8 @@ $pf-page-v6--height-breakpoint-map: build-breakpoint-map("base", "sm", "md", "lg
 .#{$page}__sidebar-header {
   padding-block-start: var(--#{$page}__sidebar-header--PaddingBlockStart);
   padding-block-end: var(--#{$page}__sidebar-header--PaddingBlockEnd);
+  margin-inline-start: var(--#{$page}__sidebar-header--MarginInlineStart);
+  margin-inline-end: var(--#{$page}__sidebar-header--MarginInlineEnd);
   border-block-end: var(--#{$page}__sidebar-header--BorderBlockEndWidth) solid var(--#{$page}__sidebar-header--BorderBlockEndColor);
 }
 
