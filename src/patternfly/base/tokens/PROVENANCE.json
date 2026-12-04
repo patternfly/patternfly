@@ -1,0 +1,36 @@
+{
+  "generatedBy": "scripts/sync-felt-tokens.mjs",
+  "source": {
+    "package": "felt-design-tokens",
+    "version": "1.0.0",
+    "gitSha": "ea171452a01f",
+    "dist": "../design-tokens/dist/css"
+  },
+  "files": {
+    "global.scss": {
+      "source": "dist/css/global.css",
+      "sourceSha256": "c9f10e44c94fd0c8e962fe19aab18cffcdd3d3bc61bcbd655e7cdff98bf532f0",
+      "outputSha256": "23d185f8b04e8c25719d89cb97c476948fed537c9ae566ceafc045eac8d8847e"
+    },
+    "glass.scss": {
+      "source": "dist/css/modes/glass.css",
+      "sourceSha256": "62c34e755843c0a20a3a6152f4753d8302613faf704d45523518a15e796475db",
+      "outputSha256": "91a8467746c100b4c3441f9d05b16d9227885c74ff36d13c7916b0bfef899723"
+    },
+    "high-contrast.scss": {
+      "source": "dist/css/modes/high-contrast.css",
+      "sourceSha256": "e538cce1286bf6e3477da0ad8fc769df7127a20ac2353d3423e95d2d44f82e30",
+      "outputSha256": "51dcd11117604e3a5cb1889b48383e2b0a4f10cdb1195a571cbb485a50f44aae"
+    },
+    "compact.scss": {
+      "source": "dist/css/density/compact.css",
+      "sourceSha256": "acf707d7138ff31184237fec8a627bdd5770e4076da5baa96f44f9dbc589f900",
+      "outputSha256": "a889468bb8a1d8ccac66118126e47d5c3b71ab885b639f6ff4febd75c48fc17c"
+    },
+    "spacious.scss": {
+      "source": "dist/css/density/spacious.css",
+      "sourceSha256": "275572f3e6ccafa3c9b374f023cf66337117361ad8d6d83852efe6204cd74f11",
+      "outputSha256": "92bb81ef3e1b82dee4a14da78880ce228612fc53868e6a13b8fefe705e4fbcc2"
+    }
+  }
+}

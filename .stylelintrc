@@ -11,6 +11,11 @@
   "ignoreFiles": [
     "./src/patternfly/assets/fontawesome/*.scss",
     "./src/patternfly/assets/pficon/*.scss",
+    "./src/patternfly/base/tokens/global.scss",
+    "./src/patternfly/base/tokens/glass.scss",
+    "./src/patternfly/base/tokens/high-contrast.scss",
+    "./src/patternfly/base/tokens/compact.scss",
+    "./src/patternfly/base/tokens/spacious.scss",
     "./scripts/template/**/*.scss",
     "./scripts/gulp/*.scss"
   ],
@@ -48,7 +53,7 @@
         }
       }
     ],
-    "custom-property-pattern": "^pf-(v[56]|t-)-(color|global|chart|[lcud])-.+$",
+    "custom-property-pattern": "^(pf-(v[56]|t-)-(color|global|chart|[lcud])-|felt-(color|space|border|glyph|font|icon|opacity|effect|layout|motion|easing|text|duration)-).+$",
     "declaration-block-no-redundant-longhand-properties": null,
     "declaration-no-important": true,
     "declaration-property-value-disallowed-list": {

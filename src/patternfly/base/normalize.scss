@@ -139,11 +139,11 @@
   }
 
   :where(:root) {
-    color-scheme: light;
+    color-scheme: light dark;
   }
 
   :where(.pf-v6-theme-dark) {
-    color-scheme: dark;
+    color-scheme: dark; // remove once Felt is fully adopted
   }
   // stylelint-enable selector-max-type
 }
