@@ -1,914 +1,769 @@
 @use '../../sass-utilities' as *;
 
-@include pf-root($button) {
-  --#{$button}--Display: inline-flex;
-  --#{$button}--AlignItems: baseline;
-  --#{$button}--JustifyContent: center;
-  --#{$button}--Gap: var(--pf-t--global--spacer--gap--text-to-element--default);
-  --#{$button}--MinWidth: calc(1lh + var(--#{$button}--PaddingBlockStart) + var(--#{$button}--PaddingBlockEnd));
-  --#{$button}--PaddingBlockStart: var(--pf-t--global--spacer--control--vertical--default);
-  --#{$button}--PaddingInlineEnd: var(--pf-t--global--spacer--action--horizontal--default);
-  --#{$button}--PaddingBlockEnd: var(--pf-t--global--spacer--control--vertical--default);
-  --#{$button}--PaddingInlineStart: var(--pf-t--global--spacer--action--horizontal--default);
-  --#{$button}--Color: var(--pf-t--global--text--color--regular);
-  --#{$button}--LineHeight: var(--pf-t--global--font--line-height--body);
-  --#{$button}--FontWeight: var(--pf-t--global--font--weight--body--default);
-  --#{$button}--FontSize: var(--pf-t--global--font--size--body--default);
-  --#{$button}--BackgroundColor: transparent;
-  --#{$button}--Background--click: radial-gradient(circle, transparent 1%, color-mix(in srgb, currentcolor 15%, transparent) 2%) center/15000% 15000%;
-  --#{$button}--BorderColor: transparent;
-  --#{$button}--BorderWidth: var(--pf-t--global--border--width--action--default);
-  --#{$button}--BorderRadius: var(--pf-t--global--border--radius--pill);
-  --#{$button}--TextDecorationLine: none;
-  --#{$button}--TextDecorationStyle: none;
-  --#{$button}--TextDecorationColor: currentcolor;
-  --#{$button}--TransitionDelay: 0s;
-  --#{$button}--TransitionDuration: var(--pf-t--global--motion--duration--fade--default);
-  --#{$button}--TransitionTimingFunction: var(--pf-t--global--motion--timing-function--accelerate);
-  --#{$button}--TransitionProperty: color, background, border-color;
-  --#{$button}--ScaleX: 1;
-  --#{$button}--ScaleY: 1;
-  --#{$button}--border--offset: 0;
+@layer pf.base, pf.variant, pf.sizing, pf.context, pf.disabled;
 
-  // Hover
-  --#{$button}--hover--BackgroundColor: transparent;
-  --#{$button}--hover--BorderColor: transparent;
-  --#{$button}--hover--BorderWidth: var(--pf-t--global--border--width--action--hover);
-  --#{$button}--hover--TextDecorationLine: none;
-  --#{$button}--hover--TextDecorationStyle: none;
-  --#{$button}--hover--TextDecorationColor: currentcolor;
-  --#{$button}--hover--TextUnderlineOffset: var(--pf-t--global--text-decoration--offset--hover);
-  --#{$button}--hover--ScaleX: 1;
-  --#{$button}--hover--ScaleY: 1;
+// State selectors
+$felt-button-hover: ":is(:hover, :focus)";
+$felt-button-clicked: ":is(:active, .#{$button}--clicked)";
+$felt-button-disabled: ":is(:disabled, .#{$button}--disabled, .#{$button}--aria-disabled)";
 
-  // Clicked
-  --#{$button}--m-clicked--BackgroundColor: transparent;
-  --#{$button}--m-clicked--BorderColor: transparent;
-  --#{$button}--m-clicked--BorderWidth: var(--pf-t--global--border--width--action--clicked);
-  --#{$button}--m-clicked--TextDecorationLine: none;
-  --#{$button}--m-clicked--TextDecorationStyle: none;
-  --#{$button}--m-clicked--TextDecorationColor: currentcolor;
-  --#{$button}--m-clicked--TextUnderlineOffset: var(--pf-t--global--text-decoration--offset--default);
+//// Tokens — base
+@layer pf.base {
+  @include pf-root($button) {
+    --#{$button}--FontSize: var(--pf-t--global--font--size--body--default);
+    --#{$button}--FontWeight: var(--pf-t--global--font--weight--body--default);
+    --#{$button}--MinWidth: calc(1lh + var(--_#{$button}--PaddingBlockStart, var(--pf-t--global--spacer--control--vertical--default)) + var(--_#{$button}--PaddingBlockEnd, var(--pf-t--global--spacer--control--vertical--default)));
+    --_#{$button}--Background--click: radial-gradient(circle, transparent 1%, color-mix(in srgb, currentcolor 15%, transparent) 2%) center/15000% 15000%;
+    --_#{$button}--BorderRadius: var(--pf-t--global--border--radius--pill);
+    --_#{$button}--Display: inline-flex;
+    --_#{$button}--TransitionProperty: color, background, border-color;
 
-  // Primary
-  --#{$button}--m-primary--Color: var(--pf-t--global--text--color--on-brand--default);
-  --#{$button}--m-primary--BackgroundColor: var(--pf-t--global--color--brand--default);
-  --#{$button}--m-primary__icon--Color: var(--pf-t--global--icon--color--on-brand--default);
-  --#{$button}--m-primary--hover--Color: var(--pf-t--global--text--color--on-brand--hover);
-  --#{$button}--m-primary--hover--BackgroundColor: var(--pf-t--global--color--brand--hover);
-  --#{$button}--m-primary--hover__icon--Color: var(--pf-t--global--icon--color--on-brand--hover);
-  --#{$button}--m-primary--m-clicked--Color: var(--pf-t--global--text--color--on-brand--clicked);
-  --#{$button}--m-primary--m-clicked--BackgroundColor: var(--pf-t--global--color--brand--clicked);
-  --#{$button}--m-primary--m-clicked__icon--Color: var(--pf-t--global--icon--color--on-brand--clicked);
+    // Hamburger
+    --_#{$button}--hamburger-icon--arrow--collapse--path: path("M3,7 L1,5 L3,3");
+    --_#{$button}--hamburger-icon--arrow--path: path("M1,5 L1,5 L1,5");
+    --_#{$button}--hamburger-icon--bottom--collapse--path: path("M9,9 L5,9");
+    --_#{$button}--hamburger-icon--bottom--path: path("M9,9 L1,9");
+    --_#{$button}--hamburger-icon--middle--path: path("M1,5 L9,5");
+    --_#{$button}--hamburger-icon--top--collapse--path: path("M5,1 L9,1");
+    --_#{$button}--hamburger-icon--top--path: path("M1,1 L9,1");
+    --_#{$button}--hamburger-icon--TransitionDuration: var(--pf-t--global--motion--duration--md);
 
-  // Secondary
-  --#{$button}--m-secondary--Color: var(--pf-t--global--text--color--brand--default);
-  --#{$button}--m-secondary--BorderColor: var(--pf-t--global--border--color--brand--default);
-  --#{$button}--m-secondary--TransitionDuration: var(--pf-t--global--motion--duration--fade--short);
-  --#{$button}--m-secondary__icon--Color: var(--pf-t--global--icon--color--brand--default);
-  --#{$button}--m-secondary--hover--Color: var(--pf-t--global--text--color--brand--hover);
-  --#{$button}--m-secondary--hover--BorderColor: var(--pf-t--global--border--color--brand--hover);
-  --#{$button}--m-secondary--hover__icon--Color: var(--pf-t--global--icon--color--brand--hover);
-  --#{$button}--m-secondary--m-clicked--Color: var(--pf-t--global--text--color--brand--clicked);
-  --#{$button}--m-secondary--m-clicked--BorderColor: var(--pf-t--global--border--color--brand--clicked);
-  --#{$button}--m-secondary--m-clicked__icon--Color: var(--pf-t--global--icon--color--brand--clicked);
-  --#{$button}--m-secondary--m-danger--Color: var(--pf-t--global--text--color--status--danger--default);
-  --#{$button}--m-secondary--m-danger--BorderColor: var(--pf-t--global--border--color--status--danger--default);
-  --#{$button}--m-secondary--m-danger__icon--Color: var(--pf-t--global--icon--color--status--danger--default);
-  --#{$button}--m-secondary--m-danger--hover--Color: var(--pf-t--global--text--color--status--danger--hover);
-  --#{$button}--m-secondary--m-danger--hover--BorderColor: var(--pf-t--global--border--color--status--danger--hover);
-  --#{$button}--m-secondary--m-danger--hover__icon--Color: var(--pf-t--global--icon--color--status--danger--hover);
-  --#{$button}--m-secondary--m-danger--m-clicked--Color: var(--pf-t--global--text--color--status--danger--clicked);
-  --#{$button}--m-secondary--m-danger--m-clicked--BorderColor: var(--pf-t--global--border--color--status--danger--clicked);
-  --#{$button}--m-secondary--m-danger--m-clicked__icon--Color: var(--pf-t--global--icon--color--status--danger--clicked);
+    // Progress
+    --#{$button}__progress--Color: var(--#{$button}__icon--Color, var(--_#{$button}__icon--Color));
+    --#{$button}__progress--width: calc(var(--pf-t--global--icon--size--lg) + var(--pf-t--global--spacer--sm)); // matches medium spinner diameter plus a spacer
+    --_#{$button}--BackgroundColor: transparent;
+    --_#{$button}--BorderColor: transparent;
+    --_#{$button}--BorderWidth: var(--pf-t--global--border--width--action--default);
+    --_#{$button}--Color: var(--pf-t--global--text--color--regular);
+    --_#{$button}--ScaleX: 1;
+    --_#{$button}--ScaleY: 1;
+    --_#{$button}--TextDecorationColor: currentcolor;
+    --_#{$button}--TextDecorationLine: none;
+    --_#{$button}--TextDecorationStyle: none;
+    --_#{$button}--TextUnderlineOffset: auto;
+    --_#{$button}__icon--Color: var(--pf-t--global--icon--color--regular);
+    --_#{$button}__icon--Rotate: 0deg;
+    --_#{$button}__icon--ScaleX: 1;
+    --_#{$button}__icon--ScaleY: 1;
+    --_#{$button}__icon--TransitionDuration: 0s;
+    --_#{$button}__icon--TransitionProperty: none;
+    --_#{$button}__icon--TransitionTimingFunction: auto;
+  }
 
-  // Tertiary
-  --#{$button}--m-tertiary--Color: var(--pf-t--global--text--color--brand--default);
-  --#{$button}--m-tertiary--BorderColor: var(--pf-t--global--border--color--default);
-  --#{$button}--m-tertiary--TransitionDuration: var(--pf-t--global--motion--duration--fade--short);
-  --#{$button}--m-tertiary__icon--Color: var(--pf-t--global--icon--color--brand--default);
-  --#{$button}--m-tertiary--hover--Color: var(--pf-t--global--text--color--brand--hover);
-  --#{$button}--m-tertiary--hover--BorderColor: var(--pf-t--global--border--color--hover);
-  --#{$button}--m-tertiary--hover__icon--Color: var(--pf-t--global--icon--color--brand--hover);
-  --#{$button}--m-tertiary--m-clicked--Color: var(--pf-t--global--text--color--brand--clicked);
-  --#{$button}--m-tertiary--m-clicked--BorderColor: var(--pf-t--global--border--color--clicked);
-  --#{$button}--m-tertiary--m-clicked__icon--Color: var(--pf-t--global--icon--color--brand--clicked);
+  // Generic hovered-button values.
+  .#{$button} {
+    &#{$felt-button-hover} {
+      --_#{$button}--BorderWidth: var(--pf-t--global--border--width--action--hover);
+      --_#{$button}--TextUnderlineOffset: var(--pf-t--global--text-decoration--offset--hover);
+      --_#{$button}__icon--TransitionDuration: var(--_#{$button}__icon--hover--TransitionDuration, 0s);
+      --_#{$button}__icon--TransitionProperty: var(--_#{$button}__icon--hover--TransitionProperty, none);
+      --_#{$button}__icon--TransitionTimingFunction: var(--_#{$button}__icon--hover--TransitionTimingFunction, auto);
+    }
 
-  // Link
-  --#{$button}--m-link--BorderRadius: var(--pf-t--global--border--radius--action--plain--default);
-  --#{$button}--m-link--PaddingInlineEnd: var(--pf-t--global--spacer--action--horizontal--plain--default);
-  --#{$button}--m-link--PaddingInlineStart: var(--pf-t--global--spacer--action--horizontal--plain--default);
-  --#{$button}--m-link--Color: var(--pf-t--global--text--color--brand--default);
-  --#{$button}--m-link--BackgroundColor: var(--pf-t--global--background--color--action--plain--default);
-  --#{$button}--m-link__icon--Color: var(--pf-t--global--icon--color--brand--default);
-  --#{$button}--m-link--hover--Color: var(--pf-t--global--text--color--brand--hover);
-  --#{$button}--m-link--hover--BackgroundColor: var(--pf-t--global--background--color--action--plain--hover);
-  --#{$button}--m-link--hover__icon--Color: var(--pf-t--global--text--color--brand--hover);
-  --#{$button}--m-link--m-clicked--Color: var(--pf-t--global--text--color--brand--clicked);
-  --#{$button}--m-link--m-clicked--BackgroundColor: var(--pf-t--global--background--color--action--plain--clicked);
-  --#{$button}--m-link--m-clicked__icon--Color: var(--pf-t--global--text--color--brand--clicked);
-  --#{$button}--m-link--m-small--PaddingInlineEnd: var(--pf-t--global--spacer--action--horizontal--plain--compact);
-  --#{$button}--m-link--m-small--PaddingInlineStart: var(--pf-t--global--spacer--action--horizontal--plain--compact);
-  --#{$button}--m-link--BorderWidth: var(--pf-t--global--border--width--action--plain--default);
-  --#{$button}--m-link--m-clicked--BorderWidth: var(--pf-t--global--border--width--action--plain--clicked);
-  --#{$button}--m-link--hover--BorderWidth: var(--pf-t--global--border--width--action--plain--hover);
-  --#{$button}--m-link--BorderColor: var(--pf-t--global--border--color--high-contrast);
-  --#{$button}--m-link--m-clicked--BorderColor: var(--pf-t--global--border--color--high-contrast);
-  --#{$button}--m-link--hover--BorderColor: var(--pf-t--global--border--color--high-contrast);
-
-  // Link danger
-  --#{$button}--m-link--m-danger--Color: var(--pf-t--global--text--color--status--danger--default);
-  --#{$button}--m-link--m-danger--BackgroundColor: var(--pf-t--global--background--color--action--plain--default);
-  --#{$button}--m-link--m-danger__icon--Color: var(--pf-t--global--text--color--status--danger--default);
-  --#{$button}--m-link--m-danger--hover--Color: var(--pf-t--global--text--color--status--danger--hover);
-  --#{$button}--m-link--m-danger--hover--BackgroundColor: var(--pf-t--global--background--color--action--plain--hover);
-  --#{$button}--m-link--m-danger--hover__icon--Color: var(--pf-t--global--text--color--status--danger--hover);
-  --#{$button}--m-link--m-danger--m-clicked--Color: var(--pf-t--global--text--color--status--danger--clicked);
-  --#{$button}--m-link--m-danger--m-clicked--BackgroundColor: var(--pf-t--global--background--color--action--plain--clicked);
-  --#{$button}--m-link--m-danger--m-clicked__icon--Color: var(--pf-t--global--text--color--status--danger--clicked);
-
-  // Link inline
-  --#{$button}--m-link--m-inline--Display: inline-flex;
-  --#{$button}--m-link--m-inline--JustifyContent: flex-start;
-  --#{$button}--m-link--m-inline--FontSize: initial;
-  --#{$button}--m-link--m-inline--LineHeight: initial;
-  --#{$button}--m-link--m-inline--FontWeight: initial;
-  --#{$button}--m-link--m-inline--PaddingBlockStart: 0;
-  --#{$button}--m-link--m-inline--PaddingInlineEnd: 0;
-  --#{$button}--m-link--m-inline--PaddingBlockEnd: 0;
-  --#{$button}--m-link--m-inline--PaddingInlineStart: 0;
-  --#{$button}--m-link--m-inline--TextDecorationColor: var(--pf-t--global--text-decoration--color--default);
-  --#{$button}--m-link--m-inline--TextDecorationLine: var(--pf-t--global--text-decoration--link--line--default);
-  --#{$button}--m-link--m-inline--TextDecorationStyle: var(--pf-t--global--text-decoration--link--style--default);
-  --#{$button}--m-link--m-inline--TextUnderlineOffset: var(--pf-t--global--text-decoration--offset--default);
-  --#{$button}--m-link--m-inline--hover--TextDecorationColor: var(--pf-t--global--text-decoration--color--hover);
-  --#{$button}--m-link--m-inline--hover--TextDecorationLine: var(--pf-t--global--text-decoration--link--line--hover);
-  --#{$button}--m-link--m-inline--hover--TextDecorationStyle: var(--pf-t--global--text-decoration--link--style--hover);
-  --#{$button}--m-link--m-inline--hover--TextUnderlineOffset: var(--pf-t--global--text-decoration--offset--hover);
-  --#{$button}--m-link--m-inline--m-clicked--TextDecorationColor: var(--pf-t--global--text-decoration--color--hover);
-  --#{$button}--m-link--m-inline--m-clicked--TextDecorationLine: var(--pf-t--global--text-decoration--link--line--hover);
-  --#{$button}--m-link--m-inline--m-clicked--TextDecorationStyle: var(--pf-t--global--text-decoration--link--style--hover);
-  --#{$button}--m-link--m-inline--m-clicked--TextUnderlineOffset: var(--pf-t--global--text-decoration--offset--hover);
-  --#{$button}--m-link--m-inline--TransitionProperty: color, text-underline-offset;
-  --#{$button}--m-link--m-inline--TransitionDuration: var(--pf-t--global--motion--duration--fade--default), var(--pf-t--global--motion--duration--lg);
-  --#{$button}--m-link--m-inline--TransitionTimingFunction: var(--pf-t--global--motion--timing-function--accelerate), var(--pf-t--global--motion--timing-function--default);
-  --#{$button}--m-link--m-inline__progress--InsetInlineStart: var(--pf-t--global--spacer--xs);
-  --#{$button}--m-link--m-inline--m-in-progress--PaddingInlineStart: calc(var(--#{$button}--m-link--m-inline__progress--InsetInlineStart) + 1rem + var(--pf-t--global--spacer--sm));
-  --#{$button}--m-link--m-inline--disabled--Color: var(--pf-t--global--text--color--disabled);
-  --#{$button}--m-link--m-inline--disabled__icon--Color: var(--pf-t--global--icon--color--disabled);
-  --#{$button}--span--m-link--m-inline--Display: inline;
-  --#{$button}--span--m-link--m-inline__icon--m-start--MarginInlineEnd: var(--pf-t--global--spacer--gap--text-to-element--default);
-  --#{$button}--span--m-link--m-inline__icon--m-end--MarginInlineStart: var(--pf-t--global--spacer--gap--text-to-element--default);
-  --#{$button}--m-link--m-inline--Color: var(--pf-t--global--text--color--brand--default);
-  --#{$button}--m-link--m-inline__icon--Color: var(--pf-t--global--icon--color--brand--default);
-  --#{$button}--m-link--m-inline--hover--Color: var(--pf-t--global--text--color--brand--hover);
-  --#{$button}--m-link--m-inline--hover__icon--Color: var(--pf-t--global--icon--color--brand--hover);
-  --#{$button}--m-link--m-inline--m-clicked--Color: var(--pf-t--global--text--color--brand--clicked);
-  --#{$button}--m-link--m-inline--m-clicked__icon--Color: var(--pf-t--global--icon--color--brand--clicked);
-
-  // Plain
-  --#{$button}--m-plain--BorderRadius: var(--pf-t--global--border--radius--action--plain--default);
-  --#{$button}--m-plain--PaddingInlineEnd: var(--pf-t--global--spacer--action--horizontal--plain--default);
-  --#{$button}--m-plain--PaddingInlineStart: var(--pf-t--global--spacer--action--horizontal--plain--default);
-  --#{$button}--m-plain--Color: var(--pf-t--global--icon--color--regular);
-  --#{$button}--m-plain__icon--Color: var(--pf-t--global--text--color--regular);
-  --#{$button}--m-plain--BackgroundColor: var(--pf-t--global--background--color--action--plain--default);
-  --#{$button}--m-plain--hover--Color: var(--pf-t--global--icon--color--regular);
-  --#{$button}--m-plain--hover--BackgroundColor: var(--pf-t--global--background--color--action--plain--hover);
-  --#{$button}--m-plain--m-clicked--Color: var(--pf-t--global--icon--color--regular);
-  --#{$button}--m-plain--m-clicked--BackgroundColor: var(--pf-t--global--background--color--action--plain--clicked);
-  --#{$button}--m-plain--disabled--Color: var(--pf-t--global--text--color--disabled);
-  --#{$button}--m-plain--disabled__icon--Color: var(--pf-t--global--icon--color--disabled);
-  --#{$button}--m-plain--disabled--BackgroundColor: transparent;
-  --#{$button}--m-plain--m-small--PaddingInlineEnd: var(--pf-t--global--spacer--action--horizontal--plain--compact);
-  --#{$button}--m-plain--m-small--PaddingInlineStart: var(--pf-t--global--spacer--action--horizontal--plain--compact);
-  --#{$button}--m-plain--BorderWidth: var(--pf-t--global--border--width--action--plain--default);
-  --#{$button}--m-plain--m-clicked--BorderWidth: var(--pf-t--global--border--width--action--plain--clicked);
-  --#{$button}--m-plain--hover--BorderWidth: var(--pf-t--global--border--width--action--plain--hover);
-  --#{$button}--m-plain--BorderColor: transparent;
-  --#{$button}--m-plain--m-clicked--BorderColor: var(--pf-t--global--border--color--high-contrast);
-  --#{$button}--m-plain--hover--BorderColor: var(--pf-t--global--border--color--high-contrast);
-
-  // Plain no padding
-  --#{$button}--m-plain--m-no-padding--MinWidth: auto;
-  --#{$button}--m-plain--m-no-padding--PaddingBlockStart: 0;
-  --#{$button}--m-plain--m-no-padding--PaddingInlineEnd: 0;
-  --#{$button}--m-plain--m-no-padding--PaddingBlockEnd: 0;
-  --#{$button}--m-plain--m-no-padding--PaddingInlineStart: 0;
-  --#{$button}--m-plain--m-no-padding--m-small--PaddingInlineStart: 0;
-  --#{$button}--m-plain--m-no-padding--m-small--PaddingInlineEnd: 0;
-  --#{$button}--m-plain--m-no-padding__icon--Color: var(--pf-t--global--icon--color--subtle);
-  --#{$button}--m-plain--m-no-padding--BackgroundColor: transparent;
-  --#{$button}--m-plain--m-no-padding--hover__icon--Color: var(--pf-t--global--icon--color--regular);
-  --#{$button}--m-plain--m-no-padding--hover--BackgroundColor: transparent;
-  --#{$button}--m-plain--m-no-padding--m-clicked--BackgroundColor: transparent;
-  --#{$button}--m-plain--m-no-padding--border--offset: calc(#{pf-size-prem(2px)} * -1);
-
-  // Control
-  --#{$button}--m-control--BorderRadius: var(--pf-t--global--border--radius--control--form-element);
-  --#{$button}--m-control--PaddingInlineStart: var(--pf-t--global--spacer--control--horizontal--default);
-  --#{$button}--m-control--PaddingInlineEnd: var(--pf-t--global--spacer--control--horizontal--default);
-  --#{$button}--m-control--Color: var(--pf-t--global--text--color--regular);
-  --#{$button}--m-control--BackgroundColor: var(--pf-t--global--background--color--control--default);
-  --#{$button}--m-control--BorderColor: var(--pf-t--global--border--color--control--default);
-  --#{$button}--m-control--BorderWidth: var(--pf-t--global--border--width--control--default);
-  --#{$button}--m-control__icon--Color: var(--pf-t--global--icon--color--regular);
-  --#{$button}--m-control--hover--Color: var(--pf-t--global--text--color--regular);
-  --#{$button}--m-control--hover--BackgroundColor: var(--pf-t--global--background--color--control--default);
-  --#{$button}--m-control--hover--BorderColor: var(--pf-t--global--border--color--hover);
-  --#{$button}--m-control--hover--BorderWidth: var(--pf-t--global--border--width--control--hover);
-  --#{$button}--m-control--hover__icon--Color: var(--pf-t--global--icon--color--regular);
-  --#{$button}--m-control--m-clicked--Color: var(--pf-t--global--text--color--regular);
-  --#{$button}--m-control--m-clicked--BackgroundColor: var(--pf-t--global--background--color--control--default);
-  --#{$button}--m-control--m-clicked--BorderColor: var(--pf-t--global--border--color--clicked);
-  --#{$button}--m-control--m-clicked--BorderWidth: var(--pf-t--global--border--width--control--clicked);
-  --#{$button}--m-control--m-clicked__icon--Color: var(--pf-t--global--icon--color--regular);
-  --#{$button}--m-control--m-small--PaddingInlineEnd: var(--pf-t--global--spacer--control--horizontal--compact);
-  --#{$button}--m-control--m-small--PaddingInlineStart: var(--pf-t--global--spacer--control--horizontal--compact);
-
-  // Stateful
-  --#{$button}--m-stateful--BorderRadius: var(--pf-t--global--border--radius--action--plain--default);
-  --#{$button}--m-stateful--PaddingInlineStart: var(--pf-t--global--spacer--control--horizontal--default);
-  --#{$button}--m-stateful--PaddingInlineEnd: var(--pf-t--global--spacer--control--horizontal--default);
-  --#{$button}--m-stateful--m-small--PaddingInlineEnd: var(--pf-t--global--spacer--control--horizontal--compact);
-  --#{$button}--m-stateful--m-small--PaddingInlineStart: var(--pf-t--global--spacer--control--horizontal--compact);
-
-  // Read
-  --#{$button}--m-read--BackgroundColor: var(--pf-t--global--background--color--control--default);
-  --#{$button}--m-read--BorderColor: var(--pf-t--global--border--color--control--default);
-  --#{$button}--m-read--hover--BackgroundColor: var(--pf-t--global--background--color--control--default);
-  --#{$button}--m-read--hover--BorderColor: var(--pf-t--global--border--color--hover);
-  --#{$button}--m-read--m-clicked--BackgroundColor: var(--pf-t--global--background--color--control--default);
-  --#{$button}--m-read--m-clicked--BorderColor: var(--pf-t--global--border--color--clicked);
-
-  // Unread
-  --#{$button}--m-unread--Color: var(--pf-t--global--text--color--status--unread--on-default--default);
-  --#{$button}--m-unread--BackgroundColor: var(--pf-t--global--color--status--unread--default);
-  --#{$button}--m-unread__icon--Color: var(--pf-t--global--icon--color--status--unread--on-default--default);
-  --#{$button}--m-unread--hover--Color: var(--pf-t--global--text--color--status--unread--on-default--hover);
-  --#{$button}--m-unread--hover--BackgroundColor: var(--pf-t--global--color--status--unread--hover);
-  --#{$button}--m-unread--hover__icon--Color: var(--pf-t--global--icon--color--status--unread--on-default--hover);
-  --#{$button}--m-unread--m-clicked--Color: var(--pf-t--global--text--color--status--unread--on-default--clicked);
-  --#{$button}--m-unread--m-clicked--BackgroundColor: var(--pf-t--global--color--status--unread--clicked);
-  --#{$button}--m-unread--m-clicked__icon--Color: var(--pf-t--global--icon--color--status--unread--on-default--clicked);
-
-  // Attention
-  --#{$button}--m-attention--Color: var(--pf-t--global--text--color--status--unread--on-attention--default);
-  --#{$button}--m-attention--BackgroundColor: var(--pf-t--global--color--status--unread--attention--default);
-  --#{$button}--m-attention__icon--Color: var(--pf-t--global--icon--color--status--unread--on-attention--default);
-  --#{$button}--m-attention--hover--Color: var(--pf-t--global--text--color--status--unread--on-attention--hover);
-  --#{$button}--m-attention--hover--BackgroundColor: var(--pf-t--global--color--status--unread--attention--hover);
-  --#{$button}--m-attention--hover__icon--Color: var(--pf-t--global--icon--color--status--unread--on-attention--hover);
-  --#{$button}--m-attention--m-clicked--Color: var(--pf-t--global--text--color--status--unread--on-attention--clicked);
-  --#{$button}--m-attention--m-clicked--BackgroundColor: var(--pf-t--global--color--status--unread--attention--clicked);
-  --#{$button}--m-attention--m-clicked__icon--Color: var(--pf-t--global--icon--color--status--unread--on-attention--clicked);
-
-  // Warning
-  --#{$button}--m-warning--Color: var(--pf-t--global--text--color--status--on-warning--default);
-  --#{$button}--m-warning--BackgroundColor: var(--pf-t--global--color--status--warning--default);
-  --#{$button}--m-warning__icon--Color: var(--pf-t--global--icon--color--status--on-warning--default);
-  --#{$button}--m-warning--hover--Color: var(--pf-t--global--text--color--status--on-warning--hover);
-  --#{$button}--m-warning--hover--BackgroundColor: var(--pf-t--global--color--status--warning--hover);
-  --#{$button}--m-warning--hover__icon--Color: var(--pf-t--global--icon--color--status--on-warning--hover);
-  --#{$button}--m-warning--m-clicked--Color: var(--pf-t--global--text--color--status--on-warning--clicked);
-  --#{$button}--m-warning--m-clicked--BackgroundColor: var(--pf-t--global--color--status--warning--clicked);
-  --#{$button}--m-warning--m-clicked__icon--Color: var(--pf-t--global--icon--color--status--on-warning--clicked);
-
-  // Danger
-  --#{$button}--m-danger--Color: var(--pf-t--global--text--color--status--on-danger--default);
-  --#{$button}--m-danger--BackgroundColor: var(--pf-t--global--color--status--danger--default);
-  --#{$button}--m-danger__icon--Color: var(--pf-t--global--icon--color--status--on-danger--default);
-  --#{$button}--m-danger--hover--Color: var(--pf-t--global--text--color--status--on-danger--hover);
-  --#{$button}--m-danger--hover--BackgroundColor: var(--pf-t--global--color--status--danger--hover);
-  --#{$button}--m-danger--hover__icon--Color: var(--pf-t--global--icon--color--status--on-danger--hover);
-  --#{$button}--m-danger--m-clicked--Color: var(--pf-t--global--text--color--status--on-danger--clicked);
-  --#{$button}--m-danger--m-clicked--BackgroundColor: var(--pf-t--global--color--status--danger--clicked);
-  --#{$button}--m-danger--m-clicked__icon--Color: var(--pf-t--global--icon--color--status--on-danger--clicked);
-
-  // CTA (display large)
-  --#{$button}--m-display-lg--PaddingBlockStart: var(--pf-t--global--spacer--control--vertical--spacious);
-  --#{$button}--m-display-lg--PaddingInlineEnd: var(--pf-t--global--spacer--action--horizontal--spacious);
-  --#{$button}--m-display-lg--PaddingBlockEnd: var(--pf-t--global--spacer--control--vertical--spacious);
-  --#{$button}--m-display-lg--PaddingInlineStart: var(--pf-t--global--spacer--action--horizontal--spacious);
-  --#{$button}--m-display-lg--FontSize: var(--pf-t--global--font--size--body--default);
-  --#{$button}--m-display-lg--FontWeight: var(--pf-t--global--font--weight--body--bold); // TODO - remove in a breaking change
-  --#{$button}--m-link--m-display-lg--FontSize: var(--pf-t--global--font--size--body--default);
-  --#{$button}--m-display-lg--hover--TextDecorationColor: var(--pf-t--global--border--color--control--default);
-  --#{$button}--m-display-lg--hover--TextDecorationLine: var(--pf-t--global--text-decoration--link--line--hover);
-  --#{$button}--m-display-lg--hover--TextDecorationStyle: var(--pf-t--global--text-decoration--link--style--hover);
-  --#{$button}--m-display-lg--hover--TextUnderlineOffset: var(--pf-t--global--text-decoration--offset--hover);
-  --#{$button}--m-display-lg--m-clicked--TextDecorationColor: var(--pf-t--global--border--color--control--default);
-  --#{$button}--m-display-lg--m-clicked--TextDecorationLine: var(--pf-t--global--text-decoration--link--line--hover);
-  --#{$button}--m-display-lg--m-clicked--TextDecorationStyle: var(--pf-t--global--text-decoration--link--style--hover);
-  --#{$button}--m-display-lg--m-clicked--TextUnderlineOffset: var(--pf-t--global--text-decoration--offset--hover);
-
-  // CTA primary
-  --#{$button}--m-display-lg--m-primary--Color: var(--pf-t--global--text--color--on-brand--accent--default);
-  --#{$button}--m-display-lg--m-primary--BackgroundColor: var(--pf-t--global--color--brand--accent--default);
-  --#{$button}--m-display-lg--m-primary__icon--Color: var(--pf-t--global--icon--color--on-brand--accent--default);
-  --#{$button}--m-display-lg--m-primary--hover--Color: var(--pf-t--global--text--color--on-brand--accent--hover);
-  --#{$button}--m-display-lg--m-primary--hover--BackgroundColor: var(--pf-t--global--color--brand--accent--hover);
-  --#{$button}--m-display-lg--m-primary--hover__icon--Color: var(--pf-t--global--icon--color--on-brand--accent--hover);
-  --#{$button}--m-display-lg--m-primary--m-clicked--Color: var(--pf-t--global--text--color--on-brand--accent--clicked);
-  --#{$button}--m-display-lg--m-primary--m-clicked--BackgroundColor: var(--pf-t--global--color--brand--accent--clicked);
-  --#{$button}--m-display-lg--m-primary--m-clicked__icon--Color: var(--pf-t--global--icon--color--on-brand--accent--clicked);
-  --#{$button}--m-display-lg--m-primary--hover--TextDecorationColor: currentcolor;
-  --#{$button}--m-display-lg--m-primary--m-clicked--TextDecorationColor: currentcolor;
-
-  // CTA Secondary
-  --#{$button}--m-display-lg--m-secondary--Color: var(--pf-t--global--text--color--regular);
-  --#{$button}--m-display-lg--m-secondary--BorderColor: var(--pf-t--global--border--color--brand--accent--default);
-  --#{$button}--m-display-lg--m-secondary__icon--Color: var(--pf-t--global--icon--color--brand--accent--default);
-  --#{$button}--m-display-lg--m-secondary--hover--Color: var(--pf-t--global--text--color--regular);
-  --#{$button}--m-display-lg--m-secondary--hover--BorderColor: var(--pf-t--global--border--color--brand--accent--hover);
-  --#{$button}--m-display-lg--m-secondary--hover__icon--Color: var(--pf-t--global--icon--color--brand--accent--hover);
-  --#{$button}--m-display-lg--m-secondary--m-clicked--Color: var(--pf-t--global--text--color--regular);
-  --#{$button}--m-display-lg--m-secondary--m-clicked--BorderColor: var(--pf-t--global--border--color--brand--accent--clicked);
-  --#{$button}--m-display-lg--m-secondary--m-clicked__icon--Color: var(--pf-t--global--icon--color--brand--accent--clicked);
-
-  // CTA Tertiary
-  --#{$button}--m-display-lg--m-tertiary--hover--BorderColor: var(--pf-t--global--border--color--default);
-  --#{$button}--m-display-lg--m-tertiary--m-clicked--BorderColor: var(--pf-t--global--border--color--default);
-
-  // Small
-  --#{$button}--m-small--PaddingBlockStart: var(--pf-t--global--spacer--control--vertical--compact);
-  --#{$button}--m-small--PaddingInlineEnd: var(--pf-t--global--spacer--action--horizontal--compact);
-  --#{$button}--m-small--PaddingBlockEnd: var(--pf-t--global--spacer--control--vertical--compact);
-  --#{$button}--m-small--PaddingInlineStart: var(--pf-t--global--spacer--action--horizontal--compact);
-
-  // Disabled
-  --#{$button}--disabled--Color: var(--pf-t--global--text--color--on-disabled);
-  --#{$button}--disabled--BackgroundColor: var(--pf-t--global--background--color--disabled--default);
-  --#{$button}--disabled--TextDecorationColor: currentcolor;
-  --#{$button}--disabled--BorderColor: transparent;
-  --#{$button}--disabled__icon--Color: var(--pf-t--global--icon--color--on-disabled);
-
-  // Icon
-  --#{$button}__icon--Color: var(--pf-t--global--icon--color--regular);
-  --#{$button}--hover__icon--Color: var(--pf-t--global--icon--color--regular);
-  --#{$button}--m-clicked__icon--Color: var(--pf-t--global--icon--color--regular);
-  --#{$button}__icon--MarginInlineStart: 0;
-  --#{$button}__icon--MarginInlineEnd: 0;
-  --#{$button}__icon--m-start--MarginInlineEnd: 0;
-  --#{$button}__icon--m-end--MarginInlineStart: 0;
-  --#{$button}--m-notify__icon--AnimationDuration--notify: var(--pf-t--global--motion--duration--3xl);
-  --#{$button}--m-notify__icon--AnimationTimingFunction--notify: var(--pf-t--global--motion--timing-function--default);
-  --#{$button}__icon--TransitionDelay: 0s;
-  --#{$button}__icon--TransitionTimingFunction: auto;
-  --#{$button}__icon--TransitionDuration: 0s;
-  --#{$button}__icon--TransitionProperty: none;
-  --#{$button}__icon--Rotate: 0deg;
-  --#{$button}--hover__icon--TransitionTimingFunction: auto;
-  --#{$button}--hover__icon--TransitionDuration: 0s;
-  --#{$button}--hover__icon--TransitionProperty: none;
-  --#{$button}--hover__icon--Rotate: 0deg;
-  --#{$button}__icon--ScaleX: 1;
-  --#{$button}__icon--ScaleY: 1;
-  --#{$button}--hover__icon--ScaleX: 1;
-  --#{$button}--hover__icon--ScaleY: 1;
-
-  // Favorite button
-  --#{$button}--m-favorite__icon--TransitionDuration: var(--pf-t--global--motion--duration--icon--default);
-  --#{$button}--m-favorite__icon--TransitionTimingFunction: var(--pf-t--global--motion--timing-function--default);
-  --#{$button}--m-favorited__icon--Color: var(--pf-t--global--color--favorite--default);
-  --#{$button}--m-favorited--hover__icon--Color: var(--pf-t--global--color--favorite--hover);
-  --#{$button}--m-favorited__icon--AnimationDuration: var(--pf-t--global--motion--duration--icon--long);
-  --#{$button}--m-favorited__icon--AnimationTimingFunction: var(--pf-t--global--motion--timing-function--default);
-  --#{$button}__icon--favorite--Opacity: 1;
-  --#{$button}__icon--favorited--Opacity: 0;
-  --#{$button}--m-favorited__icon--favorite--Opacity: 0;
-  --#{$button}--m-favorited__icon--favorited--Opacity: 1;
-  --#{$button}__icon--favorite--TransitionDuration: var(--pf-t--global--motion--duration--icon--default);
-
-  // Progress
-  --#{$button}__progress--width: calc(var(--pf-t--global--icon--size--lg) + var(--pf-t--global--spacer--sm)); // matches medium spinner diameter plus a spacer
-  --#{$button}__progress--TranslateY: -50%;
-  --#{$button}__progress--TranslateX: 0;
-  --#{$button}__progress--InsetBlockStart: 50%;
-  --#{$button}__progress--InsetInlineStart: var(--pf-t--global--spacer--control--horizontal--default);
-  --#{$button}__progress--Color: var(--#{$button}__icon--Color);
-  --#{$button}__progress--Position: absolute;
-  --#{$button}--m-progress--PaddingInlineEnd: calc(var(--pf-t--global--spacer--control--horizontal--default) + var(--#{$button}__progress--width) / 2);
-  --#{$button}--m-progress--PaddingInlineStart: calc(var(--pf-t--global--spacer--control--horizontal--default) + var(--#{$button}__progress--width) / 2);
-  --#{$button}--m-in-progress--PaddingInlineEnd: var(--pf-t--global--spacer--control--horizontal--default);
-  --#{$button}--m-in-progress--PaddingInlineStart: calc(var(--pf-t--global--spacer--control--horizontal--default) + var(--#{$button}__progress--width));
-  --#{$button}--m-in-progress--m-plain--Color: var(--pf-t--global--icon--color--brand--default);
-  --#{$button}--m-in-progress--m-plain__progress--InsetInlineStart: 50%;
-  --#{$button}--m-in-progress--m-plain__progress--TranslateX: -50%;
-  --#{$button}--m-progress--TransitionDuration: var(--#{$button}--TransitionDuration);
-  --#{$button}--m-progress--TransitionProperty: var(--#{$button}--TransitionProperty), padding;
-
-  // Settings
-  --#{$button}--m-settings__icon--TransitionDuration: var(--pf-t--global--motion--duration--icon--long);
-  --#{$button}--m-settings__icon--TransitionTimingFunction: var(--pf-t--global--motion--timing-function--accelerate);
-  --#{$button}--m-settings--hover__icon--TransitionDuration: var(--pf-t--global--motion--duration--icon--long);
-  --#{$button}--m-settings--hover__icon--TransitionTimingFunction: var(--pf-t--global--motion--timing-function--decelerate);
-  --#{$button}--m-settings--hover__icon--Rotate: 60deg;
-
-  // Count
-  --#{$button}--m-primary__c-badge--BorderColor: var(--pf-t--global--border--color--alt);
-
-  // Block
-  --#{$button}--m-block--Display: flex;
-  --#{$button}--m-block--Width: 100%;
-
-  // Hamburger
-  --#{$button}--hamburger-icon--TransitionTimingFunction: var(--pf-t--global--motion--timing-function--decelerate);
-  --#{$button}--hamburger-icon--TransitionDuration: var(--pf-t--global--motion--duration--md);
-  --#{$button}--hamburger-icon--top--path--base: path("M1,1 L9,1");
-  --#{$button}--hamburger-icon--middle--path--base: path("M1,5 L9,5");
-  --#{$button}--hamburger-icon--arrow--path--base: path("M1,5 L1,5 L1,5");
-  --#{$button}--hamburger-icon--bottom--path--base: path("M9,9 L1,9");
-  --#{$button}--hamburger-icon--top--path: var(--#{$button}--hamburger-icon--top--path--base);
-  --#{$button}--hamburger-icon--middle--path: var(--#{$button}--hamburger-icon--middle--path--base);
-  --#{$button}--hamburger-icon--arrow--path: var(--#{$button}--hamburger-icon--arrow--path--base);
-  --#{$button}--hamburger-icon--bottom--path: var(--#{$button}--hamburger-icon--bottom--path--base);
-  --#{$button}--hamburger-icon--top--collapse--path: path("M5,1 L9,1");
-  --#{$button}--hamburger-icon--arrow--collapse--path: path("M3,7 L1,5 L3,3");
-  --#{$button}--hamburger-icon--bottom--collapse--path: path("M9,9 L5,9");
-  --#{$button}--m-hamburger__icon--m-expand--ScaleX: -1;
-  --#{$button}--m-hamburger__icon--m-collapse--ScaleX: 1;
-
-  // Circle
-  --#{$button}--m-circle--BorderRadius: var(--pf-t--global--border--radius--pill);
+    &#{$felt-button-clicked} {
+      --_#{$button}--BorderWidth: var(--pf-t--global--border--width--action--clicked);
+      --_#{$button}--TextUnderlineOffset: var(--pf-t--global--text-decoration--offset--default);
+    }
+  
+    &__icon.pf-m-start {
+      --_#{$button}__icon--MarginInlineEnd: var(--_#{$button}__icon--m-start--MarginInlineEnd, 0);
+    }
+  
+    &__icon.pf-m-end {
+      --_#{$button}__icon--MarginInlineStart: var(--_#{$button}__icon--m-end--MarginInlineStart, 0);
+    }
+  
+    &__progress .#{$spinner} {
+      --#{$spinner}--Color: currentcolor;
+    }
+  }
 }
 
+//// Variant
+@layer pf.variant {
+  // Primary
+  .#{$button} {
+    &--primary {
+      --_#{$button}--BackgroundColor: var(--#{$button}--m-primary--BackgroundColor, var(--pf-t--global--color--brand--default));
+      --_#{$button}--Color: var(--#{$button}--m-primary--Color, var(--pf-t--global--text--color--on-brand--default));
+      --_#{$button}__icon--Color: var(--#{$button}--m-primary__icon--Color, var(--pf-t--global--icon--color--on-brand--default));
+      --#{$button}--m-display-lg--variant--hover--TextDecorationColor: var(--#{$button}--m-primary--hover--TextDecorationColor, currentcolor);
+      --#{$button}--m-display-lg--variant--clicked--TextDecorationColor: var(--#{$button}--m-primary--m-clicked--TextDecorationColor, currentcolor);
+      
+      &#{$felt-button-hover} {
+        --_#{$button}--BackgroundColor: var(--#{$button}--m-primary--hover--BackgroundColor, var(--pf-t--global--color--brand--hover));
+        --_#{$button}--Color: var(--#{$button}--m-primary--hover--Color, var(--pf-t--global--text--color--on-brand--hover));
+        --_#{$button}__icon--state--Color: var(--#{$button}--m-primary--hover__icon--Color, var(--pf-t--global--icon--color--on-brand--hover));
+      }
+    
+      &#{$felt-button-clicked} {
+        --_#{$button}--BackgroundColor: var(--#{$button}--m-primary--m-clicked--BackgroundColor, var(--pf-t--global--color--brand--clicked));
+        --_#{$button}--Color: var(--#{$button}--m-primary--m-clicked--Color, var(--pf-t--global--text--color--on-brand--clicked));
+        --_#{$button}__icon--state--Color: var(--#{$button}--m-primary--m-clicked__icon--Color, var(--pf-t--global--icon--color--on-brand--clicked));
+      }
+    
+      & :where(.#{$badge}.pf-m-unread) {
+        --#{$badge}--BorderColor: var(--#{$button}--m-primary__c-badge--BorderColor, var(--pf-t--global--border--color--alt));
+      }
+    }
+
+  
+    // Secondary
+    &--secondary {
+      --_#{$button}--TransitionDuration: var(--#{$button}--m-secondary--TransitionDuration, var(--pf-t--global--motion--duration--fade--short));
+      --_#{$button}--BorderColor: var(--#{$button}--m-secondary--BorderColor, var(--pf-t--global--border--color--brand--default));
+      --_#{$button}--Color: var(--#{$button}--m-secondary--Color, var(--pf-t--global--text--color--brand--default));
+      --_#{$button}__icon--Color: var(--#{$button}--m-secondary__icon--Color, var(--pf-t--global--icon--color--brand--default));
+      --#{$button}--m-secondary--m-danger--BorderColor: var(--pf-t--global--color--status--danger--default);
+      --#{$button}--m-danger--BackgroundColor: transparent;
+      --#{$button}--m-danger--BorderColor: var(--#{$button}--m-secondary--m-danger--BorderColor);
+      --#{$button}--m-danger--Color: var(--#{$button}--m-secondary--m-danger--Color, var(--pf-t--global--text--color--status--danger--default));
+      --#{$button}--m-danger__icon--Color: var(--#{$button}--m-secondary--m-danger__icon--Color, var(--pf-t--global--icon--color--status--danger--default));
+      --#{$button}--m-danger--hover--BackgroundColor: transparent;
+      --#{$button}--m-danger--hover--BorderColor: var(--#{$button}--m-secondary--m-danger--hover--BorderColor, var(--pf-t--global--border--color--status--danger--hover));
+      --#{$button}--m-danger--hover--Color: var(--#{$button}--m-secondary--m-danger--hover--Color, var(--pf-t--global--text--color--status--danger--hover));
+      --#{$button}--m-danger--hover__icon--Color: var(--#{$button}--m-secondary--m-danger--hover__icon--Color, var(--pf-t--global--icon--color--status--danger--hover));
+      --#{$button}--m-danger--m-clicked--BackgroundColor: transparent;
+      --#{$button}--m-danger--m-clicked--BorderColor: var(--#{$button}--m-secondary--m-danger--m-clicked--BorderColor, var(--pf-t--global--border--color--status--danger--clicked));
+      --#{$button}--m-danger--m-clicked--Color: var(--#{$button}--m-secondary--m-danger--m-clicked--Color, var(--pf-t--global--text--color--status--danger--clicked));
+      --#{$button}--m-danger--m-clicked__icon--Color: var(--#{$button}--m-secondary--m-danger--m-clicked__icon--Color, var(--pf-t--global--icon--color--status--danger--clicked));
+      
+      &#{$felt-button-hover} {
+        --_#{$button}--BorderColor: var(--#{$button}--m-secondary--hover--BorderColor, var(--pf-t--global--border--color--brand--hover));
+        --_#{$button}--Color: var(--#{$button}--m-secondary--hover--Color, var(--pf-t--global--text--color--brand--hover));
+        --_#{$button}__icon--state--Color: var(--#{$button}--m-secondary--hover__icon--Color, var(--pf-t--global--icon--color--brand--hover));
+      }
+    
+      &#{$felt-button-clicked} {
+        --_#{$button}--BorderColor: var(--#{$button}--m-secondary--m-clicked--BorderColor, var(--pf-t--global--border--color--brand--clicked));
+        --_#{$button}--Color: var(--#{$button}--m-secondary--m-clicked--Color, var(--pf-t--global--text--color--brand--clicked));
+        --_#{$button}__icon--state--Color: var(--#{$button}--m-secondary--m-clicked__icon--Color, var(--pf-t--global--icon--color--brand--clicked));
+      }
+    }
+  
+  
+    // Tertiary
+    &--tertiary {
+      --_#{$button}--TransitionDuration: var(--#{$button}--m-tertiary--TransitionDuration, var(--pf-t--global--motion--duration--fade--short));
+      --_#{$button}--BorderColor: var(--#{$button}--m-tertiary--BorderColor, var(--pf-t--global--border--color--default));
+      --_#{$button}--Color: var(--#{$button}--m-tertiary--Color, var(--pf-t--global--text--color--brand--default));
+      --_#{$button}__icon--Color: var(--#{$button}--m-tertiary__icon--Color, var(--pf-t--global--icon--color--brand--default));
+      
+      &#{$felt-button-hover} {
+        --_#{$button}--BorderColor: var(--#{$button}--m-tertiary--hover--BorderColor, var(--pf-t--global--border--color--hover));
+        --_#{$button}--Color: var(--#{$button}--m-tertiary--hover--Color, var(--pf-t--global--text--color--brand--hover));
+        --_#{$button}__icon--state--Color: var(--#{$button}--m-tertiary--hover__icon--Color, var(--pf-t--global--icon--color--brand--hover));
+      }
+    
+      &#{$felt-button-clicked} {
+        --_#{$button}--BorderColor: var(--#{$button}--m-tertiary--m-clicked--BorderColor, var(--pf-t--global--border--color--clicked));
+        --_#{$button}--Color: var(--#{$button}--m-tertiary--m-clicked--Color, var(--pf-t--global--text--color--brand--clicked));
+        --_#{$button}__icon--state--Color: var(--#{$button}--m-tertiary--m-clicked__icon--Color, var(--pf-t--global--icon--color--brand--clicked));
+      }
+    }
+  
+  
+    // Link
+    &--link {
+      --_#{$button}--BorderRadius: var(--#{$button}--m-link--BorderRadius, var(--pf-t--global--border--radius--action--plain--default));
+      --_#{$button}--PaddingInlineEnd: var(--#{$button}--m-link--PaddingInlineEnd, var(--pf-t--global--spacer--action--horizontal--plain--default));
+      --_#{$button}--PaddingInlineStart: var(--#{$button}--m-link--PaddingInlineStart, var(--pf-t--global--spacer--action--horizontal--plain--default));
+      --_#{$button}--BackgroundColor: var(--#{$button}--m-link--BackgroundColor, var(--pf-t--global--background--color--action--plain--default));
+      --_#{$button}--BorderWidth: var(--#{$button}--m-link--BorderWidth, var(--pf-t--global--border--width--action--plain--default));
+      --_#{$button}--Color: var(--#{$button}--m-link--Color, var(--pf-t--global--text--color--brand--default));
+      --_#{$button}__icon--Color: var(--#{$button}--m-link__icon--Color, var(--pf-t--global--icon--color--brand--default));
+  
+      // Remaps read by --small and by --danger.
+      --#{$button}--m-small--PaddingInlineEnd: var(--#{$button}--m-link--m-small--PaddingInlineEnd, var(--pf-t--global--spacer--action--horizontal--plain--compact));
+      --#{$button}--m-small--PaddingInlineStart: var(--#{$button}--m-link--m-small--PaddingInlineStart, var(--pf-t--global--spacer--action--horizontal--plain--compact));
+      --#{$button}--m-danger--BackgroundColor: var(--#{$button}--m-link--m-danger--BackgroundColor, var(--pf-t--global--background--color--action--plain--default));
+      --#{$button}--m-danger--Color: var(--#{$button}--m-link--m-danger--Color, var(--pf-t--global--text--color--status--danger--default));
+      --#{$button}--m-danger__icon--Color: var(--#{$button}--m-link--m-danger__icon--Color, var(--pf-t--global--text--color--status--danger--default));
+      --#{$button}--m-danger--hover--BackgroundColor: var(--#{$button}--m-link--m-danger--hover--BackgroundColor, var(--pf-t--global--background--color--action--plain--hover));
+      --#{$button}--m-danger--hover--Color: var(--#{$button}--m-link--m-danger--hover--Color, var(--pf-t--global--text--color--status--danger--hover));
+      --#{$button}--m-danger--hover__icon--Color: var(--#{$button}--m-link--m-danger--hover__icon--Color, var(--pf-t--global--text--color--status--danger--hover));
+      --#{$button}--m-danger--m-clicked--BackgroundColor: var(--#{$button}--m-link--m-danger--m-clicked--BackgroundColor, var(--pf-t--global--background--color--action--plain--clicked));
+      --#{$button}--m-danger--m-clicked--Color: var(--#{$button}--m-link--m-danger--m-clicked--Color, var(--pf-t--global--text--color--status--danger--clicked));
+      --#{$button}--m-danger--m-clicked__icon--Color: var(--#{$button}--m-link--m-danger--m-clicked__icon--Color, var(--pf-t--global--text--color--status--danger--clicked));
+      
+      &#{$felt-button-hover} {
+        --_#{$button}--BackgroundColor: var(--#{$button}--m-link--hover--BackgroundColor, var(--pf-t--global--background--color--action--plain--hover));
+        --_#{$button}--BorderColor: var(--#{$button}--m-link--hover--BorderColor, var(--pf-t--global--border--color--high-contrast));
+        --_#{$button}--BorderWidth: var(--#{$button}--m-link--hover--BorderWidth, var(--pf-t--global--border--width--action--plain--hover));
+        --_#{$button}--Color: var(--#{$button}--m-link--hover--Color, var(--pf-t--global--text--color--brand--hover));
+        --_#{$button}__icon--state--Color: var(--#{$button}--m-link--hover__icon--Color, var(--pf-t--global--text--color--brand--hover));
+      }
+    
+      &#{$felt-button-clicked} {
+        --_#{$button}--BackgroundColor: var(--#{$button}--m-link--m-clicked--BackgroundColor, var(--pf-t--global--background--color--action--plain--clicked));
+        --_#{$button}--BorderColor: var(--#{$button}--m-link--m-clicked--BorderColor, var(--pf-t--global--border--color--high-contrast));
+        --_#{$button}--BorderWidth: var(--#{$button}--m-link--m-clicked--BorderWidth, var(--pf-t--global--border--width--action--plain--clicked));
+        --_#{$button}--Color: var(--#{$button}--m-link--m-clicked--Color, var(--pf-t--global--text--color--brand--clicked));
+        --_#{$button}__icon--state--Color: var(--#{$button}--m-link--m-clicked__icon--Color, var(--pf-t--global--text--color--brand--clicked));
+      }
+    }
+  
+  
+    // Control
+    &--control {
+      --_#{$button}--BorderRadius: var(--#{$button}--m-control--BorderRadius, var(--pf-t--global--border--radius--control--form-element));
+      --_#{$button}--PaddingInlineEnd: var(--#{$button}--m-control--PaddingInlineEnd, var(--pf-t--global--spacer--control--horizontal--default));
+      --_#{$button}--PaddingInlineStart: var(--#{$button}--m-control--PaddingInlineStart, var(--pf-t--global--spacer--control--horizontal--default));
+      --_#{$button}--BackgroundColor: var(--#{$button}--m-control--BackgroundColor, var(--pf-t--global--background--color--control--default));
+      --_#{$button}--BorderColor: var(--#{$button}--m-control--BorderColor, var(--pf-t--global--border--color--control--default));
+      --_#{$button}--BorderWidth: var(--#{$button}--m-control--BorderWidth, var(--pf-t--global--border--width--control--default));
+      --_#{$button}--Color: var(--#{$button}--m-control--Color, var(--pf-t--global--text--color--regular));
+      --_#{$button}__icon--Color: var(--#{$button}--m-control__icon--Color, var(--pf-t--global--icon--color--regular));
+      --#{$button}--m-small--PaddingInlineEnd: var(--#{$button}--m-control--m-small--PaddingInlineEnd, var(--pf-t--global--spacer--control--horizontal--compact));
+      --#{$button}--m-small--PaddingInlineStart: var(--#{$button}--m-control--m-small--PaddingInlineStart, var(--pf-t--global--spacer--control--horizontal--compact));
+      
+      &#{$felt-button-hover} {
+        --_#{$button}--BorderColor: var(--#{$button}--m-control--hover--BorderColor, var(--pf-t--global--border--color--hover));
+        --_#{$button}--BorderWidth: var(--#{$button}--m-control--hover--BorderWidth, var(--pf-t--global--border--width--control--hover));
+        --_#{$button}__icon--state--Color: var(--#{$button}--m-control--hover__icon--Color, var(--pf-t--global--icon--color--regular));
+      }
+    
+      &#{$felt-button-clicked} {
+        --_#{$button}--BorderColor: var(--#{$button}--m-control--m-clicked--BorderColor, var(--pf-t--global--border--color--clicked));
+        --_#{$button}--BorderWidth: var(--#{$button}--m-control--m-clicked--BorderWidth, var(--pf-t--global--border--width--control--clicked));
+        --_#{$button}--Color: var(--#{$button}--m-control--m-clicked--Color, var(--pf-t--global--text--color--regular));
+        --_#{$button}__icon--state--Color: var(--#{$button}--m-control--m-clicked__icon--Color, var(--pf-t--global--icon--color--regular));
+      }
+    
+    }
+  
+    // Plain
+    &--plain {
+      --_#{$button}--BorderRadius: var(--#{$button}--m-plain--BorderRadius, var(--pf-t--global--border--radius--action--plain--default));
+      --_#{$button}--PaddingInlineEnd: var(--#{$button}--m-plain--PaddingInlineEnd, var(--pf-t--global--spacer--action--horizontal--plain--default));
+      --_#{$button}--PaddingInlineStart: var(--#{$button}--m-plain--PaddingInlineStart, var(--pf-t--global--spacer--action--horizontal--plain--default));
+      --_#{$button}--BackgroundColor: var(--#{$button}--m-plain--BackgroundColor, var(--pf-t--global--background--color--action--plain--default));
+      --_#{$button}--BorderColor: var(--#{$button}--m-plain--BorderColor, transparent);
+      --_#{$button}--BorderWidth: var(--#{$button}--m-plain--BorderWidth, var(--pf-t--global--border--width--action--plain--default));
+      --_#{$button}--Color: var(--#{$button}--m-plain--Color, var(--pf-t--global--icon--color--regular));
+      --_#{$button}__icon--Color: var(--#{$button}--m-plain__icon--Color, var(--pf-t--global--text--color--regular));
+      --#{$button}__progress--Color: var(--#{$button}--m-in-progress--m-plain--Color, var(--pf-t--global--icon--color--brand--default));
+      --#{$button}--m-small--PaddingInlineEnd: var(--#{$button}--m-plain--m-small--PaddingInlineEnd, var(--pf-t--global--spacer--action--horizontal--plain--compact));
+      --#{$button}--m-small--PaddingInlineStart: var(--#{$button}--m-plain--m-small--PaddingInlineStart, var(--pf-t--global--spacer--action--horizontal--plain--compact));
+      --#{$button}--m-stateful--PaddingInlineEnd: var(--#{$button}--m-plain--PaddingInlineEnd, var(--pf-t--global--spacer--action--horizontal--plain--default));
+      --#{$button}--m-stateful--PaddingInlineStart: var(--#{$button}--m-plain--PaddingInlineStart, var(--pf-t--global--spacer--action--horizontal--plain--default));
+      --#{$button}--m-read--BackgroundColor: var(--#{$button}--m-plain--BackgroundColor, var(--pf-t--global--background--color--action--plain--default));
+      --#{$button}--m-read--hover--BackgroundColor: var(--#{$button}--m-plain--hover--BackgroundColor, var(--pf-t--global--background--color--action--plain--hover));
+      --#{$button}--m-read--m-clicked--BackgroundColor: var(--#{$button}--m-plain--m-clicked--BackgroundColor, var(--pf-t--global--background--color--action--plain--clicked));
+      --#{$button}--m-in-progress--child--Opacity: 0;
+      --#{$button}--m-in-progress--PaddingInlineEnd: var(--#{$button}--m-plain--PaddingInlineEnd, var(--pf-t--global--spacer--action--horizontal--plain--default));
+      --#{$button}--m-in-progress--PaddingInlineStart: var(--#{$button}--m-plain--PaddingInlineStart, var(--pf-t--global--spacer--action--horizontal--plain--default));
+      --_#{$button}__progress--InsetInlineStart: var(--#{$button}--m-in-progress--m-plain__progress--InsetInlineStart, 50%);
+      --_#{$button}__progress--TranslateX: var(--#{$button}--m-in-progress--m-plain__progress--TranslateX, -50%);
+      
+      &#{$felt-button-hover} {
+        --_#{$button}--BackgroundColor: var(--#{$button}--m-plain--hover--BackgroundColor, var(--pf-t--global--background--color--action--plain--hover));
+        --_#{$button}--BorderColor: var(--#{$button}--m-plain--hover--BorderColor, var(--pf-t--global--border--color--high-contrast));
+        --_#{$button}--BorderWidth: var(--#{$button}--m-plain--hover--BorderWidth, var(--pf-t--global--border--width--action--plain--hover));
+      }
+    
+      &#{$felt-button-clicked} {
+        --_#{$button}--BackgroundColor: var(--#{$button}--m-plain--m-clicked--BackgroundColor, var(--pf-t--global--background--color--action--plain--clicked));
+        --_#{$button}--BorderColor: var(--#{$button}--m-plain--m-clicked--BorderColor, var(--pf-t--global--border--color--high-contrast));
+        --_#{$button}--BorderWidth: var(--#{$button}--m-plain--m-clicked--BorderWidth, var(--pf-t--global--border--width--action--plain--clicked));
+        --_#{$button}--Color: var(--#{$button}--m-plain--m-clicked--Color, var(--pf-t--global--icon--color--regular));
+      }
+    }
+  
+  
+    // Stateful
+    &--stateful {
+      --_#{$button}--BorderRadius: var(--#{$button}--m-stateful--BorderRadius, var(--pf-t--global--border--radius--action--plain--default));
+      --_#{$button}--PaddingInlineEnd: var(--#{$button}--m-stateful--PaddingInlineEnd, var(--pf-t--global--spacer--control--horizontal--default));
+      --_#{$button}--PaddingInlineStart: var(--#{$button}--m-stateful--PaddingInlineStart, var(--pf-t--global--spacer--control--horizontal--default));
+      --#{$button}--m-small--PaddingInlineEnd: var(--#{$button}--m-stateful--m-small--PaddingInlineEnd, var(--pf-t--global--spacer--control--horizontal--compact));
+      --#{$button}--m-small--PaddingInlineStart: var(--#{$button}--m-stateful--m-small--PaddingInlineStart, var(--pf-t--global--spacer--control--horizontal--compact));
+    }
+  
+    // Read
+    &--read {
+      --_#{$button}--BackgroundColor: var(--#{$button}--m-read--BackgroundColor, var(--pf-t--global--background--color--control--default));
+      --_#{$button}--BorderColor: var(--#{$button}--m-read--BorderColor, var(--pf-t--global--border--color--control--default));
+      
+      &#{$felt-button-hover} {
+        --_#{$button}--BackgroundColor: var(--#{$button}--m-read--hover--BackgroundColor, var(--pf-t--global--background--color--control--default));
+        --_#{$button}--BorderColor: var(--#{$button}--m-read--hover--BorderColor, var(--pf-t--global--border--color--hover));
+      }
+    
+      &#{$felt-button-clicked} {
+        --_#{$button}--BackgroundColor: var(--#{$button}--m-read--m-clicked--BackgroundColor, var(--pf-t--global--background--color--control--default));
+        --_#{$button}--BorderColor: var(--#{$button}--m-read--m-clicked--BorderColor, var(--pf-t--global--border--color--clicked));
+      }
+    }
+  
+  
+    // Unread
+    &--unread {
+      --_#{$button}--BackgroundColor: var(--#{$button}--m-unread--BackgroundColor, var(--pf-t--global--color--status--unread--default));
+      --_#{$button}--Color: var(--#{$button}--m-unread--Color, var(--pf-t--global--text--color--status--unread--on-default--default));
+      --_#{$button}__icon--Color: var(--#{$button}--m-unread__icon--Color, var(--pf-t--global--icon--color--status--unread--on-default--default));
+      
+      &#{$felt-button-hover} {
+        --_#{$button}--BackgroundColor: var(--#{$button}--m-unread--hover--BackgroundColor, var(--pf-t--global--color--status--unread--hover));
+        --_#{$button}--Color: var(--#{$button}--m-unread--hover--Color, var(--pf-t--global--text--color--status--unread--on-default--hover));
+        --_#{$button}__icon--state--Color: var(--#{$button}--m-unread--hover__icon--Color, var(--pf-t--global--icon--color--status--unread--on-default--hover));
+      }
+    
+      &#{$felt-button-clicked} {
+        --_#{$button}--BackgroundColor: var(--#{$button}--m-unread--m-clicked--BackgroundColor, var(--pf-t--global--color--status--unread--clicked));
+        --_#{$button}--Color: var(--#{$button}--m-unread--m-clicked--Color, var(--pf-t--global--text--color--status--unread--on-default--clicked));
+        --_#{$button}__icon--state--Color: var(--#{$button}--m-unread--m-clicked__icon--Color, var(--pf-t--global--icon--color--status--unread--on-default--clicked));
+      }
+    }
+  
+  
+    // Attention
+    &--attention {
+      --_#{$button}--BackgroundColor: var(--#{$button}--m-attention--BackgroundColor, var(--pf-t--global--color--status--unread--attention--default));
+      --_#{$button}--Color: var(--#{$button}--m-attention--Color, var(--pf-t--global--text--color--status--unread--on-attention--default));
+      --_#{$button}__icon--Color: var(--#{$button}--m-attention__icon--Color, var(--pf-t--global--icon--color--status--unread--on-attention--default));
+      
+      &#{$felt-button-hover} {
+        --_#{$button}--BackgroundColor: var(--#{$button}--m-attention--hover--BackgroundColor, var(--pf-t--global--color--status--unread--attention--hover));
+        --_#{$button}--Color: var(--#{$button}--m-attention--hover--Color, var(--pf-t--global--text--color--status--unread--on-attention--hover));
+        --_#{$button}__icon--state--Color: var(--#{$button}--m-attention--hover__icon--Color, var(--pf-t--global--icon--color--status--unread--on-attention--hover));
+      }
+    
+      &#{$felt-button-clicked} {
+        --_#{$button}--BackgroundColor: var(--#{$button}--m-attention--m-clicked--BackgroundColor, var(--pf-t--global--color--status--unread--attention--clicked));
+        --_#{$button}--Color: var(--#{$button}--m-attention--m-clicked--Color, var(--pf-t--global--text--color--status--unread--on-attention--clicked));
+        --_#{$button}__icon--state--Color: var(--#{$button}--m-attention--m-clicked__icon--Color, var(--pf-t--global--icon--color--status--unread--on-attention--clicked));
+      }
+    }
+  
+  
+    // Warning
+    &--warning {
+      --_#{$button}--BackgroundColor: var(--#{$button}--m-warning--BackgroundColor, var(--pf-t--global--color--status--warning--default));
+      --_#{$button}--Color: var(--#{$button}--m-warning--Color, var(--pf-t--global--text--color--status--on-warning--default));
+      --_#{$button}__icon--Color: var(--#{$button}--m-warning__icon--Color, var(--pf-t--global--icon--color--status--on-warning--default));
+      
+      &#{$felt-button-hover} {
+        --_#{$button}--BackgroundColor: var(--#{$button}--m-warning--hover--BackgroundColor, var(--pf-t--global--color--status--warning--hover));
+        --_#{$button}--Color: var(--#{$button}--m-warning--hover--Color, var(--pf-t--global--text--color--status--on-warning--hover));
+        --_#{$button}__icon--state--Color: var(--#{$button}--m-warning--hover__icon--Color, var(--pf-t--global--icon--color--status--on-warning--hover));
+      }
+    
+      &#{$felt-button-clicked} {
+        --_#{$button}--BackgroundColor: var(--#{$button}--m-warning--m-clicked--BackgroundColor, var(--pf-t--global--color--status--warning--clicked));
+        --_#{$button}--Color: var(--#{$button}--m-warning--m-clicked--Color, var(--pf-t--global--text--color--status--on-warning--clicked));
+        --_#{$button}__icon--state--Color: var(--#{$button}--m-warning--m-clicked__icon--Color, var(--pf-t--global--icon--color--status--on-warning--clicked));
+      }
+    }
+  
+  
+    // Danger
+    &--danger {
+      --_#{$button}--BackgroundColor: var(--#{$button}--m-danger--BackgroundColor, var(--pf-t--global--color--status--danger--default));
+      --_#{$button}--Color: var(--#{$button}--m-danger--Color, var(--pf-t--global--text--color--status--on-danger--default));
+      --_#{$button}__icon--Color: var(--#{$button}--m-danger__icon--Color, var(--pf-t--global--icon--color--status--on-danger--default));
+   
+      &:not(.#{$button}--link) {
+        --_#{$button}--BorderColor: var(--#{$button}--m-secondary--m-danger--BorderColor, transparent);
+      }
+    
+      &#{$felt-button-hover} {
+        --_#{$button}--BackgroundColor: var(--#{$button}--m-danger--hover--BackgroundColor, var(--pf-t--global--color--status--danger--hover));
+        --_#{$button}--Color: var(--#{$button}--m-danger--hover--Color, var(--pf-t--global--text--color--status--on-danger--hover));
+        --_#{$button}__icon--state--Color: var(--#{$button}--m-danger--hover__icon--Color, var(--pf-t--global--icon--color--status--on-danger--hover));
+      }
+    
+      &:not(.#{$button}--link)#{$felt-button-hover} {
+        --_#{$button}--BorderColor: var(--#{$button}--m-danger--hover--BorderColor, var(--pf-t--global--border--color--status--danger--hover));
+      }
+    
+      &#{$felt-button-clicked} {
+        --_#{$button}--BackgroundColor: var(--#{$button}--m-danger--m-clicked--BackgroundColor, var(--pf-t--global--color--status--danger--clicked));
+        --_#{$button}--Color: var(--#{$button}--m-danger--m-clicked--Color, var(--pf-t--global--text--color--status--on-danger--clicked));
+        --_#{$button}__icon--state--Color: var(--#{$button}--m-danger--m-clicked__icon--Color, var(--pf-t--global--icon--color--status--on-danger--clicked));
+      }
+    
+      &:not(.#{$button}--link)#{$felt-button-clicked} {
+        --_#{$button}--BorderColor: var(--#{$button}--m-danger--m-clicked--BorderColor, transparent);
+      }
+    }
+  
+  }
+}
+
+//// Sizing
+@layer pf.sizing {
+  // No padding
+  .#{$button} {
+    &--no-padding {
+      --_#{$button}--Background--click: none; // no ripple
+      --_#{$button}--PaddingBlockEnd: var(--#{$button}--m-plain--m-no-padding--PaddingBlockEnd, 0);
+      --_#{$button}--PaddingBlockStart: var(--#{$button}--m-plain--m-no-padding--PaddingBlockStart, 0);
+      --_#{$button}--PaddingInlineEnd: var(--#{$button}--m-plain--m-no-padding--PaddingInlineEnd, 0);
+      --_#{$button}--PaddingInlineStart: var(--#{$button}--m-plain--m-no-padding--PaddingInlineStart, 0);
+      --_#{$button}--border--offset: var(--#{$button}--m-plain--m-no-padding--border--offset, calc(#{pf-size-prem(2px)} * -1)); // name is misleading (inset of ::after)
+      --#{$button}--m-small--PaddingInlineEnd: var(--#{$button}--m-plain--m-small--PaddingInlineEnd, var(--pf-t--global--spacer--action--horizontal--plain--compact));
+      --#{$button}--m-small--PaddingInlineStart: var(--#{$button}--m-plain--m-small--PaddingInlineStart, var(--pf-t--global--spacer--action--horizontal--plain--compact));
+      --_#{$button}--BackgroundColor: var(--#{$button}--m-plain--m-no-padding--BackgroundColor, transparent);
+      --_#{$button}__icon--Color: var(--#{$button}--m-plain--m-no-padding__icon--Color, var(--pf-t--global--icon--color--subtle));
+      
+      &#{$felt-button-hover} {
+        --_#{$button}__icon--state--Color: var(--#{$button}--m-plain--m-no-padding--hover__icon--Color, var(--pf-t--global--icon--color--regular));
+      }
+    }
+  
+    // Small
+    &--small {
+      --_#{$button}--PaddingBlockEnd: var(--#{$button}--m-small--PaddingBlockEnd, var(--pf-t--global--spacer--control--vertical--compact));
+      --_#{$button}--PaddingBlockStart: var(--#{$button}--m-small--PaddingBlockStart, var(--pf-t--global--spacer--control--vertical--compact));
+      --_#{$button}--PaddingInlineEnd: var(--#{$button}--m-small--PaddingInlineEnd, var(--pf-t--global--spacer--action--horizontal--compact));
+      --_#{$button}--PaddingInlineStart: var(--#{$button}--m-small--PaddingInlineStart, var(--pf-t--global--spacer--action--horizontal--compact));
+    }
+  
+    // Display-lg
+    &--display-lg {
+      --#{$button}--FontSize: var(--#{$button}--m-display-lg--FontSize, var(--pf-t--global--font--size--body--default));
+      --_#{$button}--PaddingBlockEnd: var(--#{$button}--m-display-lg--PaddingBlockEnd, var(--pf-t--global--spacer--control--vertical--spacious));
+      --_#{$button}--PaddingBlockStart: var(--#{$button}--m-display-lg--PaddingBlockStart, var(--pf-t--global--spacer--control--vertical--spacious));
+      --_#{$button}--PaddingInlineEnd: var(--#{$button}--m-display-lg--PaddingInlineEnd, var(--pf-t--global--spacer--action--horizontal--spacious));
+      --_#{$button}--PaddingInlineStart: var(--#{$button}--m-display-lg--PaddingInlineStart, var(--pf-t--global--spacer--action--horizontal--spacious));
+      --#{$button}--m-primary--BackgroundColor: var(--#{$button}--m-display-lg--m-primary--BackgroundColor, var(--pf-t--global--color--brand--accent--default));
+      --#{$button}--m-primary--Color: var(--#{$button}--m-display-lg--m-primary--Color, var(--pf-t--global--text--color--on-brand--accent--default));
+      --#{$button}--m-primary__icon--Color: var(--#{$button}--m-display-lg--m-primary__icon--Color, var(--pf-t--global--icon--color--on-brand--accent--default));
+      --#{$button}--m-primary--hover--BackgroundColor: var(--#{$button}--m-display-lg--m-primary--hover--BackgroundColor, var(--pf-t--global--color--brand--accent--hover));
+      --#{$button}--m-primary--hover--Color: var(--#{$button}--m-display-lg--m-primary--hover--Color, var(--pf-t--global--text--color--on-brand--accent--hover));
+      --#{$button}--m-primary--hover__icon--Color: var(--#{$button}--m-display-lg--m-primary--hover__icon--Color, var(--pf-t--global--icon--color--on-brand--accent--hover));
+      --#{$button}--m-primary--m-clicked--BackgroundColor: var(--#{$button}--m-display-lg--m-primary--m-clicked--BackgroundColor, var(--pf-t--global--color--brand--accent--clicked));
+      --#{$button}--m-primary--m-clicked--Color: var(--#{$button}--m-display-lg--m-primary--m-clicked--Color, var(--pf-t--global--text--color--on-brand--accent--clicked));
+      --#{$button}--m-primary--m-clicked__icon--Color: var(--#{$button}--m-display-lg--m-primary--m-clicked__icon--Color, var(--pf-t--global--icon--color--on-brand--accent--clicked));
+      --#{$button}--m-secondary--BorderColor: var(--#{$button}--m-display-lg--m-secondary--BorderColor, var(--pf-t--global--border--color--brand--accent--default));
+      --#{$button}--m-secondary--Color: var(--#{$button}--m-display-lg--m-secondary--Color, var(--pf-t--global--text--color--regular));
+      --#{$button}--m-secondary__icon--Color: var(--#{$button}--m-display-lg--m-secondary__icon--Color, var(--pf-t--global--icon--color--brand--accent--default));
+      --#{$button}--m-secondary--hover--BorderColor: var(--#{$button}--m-display-lg--m-secondary--hover--BorderColor, var(--pf-t--global--border--color--brand--accent--hover));
+      --#{$button}--m-secondary--hover--Color: var(--#{$button}--m-display-lg--m-secondary--hover--Color, var(--pf-t--global--text--color--regular));
+      --#{$button}--m-secondary--hover__icon--Color: var(--#{$button}--m-display-lg--m-secondary--hover__icon--Color, var(--pf-t--global--icon--color--brand--accent--hover));
+      --#{$button}--m-secondary--m-clicked--BorderColor: var(--#{$button}--m-display-lg--m-secondary--m-clicked--BorderColor, var(--pf-t--global--border--color--brand--accent--clicked));
+      --#{$button}--m-secondary--m-clicked--Color: var(--#{$button}--m-display-lg--m-secondary--m-clicked--Color, var(--pf-t--global--text--color--regular));
+      --#{$button}--m-secondary--m-clicked__icon--Color: var(--#{$button}--m-display-lg--m-secondary--m-clicked__icon--Color, var(--pf-t--global--icon--color--brand--accent--clicked));
+      --#{$button}--m-tertiary--hover--BorderColor: var(--#{$button}--m-display-lg--m-tertiary--hover--BorderColor, var(--pf-t--global--border--color--default));
+      --#{$button}--m-tertiary--m-clicked--BorderColor: var(--#{$button}--m-display-lg--m-tertiary--m-clicked--BorderColor, var(--pf-t--global--border--color--default));
+      
+      &#{$felt-button-hover} {
+        --_#{$button}--TextDecorationColor:
+          var(--#{$button}--m-display-lg--variant--hover--TextDecorationColor,
+              var(--#{$button}--m-display-lg--hover--TextDecorationColor, var(--pf-t--global--border--color--control--default)));
+        --_#{$button}--TextDecorationLine: var(--#{$button}--m-display-lg--hover--TextDecorationLine, var(--pf-t--global--text-decoration--link--line--hover));
+        --_#{$button}--TextDecorationStyle: var(--#{$button}--m-display-lg--hover--TextDecorationStyle, var(--pf-t--global--text-decoration--link--style--hover));
+      }
+    
+      &#{$felt-button-clicked} {
+        --_#{$button}--TextDecorationColor:
+          var(--#{$button}--m-display-lg--variant--clicked--TextDecorationColor,
+              var(--#{$button}--m-display-lg--m-clicked--TextDecorationColor, var(--pf-t--global--border--color--control--default)));
+        --_#{$button}--TextDecorationLine: var(--#{$button}--m-display-lg--m-clicked--TextDecorationLine, var(--pf-t--global--text-decoration--link--line--hover));
+        --_#{$button}--TextDecorationStyle: var(--#{$button}--m-display-lg--m-clicked--TextDecorationStyle, var(--pf-t--global--text-decoration--link--style--hover));
+        --_#{$button}--TextUnderlineOffset: var(--#{$button}--m-display-lg--m-clicked--TextUnderlineOffset, var(--pf-t--global--text-decoration--offset--hover));
+      }
+    }
+  
+  
+    // Inline
+    &--inline {
+      --_#{$button}--Background--click: none;
+      --_#{$button}--Display: var(--#{$button}--m-link--m-inline--Display, inline-flex);
+      --#{$button}--FontSize: var(--#{$button}--m-link--m-inline--FontSize, initial);
+      --#{$button}--FontWeight: var(--#{$button}--m-link--m-inline--FontWeight, initial);
+      --_#{$button}--JustifyContent: var(--#{$button}--m-link--m-inline--JustifyContent, flex-start);
+      --_#{$button}--LineHeight: var(--#{$button}--m-link--m-inline--LineHeight, initial);
+      --_#{$button}--TransitionDuration: var(--#{$button}--m-link--m-inline--TransitionDuration, var(--pf-t--global--motion--duration--fade--default), var(--pf-t--global--motion--duration--lg));
+      --_#{$button}--TransitionProperty: var(--#{$button}--m-link--m-inline--TransitionProperty, color, text-underline-offset);
+      --_#{$button}--TransitionTimingFunction: var(--#{$button}--m-link--m-inline--TransitionTimingFunction, var(--pf-t--global--motion--timing-function--accelerate), var(--pf-t--global--motion--timing-function--default));
+      --_#{$button}__progress--InsetInlineStart: var(--#{$button}--m-link--m-inline__progress--InsetInlineStart, var(--pf-t--global--spacer--xs));
+      --_#{$button}--PaddingBlockEnd: var(--#{$button}--m-link--m-inline--PaddingBlockEnd, 0);
+      --_#{$button}--PaddingBlockStart: var(--#{$button}--m-link--m-inline--PaddingBlockStart, 0);
+      --_#{$button}--PaddingInlineEnd: var(--#{$button}--m-link--m-inline--PaddingInlineEnd, 0);
+      --_#{$button}--PaddingInlineStart: var(--#{$button}--m-link--m-inline--PaddingInlineStart, 0);
+      --_#{$button}--m-progress--PaddingInlineEnd: 0;
+      --_#{$button}--m-progress--PaddingInlineStart: 0;
+      --_#{$button}--BackgroundColor: transparent;
+      --_#{$button}--BorderWidth: 0;
+      --_#{$button}--Color: var(--#{$button}--m-link--m-inline--Color, var(--pf-t--global--text--color--brand--default));
+      --_#{$button}--TextDecorationColor: var(--#{$button}--m-link--m-inline--TextDecorationColor, var(--pf-t--global--text-decoration--color--default));
+      --_#{$button}--TextDecorationLine: var(--#{$button}--m-link--m-inline--TextDecorationLine, var(--pf-t--global--text-decoration--link--line--default));
+      --_#{$button}--TextDecorationStyle: var(--#{$button}--m-link--m-inline--TextDecorationStyle, var(--pf-t--global--text-decoration--link--style--default));
+      --_#{$button}--TextUnderlineOffset: var(--#{$button}--m-link--m-inline--TextUnderlineOffset, var(--pf-t--global--text-decoration--offset--default));
+      --_#{$button}__icon--Color: var(--#{$button}--m-link--m-inline__icon--Color, var(--pf-t--global--icon--color--brand--default));
+      
+      @at-root span.#{$button}#{&} {
+        --#{$button}--m-link--m-inline--Display: var(--#{$button}--span--m-link--m-inline--Display, inline);
+        --#{$button}__icon--m-end--MarginInlineStart: var(--#{$button}--span--m-link--m-inline__icon--m-end--MarginInlineStart, var(--pf-t--global--spacer--gap--text-to-element--default));
+        --#{$button}__icon--m-start--MarginInlineEnd: var(--#{$button}--span--m-link--m-inline__icon--m-start--MarginInlineEnd, var(--pf-t--global--spacer--gap--text-to-element--default));
+      }
+    
+      &#{$felt-button-hover} {
+        --_#{$button}--Color: var(--#{$button}--m-link--m-inline--hover--Color, var(--pf-t--global--text--color--brand--hover));
+        --_#{$button}--TextDecorationColor: var(--#{$button}--m-link--m-inline--hover--TextDecorationColor, var(--pf-t--global--text-decoration--color--hover));
+        --_#{$button}--TextDecorationLine: var(--#{$button}--m-link--m-inline--hover--TextDecorationLine, var(--pf-t--global--text-decoration--link--line--hover));
+        --_#{$button}--TextDecorationStyle: var(--#{$button}--m-link--m-inline--hover--TextDecorationStyle, var(--pf-t--global--text-decoration--link--style--hover));
+        --_#{$button}--TextUnderlineOffset: var(--#{$button}--m-link--m-inline--hover--TextUnderlineOffset, var(--pf-t--global--text-decoration--offset--hover));
+        --_#{$button}__icon--state--Color: var(--#{$button}--m-link--m-inline--hover__icon--Color, var(--pf-t--global--icon--color--brand--hover));
+      }
+    
+      &#{$felt-button-clicked} {
+        --_#{$button}--Color: var(--#{$button}--m-link--m-inline--m-clicked--Color, var(--pf-t--global--text--color--brand--clicked));
+        --_#{$button}--TextDecorationColor: var(--#{$button}--m-link--m-inline--m-clicked--TextDecorationColor, var(--pf-t--global--text-decoration--color--hover));
+        --_#{$button}--TextDecorationLine: var(--#{$button}--m-link--m-inline--m-clicked--TextDecorationLine, var(--pf-t--global--text-decoration--link--line--hover));
+        --_#{$button}--TextDecorationStyle: var(--#{$button}--m-link--m-inline--m-clicked--TextDecorationStyle, var(--pf-t--global--text-decoration--link--style--hover));
+        --_#{$button}--TextUnderlineOffset: var(--#{$button}--m-link--m-inline--m-clicked--TextUnderlineOffset, var(--pf-t--global--text-decoration--offset--hover));
+        --_#{$button}__icon--state--Color: var(--#{$button}--m-link--m-inline--m-clicked__icon--Color, var(--pf-t--global--icon--color--brand--clicked));
+      }
+    }
+
+    // Block
+    &--block {
+      --_#{$button}--Display: var(--#{$button}--m-block--Display, flex);
+      --_#{$button}__progress--InsetBlockStart: 0;
+      --_#{$button}__progress--InsetInlineStart: 0;
+      --_#{$button}__progress--Position: relative;
+      --#{$button}__progress--TranslateY: 0;
+    }
+  }
+}
+
+//// Context
+@layer pf.context {
+  .#{$button} {
+    // Progress
+    &--progress {
+      --_#{$button}--PaddingInlineEnd: var(--_#{$button}--m-progress--PaddingInlineEnd, calc(var(--pf-t--global--spacer--control--horizontal--default) + var(--#{$button}__progress--width) / 2));
+      --_#{$button}--PaddingInlineStart: var(--_#{$button}--m-progress--PaddingInlineStart, calc(var(--pf-t--global--spacer--control--horizontal--default) + var(--#{$button}__progress--width) / 2));
+    }
+
+    // In progress
+    &--in-progress {
+      --_#{$button}--PaddingInlineEnd: var(--#{$button}--m-in-progress--PaddingInlineEnd, var(--pf-t--global--spacer--control--horizontal--default));
+      --_#{$button}--PaddingInlineStart: var(--#{$button}--m-in-progress--PaddingInlineStart, calc(var(--pf-t--global--spacer--control--horizontal--default) + var(--#{$button}__progress--width)));
+      --#{$button}--m-link--m-inline--PaddingInlineStart: var(--#{$button}--m-link--m-inline--m-in-progress--PaddingInlineStart, calc(var(--#{$button}--m-link--m-inline__progress--InsetInlineStart, var(--pf-t--global--spacer--xs)) + 1rem + var(--pf-t--global--spacer--sm)));
+    }
+  
+    // Favorited
+    &--favorited {
+      --_#{$button}__icon--favorite--Opacity: var(--#{$button}--m-favorited__icon--favorite--Opacity, 0);
+      --_#{$button}__icon--favorited--Opacity: var(--#{$button}--m-favorited__icon--favorited--Opacity, 1);
+      --_#{$button}__icon--Color: var(--#{$button}--m-favorited__icon--Color, var(--pf-t--global--color--favorite--default));
+      
+      &#{$felt-button-hover} {
+        --_#{$button}__icon--state--Color: var(--#{$button}--m-favorited--hover__icon--Color, var(--pf-t--global--color--favorite--hover));
+      }
+    }
+  
+  
+    // Settings
+    &--settings {
+      --_#{$button}__icon--TransitionDuration: var(--#{$button}--m-settings__icon--TransitionDuration, var(--pf-t--global--motion--duration--icon--long));
+      --_#{$button}__icon--TransitionProperty: rotate;
+      --_#{$button}__icon--TransitionTimingFunction: var(--#{$button}--m-settings__icon--TransitionTimingFunction, var(--pf-t--global--motion--timing-function--accelerate));
+      
+      &#{$felt-button-hover} {
+        --_#{$button}__icon--Rotate: var(--#{$button}--m-settings--hover__icon--Rotate, 60deg);
+        --_#{$button}__icon--TransitionDuration: var(--#{$button}--m-settings--hover__icon--TransitionDuration, var(--pf-t--global--motion--duration--icon--long));
+        --_#{$button}__icon--TransitionTimingFunction: var(--#{$button}--m-settings--hover__icon--TransitionTimingFunction, var(--pf-t--global--motion--timing-function--decelerate));
+      }
+    }
+  
+  
+    // Hamburger
+    &--hamburger {
+      --#{$button}__icon--TransitionDelay: var(--_#{$button}--hamburger-icon--TransitionDuration);
+      --_#{$button}__icon--TransitionDuration: 0s;
+      --_#{$button}__icon--TransitionProperty: scale;
+    }
+  
+    :where(.#{$pf-prefix}m-dir-rtl, [dir="rtl"]) &--hamburger {
+      --#{$button}--m-hamburger__icon--m-collapse--ScaleX: -1;
+      --#{$button}--m-hamburger__icon--m-expand--ScaleX: 1;
+    }
+  
+    // Expand / Collapse
+    &--expand {
+      --_#{$button}--hamburger-icon--arrow--path: var(--_#{$button}--hamburger-icon--arrow--collapse--path);
+      --_#{$button}--hamburger-icon--bottom--path: var(--_#{$button}--hamburger-icon--bottom--collapse--path);
+      --_#{$button}--hamburger-icon--top--path: var(--_#{$button}--hamburger-icon--top--collapse--path);
+      --#{$button}__icon--TransitionDelay: 0s;
+      --_#{$button}__icon--ScaleX: var(--#{$button}--m-hamburger__icon--m-expand--ScaleX, -1);
+    }
+  
+    &--collapse {
+      --_#{$button}--hamburger-icon--arrow--path: var(--_#{$button}--hamburger-icon--arrow--collapse--path);
+      --_#{$button}--hamburger-icon--bottom--path: var(--_#{$button}--hamburger-icon--bottom--collapse--path);
+      --_#{$button}--hamburger-icon--top--path: var(--_#{$button}--hamburger-icon--top--collapse--path);
+      --#{$button}__icon--TransitionDelay: 0s;
+      --_#{$button}__icon--ScaleX: var(--#{$button}--m-hamburger__icon--m-collapse--ScaleX, 1);
+    }
+  
+    // Circle
+    &--circle {
+      --_#{$button}--BorderRadius: var(--#{$button}--m-circle--BorderRadius, var(--pf-t--global--border--radius--pill));
+    }
+  }
+}
+
+//// Disabled
+@layer pf.disabled {
+  .#{$button} {
+    &#{$felt-button-disabled} {
+      --_#{$button}--BackgroundColor: var(--pf-t--global--background--color--disabled--default);
+      --_#{$button}--BorderColor: transparent;
+      --_#{$button}--Color: var(--pf-t--global--text--color--on-disabled);
+      --_#{$button}--TextDecorationColor: currentcolor;
+      --_#{$button}__icon--disabled--Color: var(--pf-t--global--icon--color--on-disabled);
+    }
+    
+    &--plain#{$felt-button-disabled} {
+      --_#{$button}--BackgroundColor: var(--#{$button}--m-plain--disabled--BackgroundColor, transparent);
+      --_#{$button}--Color: var(--#{$button}--m-plain--disabled--Color, var(--pf-t--global--text--color--disabled));
+      --_#{$button}__icon--disabled--Color: var(--#{$button}--m-plain--disabled__icon--Color, var(--pf-t--global--icon--color--disabled));
+    }
+  
+    &--inline#{$felt-button-disabled} {
+      --_#{$button}--BackgroundColor: transparent;
+      --_#{$button}--Color: var(--#{$button}--m-link--m-inline--disabled--Color, var(--pf-t--global--text--color--disabled));
+      --_#{$button}__icon--disabled--Color: var(--#{$button}--m-link--m-inline--disabled__icon--Color, var(--pf-t--global--icon--color--disabled));
+    }
+  
+    &--aria-disabled {
+      --#{$button}--m-link--m-inline--hover--TextDecorationLine: var(--#{$button}--m-link--m-inline--TextDecorationLine, var(--pf-t--global--text-decoration--link--line--default));
+      --#{$button}--m-link--m-inline--hover--TextDecorationStyle: var(--#{$button}--m-link--m-inline--TextDecorationStyle, var(--pf-t--global--text-decoration--link--style--default));
+    }
+  }
+}
+
+//// Declarations
 .#{$button} {
   position: relative;
-  display: var(--#{$button}--Display);
-  gap: var(--#{$button}--Gap);
-  align-items: var(--#{$button}--AlignItems);
-  justify-content: var(--#{$button}--JustifyContent);
+  display: var(--_#{$button}--Display);
+  gap: var(--#{$button}--Gap, var(--pf-t--global--spacer--gap--text-to-element--default));
+  align-items: var(--#{$button}--AlignItems, baseline);
+  justify-content: var(--_#{$button}--JustifyContent, center);
   min-width: var(--#{$button}--MinWidth, revert);
-  padding-block-start: var(--#{$button}--PaddingBlockStart);
-  padding-block-end: var(--#{$button}--PaddingBlockEnd);
-  padding-inline-start: var(--#{$button}--PaddingInlineStart);
-  padding-inline-end: var(--#{$button}--PaddingInlineEnd);
-  font-size: var(--#{$button}--FontSize, inherit);
-  font-weight: var(--#{$button}--FontWeight, inherit);
-  line-height: var(--#{$button}--LineHeight, inherit);
-  color: var(--#{$button}--Color);
+  padding-block-start: var(--_#{$button}--PaddingBlockStart, var(--pf-t--global--spacer--control--vertical--default));
+  padding-block-end: var(--_#{$button}--PaddingBlockEnd, var(--pf-t--global--spacer--control--vertical--default));
+  padding-inline-start: var(--_#{$button}--PaddingInlineStart, var(--pf-t--global--spacer--action--horizontal--default));
+  padding-inline-end: var(--_#{$button}--PaddingInlineEnd, var(--pf-t--global--spacer--action--horizontal--default));
+  font-size: var(--#{$button}--FontSize);
+  font-weight: var(--#{$button}--FontWeight);
+  line-height: var(--_#{$button}--LineHeight, var(--pf-t--global--font--line-height--body));
+  color: var(--#{$button}--Color, var(--_#{$button}--Color));
   text-align: center;
   white-space: nowrap;
-  text-decoration-line: var(--#{$button}--TextDecorationLine);
-  text-decoration-style: var(--#{$button}--TextDecorationStyle);
-  text-decoration-color: var(--#{$button}--TextDecorationColor);
-  cursor: pointer; // needed for when a button does not use <button> - eg, <span>
+  text-decoration-line: var(--#{$button}--TextDecorationLine, var(--_#{$button}--TextDecorationLine));
+  text-decoration-style: var(--#{$button}--TextDecorationStyle, var(--_#{$button}--TextDecorationStyle));
+  text-decoration-color: var(--#{$button}--TextDecorationColor, var(--_#{$button}--TextDecorationColor));
+  text-underline-offset: var(--#{$button}--TextUnderlineOffset, var(--_#{$button}--TextUnderlineOffset));
+  cursor: pointer;
   // stylelint-disable property-no-vendor-prefix
   -webkit-user-select: none;
   user-select: none;
   // stylelint-enable property-no-vendor-prefix
-  background: var(--#{$button}--BackgroundColor) var(--#{$button}--Background--click);
+  background: var(--#{$button}--BackgroundColor, var(--_#{$button}--BackgroundColor)) var(--_#{$button}--Background--click);
   border: 0;
-  border-start-start-radius: var(--#{$button}--BorderStartStartRadius, var(--#{$button}--BorderRadius));
-  border-start-end-radius: var(--#{$button}--BorderStartEndRadius, var(--#{$button}--BorderRadius));
-  border-end-start-radius: var(--#{$button}--BorderEndStartRadius, var(--#{$button}--BorderRadius));
-  border-end-end-radius: var(--#{$button}--BorderEndEndRadius, var(--#{$button}--BorderRadius));
-  scale: var(--#{$button}--ScaleX) var(--#{$button}--ScaleY);
-  transition-delay: var(--#{$button}--TransitionDelay);
-  transition-timing-function: var(--#{$button}--TransitionTimingFunction);
-  transition-duration: var(--#{$button}--TransitionDuration);
-  transition-property: var(--#{$button}--TransitionProperty);
-
+  border-start-start-radius: var(--#{$button}--BorderStartStartRadius, var(--_#{$button}--BorderRadius));
+  border-start-end-radius: var(--#{$button}--BorderStartEndRadius, var(--_#{$button}--BorderRadius));
+  border-end-start-radius: var(--#{$button}--BorderEndStartRadius, var(--_#{$button}--BorderRadius));
+  border-end-end-radius: var(--#{$button}--BorderEndEndRadius, var(--_#{$button}--BorderRadius));
+  scale: var(--#{$button}--ScaleX, var(--_#{$button}--ScaleX)) var(--#{$button}--ScaleY, var(--_#{$button}--ScaleY));
+  transition-delay: var(--#{$button}--TransitionDelay, 0s);
+  transition-timing-function: var(--_#{$button}--TransitionTimingFunction, var(--pf-t--global--motion--timing-function--accelerate));
+  transition-duration: var(--_#{$button}--TransitionDuration, var(--pf-t--global--motion--duration--fade--default));
+  transition-property: var(--_#{$button}--TransitionProperty);
+  
   &::after {
     position: absolute;
-    inset: var(--#{$button}--border--offset);
+    inset: var(--_#{$button}--border--offset, 0);
     pointer-events: none;
     content: "";
-    border: var(--#{$button}--BorderWidth) solid;
-    border-color: var(--#{$button}--BorderColor);
+    border: var(--#{$button}--BorderWidth, var(--_#{$button}--BorderWidth)) solid;
+    border-color: var(--#{$button}--BorderColor, var(--_#{$button}--BorderColor));
     border-radius: inherit;
     transition: inherit;
   }
 
-  // Primary
-  &.pf-m-primary {
-    --#{$button}--Color: var(--#{$button}--m-primary--Color);
-    --#{$button}--BackgroundColor: var(--#{$button}--m-primary--BackgroundColor);
-    --#{$button}__icon--Color: var(--#{$button}--m-primary__icon--Color);
-    --#{$button}--hover--Color: var(--#{$button}--m-primary--hover--Color);
-    --#{$button}--hover--BackgroundColor: var(--#{$button}--m-primary--hover--BackgroundColor);
-    --#{$button}--hover__icon--Color: var(--#{$button}--m-primary--hover__icon--Color);
-    --#{$button}--m-clicked--Color: var(--#{$button}--m-primary--m-clicked--Color);
-    --#{$button}--m-clicked--BackgroundColor: var(--#{$button}--m-primary--m-clicked--BackgroundColor);
-    --#{$button}--m-clicked__icon--Color: var(--#{$button}--m-primary--m-clicked__icon--Color);
-
-    .#{$badge}.pf-m-unread {
-      --#{$badge}--BorderColor: var(--#{$button}--m-primary__c-badge--BorderColor);
+  &#{$felt-button-hover} {
+    color: var(--#{$button}--hover--Color, var(--#{$button}--Color, var(--_#{$button}--Color)));
+    text-decoration-line: var(--#{$button}--hover--TextDecorationLine, var(--#{$button}--TextDecorationLine, var(--_#{$button}--TextDecorationLine)));
+    text-decoration-style: var(--#{$button}--hover--TextDecorationStyle, var(--#{$button}--TextDecorationStyle, var(--_#{$button}--TextDecorationStyle)));
+    text-decoration-color: var(--#{$button}--hover--TextDecorationColor, var(--#{$button}--TextDecorationColor, var(--_#{$button}--TextDecorationColor)));
+    text-underline-offset: var(--#{$button}--hover--TextUnderlineOffset, var(--#{$button}--TextUnderlineOffset, var(--_#{$button}--TextUnderlineOffset)));
+    outline-offset: var(--pf-t--global--focus-ring--position--offset);
+    background: var(--#{$button}--hover--BackgroundColor, var(--#{$button}--BackgroundColor, var(--_#{$button}--BackgroundColor))) var(--_#{$button}--Background--click);
+    scale: var(--#{$button}--hover--ScaleX, var(--#{$button}--ScaleX, var(--_#{$button}--ScaleX))) var(--#{$button}--hover--ScaleY, var(--#{$button}--ScaleY, var(--_#{$button}--ScaleY)));
+    
+    &::after {
+      border-color: var(--#{$button}--hover--BorderColor, var(--#{$button}--BorderColor, var(--_#{$button}--BorderColor)));
+      border-width: var(--#{$button}--hover--BorderWidth, var(--#{$button}--BorderWidth, var(--_#{$button}--BorderWidth)));
     }
-  }
-
-  // Secondary
-  &.pf-m-secondary {
-    --#{$button}--Color: var(--#{$button}--m-secondary--Color);
-    --#{$button}--BorderColor: var(--#{$button}--m-secondary--BorderColor);
-    --#{$button}--TransitionDuration: var(--#{$button}--m-secondary--TransitionDuration);
-    --#{$button}__icon--Color: var(--#{$button}--m-secondary__icon--Color);
-    --#{$button}--hover--Color: var(--#{$button}--m-secondary--hover--Color);
-    --#{$button}--hover--BorderColor: var(--#{$button}--m-secondary--hover--BorderColor);
-    --#{$button}--hover__icon--Color: var(--#{$button}--m-secondary--hover__icon--Color);
-    --#{$button}--m-clicked--Color: var(--#{$button}--m-secondary--m-clicked--Color);
-    --#{$button}--m-clicked--BorderColor: var(--#{$button}--m-secondary--m-clicked--BorderColor);
-    --#{$button}--m-clicked__icon--Color: var(--#{$button}--m-secondary--m-clicked__icon--Color);
-    --#{$button}--m-danger--Color: var(--#{$button}--m-secondary--m-danger--Color);
-    --#{$button}--m-danger__icon--Color: var(--#{$button}--m-secondary--m-danger__icon--Color);
-    --#{$button}--m-danger--hover--Color: var(--#{$button}--m-secondary--m-danger--hover--Color);
-    --#{$button}--m-danger--hover__icon--Color: var(--#{$button}--m-secondary--m-danger--hover__icon--Color);
-    --#{$button}--m-danger--m-clicked--Color: var(--#{$button}--m-secondary--m-danger--m-clicked--Color);
-    --#{$button}--m-danger--m-clicked__icon--Color: var(--#{$button}--m-secondary--m-danger--m-clicked__icon--Color);
-
-    &.pf-m-danger {
-      --#{$button}--m-secondary--BorderColor: var(--#{$button}--m-secondary--m-danger--BorderColor);
-      --#{$button}--m-secondary--hover--BorderColor: var(--#{$button}--m-secondary--m-danger--hover--BorderColor);
-      --#{$button}--m-secondary--m-clicked--BorderColor: var(--#{$button}--m-secondary--m-danger--m-clicked--BorderColor);
-      --#{$button}--m-danger--BackgroundColor: transparent;
-      --#{$button}--m-danger--hover--BackgroundColor: transparent;
-      --#{$button}--m-danger--m-clicked--BackgroundColor: transparent;
-    }
-  }
-
-  // Tertiary
-  &.pf-m-tertiary {
-    --#{$button}--Color: var(--#{$button}--m-tertiary--Color);
-    --#{$button}--BorderColor: var(--#{$button}--m-tertiary--BorderColor);
-    --#{$button}--TransitionDuration: var(--#{$button}--m-tertiary--TransitionDuration);
-    --#{$button}__icon--Color: var(--#{$button}--m-tertiary__icon--Color);
-    --#{$button}--hover--Color: var(--#{$button}--m-tertiary--hover--Color);
-    --#{$button}--hover--BorderColor: var(--#{$button}--m-tertiary--hover--BorderColor);
-    --#{$button}--hover__icon--Color: var(--#{$button}--m-tertiary--hover__icon--Color);
-    --#{$button}--m-clicked--Color: var(--#{$button}--m-tertiary--m-clicked--Color);
-    --#{$button}--m-clicked--BorderColor: var(--#{$button}--m-tertiary--m-clicked--BorderColor);
-    --#{$button}--m-clicked__icon--Color: var(--#{$button}--m-tertiary--m-clicked__icon--Color);
-  }
-
-  // Link
-  &.pf-m-link {
-    --#{$button}--PaddingInlineEnd: var(--#{$button}--m-link--PaddingInlineEnd);
-    --#{$button}--PaddingInlineStart: var(--#{$button}--m-link--PaddingInlineStart);
-    --#{$button}--Color: var(--#{$button}--m-link--Color);
-    --#{$button}--BorderWidth: var(--#{$button}--m-link--BorderWidth);
-    --#{$button}--hover--BorderColor: var(--#{$button}--m-link--hover--BorderColor);
-    --#{$button}--hover--BorderWidth: var(--#{$button}--m-link--hover--BorderWidth);
-    --#{$button}--m-clicked--BorderColor: var(--#{$button}--m-link--m-clicked--BorderColor);
-    --#{$button}--m-clicked--BorderWidth: var(--#{$button}--m-link--m-clicked--BorderWidth);
-    --#{$button}--BorderColor: var(--#{$button}--m-link--BorderColor);
-    --#{$button}--BorderRadius: var(--#{$button}--m-link--BorderRadius);
-    --#{$button}--BackgroundColor: var(--#{$button}--m-link--BackgroundColor);
-    --#{$button}__icon--Color: var(--#{$button}--m-link__icon--Color);
-    --#{$button}--hover--Color: var(--#{$button}--m-link--hover--Color);
-    --#{$button}--hover--BackgroundColor: var(--#{$button}--m-link--hover--BackgroundColor);
-    --#{$button}--hover__icon--Color: var(--#{$button}--m-link--hover__icon--Color);
-    --#{$button}--m-clicked--Color: var(--#{$button}--m-link--m-clicked--Color);
-    --#{$button}--m-clicked--BackgroundColor: var(--#{$button}--m-link--m-clicked--BackgroundColor);
-    --#{$button}--m-clicked__icon--Color: var(--#{$button}--m-link--m-clicked__icon--Color);
-    --#{$button}--m-small--PaddingInlineEnd: var(--#{$button}--m-link--m-small--PaddingInlineEnd);
-    --#{$button}--m-small--PaddingInlineStart: var(--#{$button}--m-link--m-small--PaddingInlineStart);
-
-    &.pf-m-inline {
-      @at-root span#{&} {
-        --#{$button}--m-link--m-inline--Display: var(--#{$button}--span--m-link--m-inline--Display);
-        --#{$button}__icon--m-start--MarginInlineEnd: var(--#{$button}--span--m-link--m-inline__icon--m-start--MarginInlineEnd);
-        --#{$button}__icon--m-end--MarginInlineStart: var(--#{$button}--span--m-link--m-inline__icon--m-end--MarginInlineStart);
-      }
-
-      --#{$button}--Display: var(--#{$button}--m-link--m-inline--Display);
-      --#{$button}--JustifyContent: var(--#{$button}--m-link--m-inline--JustifyContent);
-      --#{$button}--FontSize: var(--#{$button}--m-link--m-inline--FontSize);
-      --#{$button}--LineHeight: var(--#{$button}--m-link--m-inline--LineHeight);
-      --#{$button}--FontWeight: var(--#{$button}--m-link--m-inline--FontWeight);
-      --#{$button}--PaddingBlockStart: var(--#{$button}--m-link--m-inline--PaddingBlockStart);
-      --#{$button}--PaddingInlineEnd: var(--#{$button}--m-link--m-inline--PaddingInlineEnd);
-      --#{$button}--PaddingBlockEnd: var(--#{$button}--m-link--m-inline--PaddingBlockEnd);
-      --#{$button}--PaddingInlineStart: var(--#{$button}--m-link--m-inline--PaddingInlineStart);
-      --#{$button}--TransitionDuration: var(--#{$button}--m-link--m-inline--TransitionDuration);
-      --#{$button}--TransitionTimingFunction: var(--#{$button}--m-link--m-inline--TransitionTimingFunction);
-      --#{$button}--TransitionProperty: var(--#{$button}--m-link--m-inline--TransitionProperty);
-      --#{$button}--BackgroundColor: transparent;
-      --#{$button}__progress--InsetInlineStart: var(--#{$button}--m-link--m-inline__progress--InsetInlineStart);
-      --#{$button}--TextDecorationLine: var(--#{$button}--m-link--m-inline--TextDecorationLine);
-      --#{$button}--TextDecorationStyle: var(--#{$button}--m-link--m-inline--TextDecorationStyle);
-      --#{$button}--hover--BackgroundColor: transparent;
-      --#{$button}--m-clicked--BackgroundColor: transparent;
-      --#{$button}--disabled--BackgroundColor: transparent;
-      --#{$button}--disabled--Color: var(--#{$button}--m-link--m-inline--disabled--Color);
-      --#{$button}--disabled__icon--Color: var(--#{$button}--m-link--m-inline--disabled__icon--Color);
-      --#{$button}--m-link--Color: var(--#{$button}--m-link--m-inline--Color);
-      --#{$button}--m-link__icon--Color: var(--#{$button}--m-link--m-inline__icon--Color);
-      --#{$button}--TextDecorationColor: var(--#{$button}--m-link--m-inline--TextDecorationColor);
-      --#{$button}--hover--TextDecorationLine: var(--#{$button}--m-link--m-inline--hover--TextDecorationLine);
-      --#{$button}--hover--TextDecorationStyle: var(--#{$button}--m-link--m-inline--hover--TextDecorationStyle);
-      --#{$button}--hover--TextDecorationColor: var(--#{$button}--m-link--m-inline--hover--TextDecorationColor);
-      --#{$button}--m-clicked--TextDecorationLine: var(--#{$button}--m-link--m-inline--m-clicked--TextDecorationLine);
-      --#{$button}--m-clicked--TextDecorationStyle: var(--#{$button}--m-link--m-inline--m-clicked--TextDecorationStyle);
-      --#{$button}--m-clicked--TextDecorationColor: var(--#{$button}--m-link--m-inline--m-clicked--TextDecorationColor);
-      --#{$button}--m-clicked--TextUnderlineOffset: var(--#{$button}--m-link--m-inline--m-clicked--TextUnderlineOffset);
-      --#{$button}--m-link--hover--Color: var(--#{$button}--m-link--m-inline--hover--Color);
-      --#{$button}--m-link--hover__icon--Color: var(--#{$button}--m-link--m-inline--hover__icon--Color);
-      --#{$button}--m-link--m-clicked--Color: var(--#{$button}--m-link--m-inline--m-clicked--Color);
-      --#{$button}--m-link--m-clicked__icon--Color: var(--#{$button}--m-link--m-inline--m-clicked__icon--Color);
-      --#{$button}--BorderWidth: 0;
-      --#{$button}--hover--BorderWidth: 0;
-      --#{$button}--m-clicked--BorderWidth: 0;
-
-      text-align: start;
-      white-space: normal;
-      text-underline-offset: var(--#{$button}--m-link--m-inline--TextUnderlineOffset);
-      outline-offset: #{pf-size-prem(2px)};
-      background: transparent; // don't show the ripple effect for inline links
-
-      &:hover,
-      &:focus {
-        --#{$button}--m-link--m-inline--TextUnderlineOffset: var(--#{$button}--m-link--m-inline--hover--TextUnderlineOffset);
-      }
-
-      &:active,
-      &.pf-m-clicked {
-        --#{$button}--m-link--m-inline--TextUnderlineOffset: var(--#{$button}--m-link--m-inline--m-clicked--TextUnderlineOffset);
-      }
-    }
-
-    &.pf-m-danger {
-      --#{$button}--m-danger--Color: var(--#{$button}--m-link--m-danger--Color);
-      --#{$button}--m-danger--BackgroundColor: var(--#{$button}--m-link--m-danger--BackgroundColor);
-      --#{$button}--m-danger__icon--Color: var(--#{$button}--m-link--m-danger__icon--Color);
-      --#{$button}--m-danger--hover--Color: var(--#{$button}--m-link--m-danger--hover--Color);
-      --#{$button}--m-danger--hover--BackgroundColor: var(--#{$button}--m-link--m-danger--hover--BackgroundColor);
-      --#{$button}--m-danger--hover__icon--Color: var(--#{$button}--m-link--m-danger--hover__icon--Color);
-      --#{$button}--m-danger--m-clicked--Color: var(--#{$button}--m-link--m-danger--m-clicked--Color);
-      --#{$button}--m-danger--m-clicked--BackgroundColor: var(--#{$button}--m-link--m-danger--m-clicked--BackgroundColor);
-      --#{$button}--m-danger--m-clicked__icon--Color: var(--#{$button}--m-link--m-danger--m-clicked__icon--Color);
-    }
-
-    &.pf-m-display-lg {
-      --#{$button}--FontSize: var(--#{$button}--m-link--m-display-lg--FontSize);
-    }
-  }
-
-  // Warning
-  &.pf-m-warning {
-    --#{$button}--Color: var(--#{$button}--m-warning--Color);
-    --#{$button}--BackgroundColor: var(--#{$button}--m-warning--BackgroundColor);
-    --#{$button}__icon--Color: var(--#{$button}--m-warning__icon--Color);
-    --#{$button}--hover--Color: var(--#{$button}--m-warning--hover--Color);
-    --#{$button}--hover--BackgroundColor: var(--#{$button}--m-warning--hover--BackgroundColor);
-    --#{$button}--hover__icon--Color: var(--#{$button}--m-warning--hover__icon--Color);
-    --#{$button}--m-clicked--Color: var(--#{$button}--m-warning--m-clicked--Color);
-    --#{$button}--m-clicked--BackgroundColor: var(--#{$button}--m-warning--m-clicked--BackgroundColor);
-    --#{$button}--m-clicked__icon--Color: var(--#{$button}--m-warning--m-clicked__icon--Color);
-  }
-
-  // Danger
-  &.pf-m-danger {
-    --#{$button}--Color: var(--#{$button}--m-danger--Color);
-    --#{$button}--BackgroundColor: var(--#{$button}--m-danger--BackgroundColor);
-    --#{$button}__icon--Color: var(--#{$button}--m-danger__icon--Color);
-    --#{$button}--hover--Color: var(--#{$button}--m-danger--hover--Color);
-    --#{$button}--hover--BackgroundColor: var(--#{$button}--m-danger--hover--BackgroundColor);
-    --#{$button}--hover__icon--Color: var(--#{$button}--m-danger--hover__icon--Color);
-    --#{$button}--m-clicked--Color: var(--#{$button}--m-danger--m-clicked--Color);
-    --#{$button}--m-clicked--BackgroundColor: var(--#{$button}--m-danger--m-clicked--BackgroundColor);
-    --#{$button}--m-clicked__icon--Color: var(--#{$button}--m-danger--m-clicked__icon--Color);
-  }
-
-  // Control
-  &.pf-m-control {
-    --#{$button}--BorderRadius: var(--#{$button}--m-control--BorderRadius);
-    --#{$button}--PaddingInlineStart: var(--#{$button}--m-control--PaddingInlineStart);
-    --#{$button}--PaddingInlineEnd: var(--#{$button}--m-control--PaddingInlineEnd);
-    --#{$button}--Color: var(--#{$button}--m-control--Color);
-    --#{$button}--BackgroundColor: var(--#{$button}--m-control--BackgroundColor);
-    --#{$button}--BorderColor: var(--#{$button}--m-control--BorderColor);
-    --#{$button}--BorderWidth: var(--#{$button}--m-control--BorderWidth);
-    --#{$button}__icon--Color: var(--#{$button}--m-control__icon--Color);
-    --#{$button}--hover--Color: var(--#{$button}--m-control--hover--Color);
-    --#{$button}--hover--BackgroundColor: var(--#{$button}--m-control--hover--BackgroundColor);
-    --#{$button}--hover--BorderColor: var(--#{$button}--m-control--hover--BorderColor);
-    --#{$button}--hover--BorderWidth: var(--#{$button}--m-control--hover--BorderWidth);
-    --#{$button}--hover__icon--Color: var(--#{$button}--m-control--hover__icon--Color);
-    --#{$button}--m-clicked--Color: var(--#{$button}--m-control--m-clicked--Color);
-    --#{$button}--m-clicked--BackgroundColor: var(--#{$button}--m-control--m-clicked--BackgroundColor);
-    --#{$button}--m-clicked--BorderColor: var(--#{$button}--m-control--m-clicked--BorderColor);
-    --#{$button}--m-clicked--BorderWidth: var(--#{$button}--m-control--m-clicked--BorderWidth);
-    --#{$button}--m-clicked__icon--Color: var(--#{$button}--m-control--m-clicked__icon--Color);
-    --#{$button}--m-small--PaddingInlineEnd: var(--#{$button}--m-control--m-small--PaddingInlineEnd);
-    --#{$button}--m-small--PaddingInlineStart: var(--#{$button}--m-control--m-small--PaddingInlineStart);
-  }
-
-  // Icon buttons
-  &.pf-m-plain {
-    --#{$button}--BorderWidth: var(--#{$button}--m-plain--BorderWidth);
-    --#{$button}--hover--BorderColor: var(--#{$button}--m-plain--hover--BorderColor);
-    --#{$button}--hover--BorderWidth: var(--#{$button}--m-plain--hover--BorderWidth);
-    --#{$button}--m-clicked--BorderColor: var(--#{$button}--m-plain--m-clicked--BorderColor);
-    --#{$button}--m-clicked--BorderWidth: var(--#{$button}--m-plain--m-clicked--BorderWidth);
-    --#{$button}--BorderColor: var(--#{$button}--m-plain--BorderColor);
-    --#{$button}--BorderRadius: var(--#{$button}--m-plain--BorderRadius);
-    --#{$button}--Color: var(--#{$button}--m-plain--Color);
-    --#{$button}__icon--Color: var(--#{$button}--m-plain__icon--Color);
-    --#{$button}--BackgroundColor: var(--#{$button}--m-plain--BackgroundColor);
-    --#{$button}--PaddingInlineEnd: var(--#{$button}--m-plain--PaddingInlineEnd);
-    --#{$button}--PaddingInlineStart: var(--#{$button}--m-plain--PaddingInlineStart);
-    --#{$button}__progress--Color: var(--#{$button}--m-in-progress--m-plain--Color);
-    --#{$button}--hover--Color: var(--#{$button}--m-plain--hover--Color);
-    --#{$button}--hover--BackgroundColor: var(--#{$button}--m-plain--hover--BackgroundColor);
-    --#{$button}--m-clicked--Color: var(--#{$button}--m-plain--m-clicked--Color);
-    --#{$button}--m-clicked--BackgroundColor: var(--#{$button}--m-plain--m-clicked--BackgroundColor);
-    --#{$button}--disabled--Color: var(--#{$button}--m-plain--disabled--Color);
-    --#{$button}--disabled__icon--Color: var(--#{$button}--m-plain--disabled__icon--Color);
-    --#{$button}--disabled--BackgroundColor: var(--#{$button}--m-plain--disabled--BackgroundColor);
-    --#{$button}--m-small--PaddingInlineEnd: var(--#{$button}--m-plain--m-small--PaddingInlineEnd);
-    --#{$button}--m-small--PaddingInlineStart: var(--#{$button}--m-plain--m-small--PaddingInlineStart);
-    --#{$button}--m-stateful--PaddingInlineEnd: var(--#{$button}--m-plain--PaddingInlineEnd);
-    --#{$button}--m-stateful--PaddingInlineStart: var(--#{$button}--m-plain--PaddingInlineStart);
-    --#{$button}--m-read--hover--BackgroundColor: var(--#{$button}--m-plain--hover--BackgroundColor);
-    --#{$button}--m-read--m-clicked--BackgroundColor: var(--#{$button}--m-plain--m-clicked--BackgroundColor);
-    --#{$button}--m-read--BackgroundColor: var(--#{$button}--m-plain--BackgroundColor);
-
-    &.pf-m-no-padding {
-      --#{$button}__icon--Color: var(--#{$button}--m-plain--m-no-padding__icon--Color);
-      --#{$button}--BackgroundColor: var(--#{$button}--m-plain--m-no-padding--BackgroundColor);
-      --#{$button}--hover--BackgroundColor: var(--#{$button}--m-plain--m-no-padding--hover--BackgroundColor);
-      --#{$button}--m-clicked--BackgroundColor: var(--#{$button}--m-plain--m-no-padding--m-clicked--BackgroundColor);
-      --#{$button}--PaddingBlockStart: var(--#{$button}--m-plain--m-no-padding--PaddingBlockStart);
-      --#{$button}--PaddingBlockEnd: var(--#{$button}--m-plain--m-no-padding--PaddingBlockEnd);
-      --#{$button}--PaddingInlineEnd: var(--#{$button}--m-plain--m-no-padding--PaddingInlineEnd);
-      --#{$button}--PaddingInlineStart: var(--#{$button}--m-plain--m-no-padding--PaddingInlineStart);
-      --#{$button}--m-small--PaddingInlineEnd: var(--#{$button}--m-plain--m-no-padding--m-small--PaddingInlineEnd);
-      --#{$button}--m-small--PaddingInlineStart: var(--#{$button}--m-plain--m-no-padding--m-small--PaddingInlineStart);
-      --#{$button}--border--offset: var(--#{$button}--m-plain--m-no-padding--border--offset);
-
-      min-width: var(--#{$button}--m-plain--m-no-padding--MinWidth);
-      background: var(--#{$button}--BackgroundColor); // override the ripple background
-    }
-  }
-
-  // Stateful
-  &.pf-m-stateful {
-    --#{$button}--BorderRadius: var(--#{$button}--m-stateful--BorderRadius);
-    --#{$button}--PaddingInlineStart: var(--#{$button}--m-stateful--PaddingInlineStart);
-    --#{$button}--PaddingInlineEnd: var(--#{$button}--m-stateful--PaddingInlineEnd);
-    --#{$button}--m-small--PaddingInlineEnd: var(--#{$button}--m-stateful--m-small--PaddingInlineEnd);
-    --#{$button}--m-small--PaddingInlineStart: var(--#{$button}--m-stateful--m-small--PaddingInlineStart);
   }
   
-  // Read
-  &.pf-m-read {
-    --#{$button}--BackgroundColor: var(--#{$button}--m-read--BackgroundColor);
-    --#{$button}--BorderColor: var(--#{$button}--m-read--BorderColor);
-    --#{$button}--hover--BackgroundColor: var(--#{$button}--m-read--hover--BackgroundColor);
-    --#{$button}--hover--BorderColor: var(--#{$button}--m-read--hover--BorderColor);
-    --#{$button}--m-clicked--BackgroundColor: var(--#{$button}--m-read--m-clicked--BackgroundColor);
-    --#{$button}--m-clicked--BorderColor: var(--#{$button}--m-read--m-clicked--BorderColor);
+  &#{$felt-button-clicked} {
+    color: var(--#{$button}--clicked--Color, var(--#{$button}--Color, var(--_#{$button}--Color)));
+    text-decoration-line: var(--#{$button}--clicked--TextDecorationLine, var(--#{$button}--TextDecorationLine, var(--_#{$button}--TextDecorationLine)));
+    text-decoration-style: var(--#{$button}--clicked--TextDecorationStyle, var(--#{$button}--TextDecorationStyle, var(--_#{$button}--TextDecorationStyle)));
+    text-decoration-color: var(--#{$button}--clicked--TextDecorationColor, var(--#{$button}--TextDecorationColor, var(--_#{$button}--TextDecorationColor)));
+    text-underline-offset: var(--#{$button}--clicked--TextUnderlineOffset, var(--#{$button}--TextUnderlineOffset, var(--_#{$button}--TextUnderlineOffset)));
+    background: var(--#{$button}--clicked--BackgroundColor, var(--#{$button}--BackgroundColor, var(--_#{$button}--BackgroundColor))) var(--_#{$button}--Background--click);
+    
+    &::after {
+      border-color: var(--#{$button}--clicked--BorderColor, var(--#{$button}--BorderColor, var(--_#{$button}--BorderColor)));
+      border-width: var(--#{$button}--clicked--BorderWidth, var(--#{$button}--BorderWidth, var(--_#{$button}--BorderWidth)));
+    }
   }
-
-  // Unread
-  &.pf-m-unread {
-    --#{$button}--Color: var(--#{$button}--m-unread--Color);
-    --#{$button}--BackgroundColor: var(--#{$button}--m-unread--BackgroundColor);
-    --#{$button}__icon--Color: var(--#{$button}--m-unread__icon--Color);
-    --#{$button}--hover--Color: var(--#{$button}--m-unread--hover--Color);
-    --#{$button}--hover--BackgroundColor: var(--#{$button}--m-unread--hover--BackgroundColor);
-    --#{$button}--hover__icon--Color: var(--#{$button}--m-unread--hover__icon--Color);
-    --#{$button}--m-clicked--Color: var(--#{$button}--m-unread--m-clicked--Color);
-    --#{$button}--m-clicked--BackgroundColor: var(--#{$button}--m-unread--m-clicked--BackgroundColor);
-    --#{$button}--m-clicked__icon--Color: var(--#{$button}--m-unread--m-clicked__icon--Color);
-  }
-
-  // Attention
-  &.pf-m-attention {
-    --#{$button}--Color: var(--#{$button}--m-attention--Color);
-    --#{$button}--BackgroundColor: var(--#{$button}--m-attention--BackgroundColor);
-    --#{$button}__icon--Color: var(--#{$button}--m-attention__icon--Color);
-    --#{$button}--hover--Color: var(--#{$button}--m-attention--hover--Color);
-    --#{$button}--hover--BackgroundColor: var(--#{$button}--m-attention--hover--BackgroundColor);
-    --#{$button}--hover__icon--Color: var(--#{$button}--m-attention--hover__icon--Color);
-    --#{$button}--m-clicked--Color: var(--#{$button}--m-attention--m-clicked--Color);
-    --#{$button}--m-clicked--BackgroundColor: var(--#{$button}--m-attention--m-clicked--BackgroundColor);
-    --#{$button}--m-clicked__icon--Color: var(--#{$button}--m-attention--m-clicked__icon--Color);
-  }
-
-  &.pf-m-block {
-    --#{$button}--Display: var(--#{$button}--m-block--Display);
-    --#{$button}__progress--Position: relative;
-    --#{$button}__progress--InsetBlockStart: 0;
-    --#{$button}__progress--InsetInlineStart: 0;
-    --#{$button}__progress--TranslateY: 0;
   
-    width: var(--#{$button}--m-block--Width);
-    transition-duration: var(--#{$button}--m-progress--TransitionDuration);
-    transition-property: var(--#{$button}--m-progress--TransitionProperty);
-
-    .#{$button}__progress {
-      align-self: center;
+  &:active {
+    background-size: 100% 100%;
+    transition-duration: 0s;
+  }
+  
+  &#{$felt-button-disabled} {
+    color: var(--#{$button}--disabled--Color, var(--_#{$button}--Color));
+    text-decoration-color: var(--#{$button}--disabled--TextDecorationColor, var(--_#{$button}--TextDecorationColor));
+    background: var(--#{$button}--disabled--BackgroundColor, var(--_#{$button}--BackgroundColor)) var(--_#{$button}--Background--click);
+    
+    &::after {
+      border-color: var(--#{$button}--disabled--BorderColor, var(--_#{$button}--BorderColor));
     }
   }
-
-  &.pf-m-small {
-    --#{$button}--PaddingBlockStart: var(--#{$button}--m-small--PaddingBlockStart);
-    --#{$button}--PaddingInlineEnd: var(--#{$button}--m-small--PaddingInlineEnd);
-    --#{$button}--PaddingBlockEnd: var(--#{$button}--m-small--PaddingBlockEnd);
-    --#{$button}--PaddingInlineStart: var(--#{$button}--m-small--PaddingInlineStart);
+  
+  &:disabled,
+  &--disabled {
+    pointer-events: none;
   }
-
-  &.pf-m-display-lg {
-    --#{$button}--PaddingBlockStart: var(--#{$button}--m-display-lg--PaddingBlockStart);
-    --#{$button}--PaddingInlineEnd: var(--#{$button}--m-display-lg--PaddingInlineEnd);
-    --#{$button}--PaddingBlockEnd: var(--#{$button}--m-display-lg--PaddingBlockEnd);
-    --#{$button}--PaddingInlineStart: var(--#{$button}--m-display-lg--PaddingInlineStart);
-    --#{$button}--FontSize: var(--#{$button}--m-display-lg--FontSize);
-    --#{$button}--hover--TextDecorationColor: var(--#{$button}--m-display-lg--hover--TextDecorationColor);
-    --#{$button}--hover--TextDecorationLine: var(--#{$button}--m-display-lg--hover--TextDecorationLine);
-    --#{$button}--hover--TextDecorationStyle: var(--#{$button}--m-display-lg--hover--TextDecorationStyle);
-    --#{$button}--hover--TextUnderlineOffset: var(--#{$button}--m-display-lg--hover--TextUnderlineOffset);
-    --#{$button}--m-clicked--TextDecorationColor: var(--#{$button}--m-display-lg--m-clicked--TextDecorationColor);
-    --#{$button}--m-clicked--TextDecorationLine: var(--#{$button}--m-display-lg--m-clicked--TextDecorationLine);
-    --#{$button}--m-clicked--TextDecorationStyle: var(--#{$button}--m-display-lg--m-clicked--TextDecorationStyle);
-    --#{$button}--m-clicked--TextUnderlineOffset: var(--#{$button}--m-display-lg--m-clicked--TextUnderlineOffset);
-    --#{$button}--m-primary--Color: var(--#{$button}--m-display-lg--m-primary--Color);
-    --#{$button}--m-primary--BackgroundColor: var(--#{$button}--m-display-lg--m-primary--BackgroundColor);
-    --#{$button}--m-primary__icon--Color: var(--#{$button}--m-display-lg--m-primary__icon--Color);
-    --#{$button}--m-primary--hover--Color: var(--#{$button}--m-display-lg--m-primary--hover--Color);
-    --#{$button}--m-primary--hover--BackgroundColor: var(--#{$button}--m-display-lg--m-primary--hover--BackgroundColor);
-    --#{$button}--m-primary--hover__icon--Color: var(--#{$button}--m-display-lg--m-primary--hover__icon--Color);
-    --#{$button}--m-primary--m-clicked--Color: var(--#{$button}--m-display-lg--m-primary--m-clicked--Color);
-    --#{$button}--m-primary--m-clicked--BackgroundColor: var(--#{$button}--m-display-lg--m-primary--m-clicked--BackgroundColor);
-    --#{$button}--m-primary--m-clicked__icon--Color: var(--#{$button}--m-display-lg--m-primary--m-clicked__icon--Color);
-    --#{$button}--m-secondary--Color: var(--#{$button}--m-display-lg--m-secondary--Color);
-    --#{$button}--m-secondary--BorderColor: var(--#{$button}--m-display-lg--m-secondary--BorderColor);
-    --#{$button}--m-secondary__icon--Color: var(--#{$button}--m-display-lg--m-secondary__icon--Color);
-    --#{$button}--m-secondary--hover--Color: var(--#{$button}--m-display-lg--m-secondary--hover--Color);
-    --#{$button}--m-secondary--hover--BorderColor: var(--#{$button}--m-display-lg--m-secondary--hover--BorderColor);
-    --#{$button}--m-secondary--hover__icon--Color: var(--#{$button}--m-display-lg--m-secondary--hover__icon--Color);
-    --#{$button}--m-secondary--m-clicked--Color: var(--#{$button}--m-display-lg--m-secondary--m-clicked--Color);
-    --#{$button}--m-secondary--m-clicked--BorderColor: var(--#{$button}--m-display-lg--m-secondary--m-clicked--BorderColor);
-    --#{$button}--m-secondary--m-clicked__icon--Color: var(--#{$button}--m-display-lg--m-secondary--m-clicked__icon--Color);
-    --#{$button}--m-tertiary--hover--BorderColor: var(--#{$button}--m-display-lg--m-tertiary--hover--BorderColor);
-    --#{$button}--m-tertiary--m-clicked--BorderColor: var(--#{$button}--m-display-lg--m-tertiary--m-clicked--BorderColor);
-
-    &.pf-m-primary {
-      --#{$button}--hover--TextDecorationColor: var(--#{$button}--m-display-lg--m-primary--hover--TextDecorationColor);
-      --#{$button}--m-clicked--TextDecorationColor: var(--#{$button}--m-display-lg--m-primary--m-clicked--TextDecorationColor);
-    }
+  
+  &--aria-disabled {
+    cursor: default;
   }
-
-  &.pf-m-favorite .#{$button}__icon {
-    display: grid;
-    transition-timing-function: var(--#{$button}--m-favorite__icon--TransitionTimingFunction);
-    transition-duration: var(--#{$button}--m-favorite__icon--TransitionDuration);
-    transition-property: color;
+  
+  // Modifier declarations.
+  &--no-padding {
+    min-width: var(--#{$button}--m-plain--m-no-padding--MinWidth, auto);
   }
-
-  // Favorite button when favorited
-  &.pf-m-favorited {
-    --#{$button}__icon--Color: var(--#{$button}--m-favorited__icon--Color);
-    --#{$button}--m-plain--m-no-padding__icon--Color: var(--#{$button}--m-favorited__icon--Color);
-    --#{$button}--hover__icon--Color: var(--#{$button}--m-favorited--hover__icon--Color);
-    --#{$button}--m-plain--m-no-padding--hover__icon--Color: var(--#{$button}--m-favorited--hover__icon--Color);
-    --#{$button}__icon--favorite--Opacity: var(--#{$button}--m-favorited__icon--favorite--Opacity);
-    --#{$button}__icon--favorited--Opacity: var(--#{$button}--m-favorited__icon--favorited--Opacity);
+  
+  &--inline {
+    text-align: start;
+    white-space: normal;
+    outline-offset: #{pf-size-prem(2px)};
   }
-
-  // Favorite button will run an animation when favorited
-  &.pf-m-favorited .#{$button}__icon {
-    animation-name: #{$button}-icon-favorited;
-    animation-duration: var(--#{$button}--m-favorited__icon--AnimationDuration);
-    animation-timing-function: var(--#{$button}--m-favorited__icon--AnimationTimingFunction);
+  
+  &--block {
+    width: var(--#{$button}--m-block--Width, 100%);
+    transition-duration: var(--#{$button}--m-progress--TransitionDuration, var(--_#{$button}--TransitionDuration, var(--pf-t--global--motion--duration--fade--default)));
+    transition-property: var(--#{$button}--m-progress--TransitionProperty, var(--_#{$button}--TransitionProperty), padding);
   }
-
-  &.pf-m-settings {
-    --#{$button}__icon--TransitionProperty: rotate;
-    --#{$button}__icon--TransitionDuration: var(--#{$button}--m-settings__icon--TransitionDuration);
-    --#{$button}__icon--TransitionTimingFunction: var(--#{$button}--m-settings__icon--TransitionTimingFunction);
-    --#{$button}--hover__icon--TransitionProperty: rotate;
-    --#{$button}--hover__icon--TransitionDuration: var(--#{$button}--m-settings--hover__icon--TransitionDuration);
-    --#{$button}--hover__icon--TransitionTimingFunction: var(--#{$button}--m-settings--hover__icon--TransitionTimingFunction);
-    --#{$button}--hover__icon--Rotate: var(--#{$button}--m-settings--hover__icon--Rotate);
+  
+  &--block &__progress {
+    align-self: center;
   }
-
-  &.pf-m-hamburger {
-    --#{$button}__icon--TransitionDelay: var(--#{$button}--hamburger-icon--TransitionDuration);
-    --#{$button}__icon--TransitionDuration: 0s;
-    --#{$button}__icon--TransitionProperty: scale;
-    --#{$button}--hover__icon--TransitionDuration: 0s;
-    --#{$button}--hover__icon--TransitionProperty: scale;
-
-    @include pf-v6-rtl {
-      --#{$button}--m-hamburger__icon--m-expand--ScaleX: 1;
-      --#{$button}--m-hamburger__icon--m-collapse--ScaleX: -1;
-    }
-
-    &.pf-m-expand {
-      @include pf-v6-hamburger;
-    }
-
-    &.pf-m-collapse {
-      @include pf-v6-hamburger($collapse: true);
-    }
-  }
-
-  &.pf-m-circle {
-    --#{$button}--BorderRadius: var(--#{$button}--m-circle--BorderRadius);
-
+  
+  &--circle {
     min-width: revert;
     padding-inline: var(--pf-v6-c-button--PaddingBlockStart);
 
@@ -919,223 +774,154 @@
       min-height: 1lh;
     }
   }
-
-  &:hover,
-  &:focus {
-    --#{$button}--Color: var(--#{$button}--hover--Color);
-    --#{$button}--BackgroundColor: var(--#{$button}--hover--BackgroundColor);
-    --#{$button}--BorderColor: var(--#{$button}--hover--BorderColor);
-    --#{$button}--BorderWidth: var(--#{$button}--hover--BorderWidth);
-    --#{$button}--ScaleX: var(--#{$button}--hover--ScaleX);
-    --#{$button}--ScaleY: var(--#{$button}--hover--ScaleY);
-    --#{$button}--m-plain--m-no-padding__icon--Color: var(--#{$button}--m-plain--m-no-padding--hover__icon--Color);
-    --#{$button}__icon--Color: var(--#{$button}--hover__icon--Color);
-    --#{$button}__icon--TransitionTimingFunction: var(--#{$button}--hover__icon--TransitionTimingFunction);
-    --#{$button}__icon--TransitionDuration: var(--#{$button}--hover__icon--TransitionDuration);
-    --#{$button}__icon--TransitionProperty: var(--#{$button}--hover__icon--TransitionProperty);
-    --#{$button}__icon--Rotate: var(--#{$button}--hover__icon--Rotate);
-    --#{$button}__icon--ScaleX: var(--#{$button}--hover__icon--ScaleX);
-    --#{$button}__icon--ScaleY: var(--#{$button}--hover__icon--ScaleY);
-
-    text-decoration-line: var(--#{$button}--hover--TextDecorationLine);
-    text-decoration-style: var(--#{$button}--hover--TextDecorationStyle);
-    text-decoration-color: var(--#{$button}--hover--TextDecorationColor);
-    text-underline-offset: var(--#{$button}--hover--TextUnderlineOffset);
-    outline-offset: var(--pf-t--global--focus-ring--position--offset);
+  
+  &--in-progress > :not(&__progress) {
+    opacity: var(--#{$button}--m-in-progress--child--Opacity, 1);
   }
-
-  &:active,
-  &.pf-m-clicked {
-    --#{$button}--Color: var(--#{$button}--m-clicked--Color);
-    --#{$button}--BackgroundColor: var(--#{$button}--m-clicked--BackgroundColor);
-    --#{$button}--BorderWidth: var(--#{$button}--m-clicked--BorderWidth);
-    --#{$button}--BorderColor: var(--#{$button}--m-clicked--BorderColor);
-    --#{$button}__icon--Color: var(--#{$button}--m-clicked__icon--Color);
-
-    text-decoration-line: var(--#{$button}--m-clicked--TextDecorationLine);
-    text-decoration-style: var(--#{$button}--m-clicked--TextDecorationStyle);
-    text-decoration-color: var(--#{$button}--m-clicked--TextDecorationColor);
-    text-underline-offset: var(--#{$button}--m-clicked--TextUnderlineOffset);
+  
+  &--favorite &__icon {
+    display: grid;
+    transition-timing-function: var(--#{$button}--m-favorite__icon--TransitionTimingFunction, var(--pf-t--global--motion--timing-function--default));
+    transition-duration: var(--#{$button}--m-favorite__icon--TransitionDuration, var(--pf-t--global--motion--duration--icon--default));
+    transition-property: color;
   }
-
-  &:active {
-    background-size: 100% 100%; // apply the background surface for ripple
-    transition-duration: 0s; // transition immediately
+  
+  &--favorited &__icon {
+    animation-name: #{$button}-icon-favorited;
+    animation-duration: var(--#{$button}--m-favorited__icon--AnimationDuration, var(--pf-t--global--motion--duration--icon--long));
+    animation-timing-function: var(--#{$button}--m-favorited__icon--AnimationTimingFunction, var(--pf-t--global--motion--timing-function--default));
   }
-
-  // Disabled buttons
-  // These styles need to go after the button types because they need to override some of the type styling
-  &:disabled,
-  &.pf-m-disabled {
-    pointer-events: none;
-  }
-
-  &:disabled,
-  &.pf-m-disabled,
-  &.pf-m-aria-disabled {
-    color: var(--#{$button}--disabled--Color);
-    text-decoration-color: var(--#{$button}--disabled--TextDecorationColor);
-    background: var(--#{$button}--disabled--BackgroundColor) var(--#{$button}--Background--click);
-
-    &::after {
-      border-color: var(--#{$button}--disabled--BorderColor);
-    }
-
-    .#{$button}__icon {
-      color: var(--#{$button}--disabled__icon--Color);
-    }
-  }
-
-  &.pf-m-aria-disabled {
-    --#{$button}--m-link--m-inline--hover--TextDecorationLine: var(--#{$button}--TextDecorationLine);
-    --#{$button}--m-link--m-inline--hover--TextDecorationStyle: var(--#{$button}--TextDecorationStyle);
-
-    cursor: default;
-  }
-
-  &.pf-m-progress {
-    --#{$button}--PaddingInlineEnd: var(--#{$button}--m-progress--PaddingInlineEnd);
-    --#{$button}--PaddingInlineStart: var(--#{$button}--m-progress--PaddingInlineStart);
-  }
-
-  &.pf-m-in-progress {
-    --#{$button}--m-link--m-inline--PaddingInlineStart: var(--#{$button}--m-link--m-inline--m-in-progress--PaddingInlineStart);
-
-    &:not(.pf-m-plain) {
-      --#{$button}--PaddingInlineEnd: var(--#{$button}--m-in-progress--PaddingInlineEnd);
-      --#{$button}--PaddingInlineStart: var(--#{$button}--m-in-progress--PaddingInlineStart);
-    }
-
-    &.pf-m-plain {
-      --#{$button}__progress--InsetInlineStart: var(--#{$button}--m-in-progress--m-plain__progress--InsetInlineStart);
-      --#{$button}__progress--TranslateX: var(--#{$button}--m-in-progress--m-plain__progress--TranslateX);
-
-      > :not(.#{$button}__progress) {
-        opacity: 0;
-      }
-    }
-  }
-
-  &.pf-m-notify .#{$button}__icon {
+  
+  &--notify &__icon {
     animation-name: #{$button}-icon-notify;
-    animation-duration: var(--#{$button}--m-notify__icon--AnimationDuration--notify);
-    animation-timing-function: var(--#{$button}--m-notify__icon--AnimationTimingFunction--notify);
+    animation-duration: var(--#{$button}--m-notify__icon--AnimationDuration--notify, var(--pf-t--global--motion--duration--3xl));
+    animation-timing-function: var(--#{$button}--m-notify__icon--AnimationTimingFunction--notify, var(--pf-t--global--motion--timing-function--default));
+  }
+  
+  &--hamburger-icon {
+    path {
+      fill: none;
+      stroke: currentcolor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: d var(--_#{$button}--hamburger-icon--TransitionDuration) var(--_#{$button}--hamburger-icon--TransitionTimingFunction, var(--pf-t--global--motion--timing-function--decelerate));
+    }
+    
+    // stylelint-disable plugin/browser-compat
+    &--top {
+      d: var(--_#{$button}--hamburger-icon--top--path);
+    }
+    
+    &--middle {
+      d: var(--_#{$button}--hamburger-icon--middle--path);
+    }
+    
+    &--arrow {
+      d: var(--_#{$button}--hamburger-icon--arrow--path);
+    }
+    
+    &--bottom {
+      d: var(--_#{$button}--hamburger-icon--bottom--path);
+    }
+    // stylelint-enable plugin/browser-compat
   }
 
-  &.pf-m-docked {
+  &--docked {
     justify-content: flex-start;
     width: 100%;
+  }
+  
+  &--docked &__icon {
+    min-width: 1lh;
+  }
 
-    .#{$button}__icon {
-      min-width: 1lh;
+  // Elements
+  &__icon {
+    margin-inline-start: var(--_#{$button}__icon--MarginInlineStart, 0);
+    margin-inline-end: var(--_#{$button}__icon--MarginInlineEnd, 0);
+    color: var(--#{$button}__icon--Color, var(--_#{$button}__icon--Color));
+    rotate: var(--#{$button}__icon--Rotate, var(--_#{$button}__icon--Rotate));
+    scale: var(--#{$button}__icon--ScaleX, var(--_#{$button}__icon--ScaleX)) var(--#{$button}__icon--ScaleY, var(--_#{$button}__icon--ScaleY));
+    transition-delay: var(--#{$button}__icon--TransitionDelay, 0s);
+    transition-timing-function: var(--#{$button}__icon--TransitionTimingFunction, var(--_#{$button}__icon--TransitionTimingFunction));
+    transition-duration: var(--#{$button}__icon--TransitionDuration, var(--_#{$button}__icon--TransitionDuration));
+    transition-property: var(--#{$button}__icon--TransitionProperty, var(--_#{$button}__icon--TransitionProperty));
+
+    &-favorite,
+    &-favorited {
+      grid-area: 1 / 1 / 1 / 1;
+      transition-duration: var(--#{$button}__icon--favorite--TransitionDuration, var(--pf-t--global--motion--duration--icon--default));
+      transition-property: opacity;
     }
 
-    @media (min-width: $pf-v6-global--breakpoint--dock--desktop) {
-      justify-content: center;
+    &-favorite {
+      opacity: var(--_#{$button}__icon--favorite--Opacity, 1);
+    }
 
-      .#{$button}__text {
-        display: none;
-      }
+    &-favorited {
+      opacity: var(--_#{$button}__icon--favorited--Opacity, 0);
     }
   }
 
-  @at-root :is(.#{$page}__dock, .#{$compass}__dock).pf-m-expanded &.pf-m-docked {
-    justify-content: flex-start;
-    width: 100%;
+  &#{$felt-button-hover} &__icon {
+    color: var(--#{$button}__icon--hover--Color, var(--_#{$button}__icon--state--Color, var(--pf-t--global--icon--color--regular)));
+    rotate: var(--#{$button}__icon--hover--Rotate, var(--#{$button}__icon--Rotate, var(--_#{$button}__icon--Rotate)));
+    scale: var(--#{$button}__icon--hover--ScaleX, var(--#{$button}__icon--ScaleX, var(--_#{$button}__icon--ScaleX))) var(--#{$button}__icon--hover--ScaleY, var(--#{$button}__icon--ScaleY, var(--_#{$button}__icon--ScaleY)));
+  }
 
-    .#{$button}__text {
-      display: revert;
+  &#{$felt-button-clicked} &__icon {
+    color: var(--#{$button}__icon--clicked--Color, var(--_#{$button}__icon--state--Color, var(--pf-t--global--icon--color--regular)));
+  }
+
+  &#{$felt-button-disabled} &__icon {
+    color: var(--#{$button}__icon--disabled--Color, var(--_#{$button}__icon--disabled--Color));
+  }
+
+  &__progress {
+    position: var(--_#{$button}__progress--Position, absolute);
+    inset-block-start: var(--_#{$button}__progress--InsetBlockStart, 50%);
+    inset-inline-start: var(--_#{$button}__progress--InsetInlineStart, var(--pf-t--global--spacer--control--horizontal--default));
+    line-height: 1;
+    color: var(--#{$button}__progress--Color);
+    transform: translate(var(--_#{$button}__progress--TranslateX, 0), var(--#{$button}__progress--TranslateY, -50%));
+
+    // might need to move this to the spinner component
+    .#{$spinner} {
+      --#{$spinner}--Color: currentcolor;
     }
   }
-}
 
-.#{$button}__icon {
-  margin-inline-start: var(--#{$button}__icon--MarginInlineStart);
-  margin-inline-end: var(--#{$button}__icon--MarginInlineEnd);
-  color: var(--#{$button}__icon--Color);
-  rotate: var(--#{$button}__icon--Rotate);
-  scale: var(--#{$button}__icon--ScaleX) var(--#{$button}__icon--ScaleY);
-  transition-delay: var(--#{$button}__icon--TransitionDelay);
-  transition-timing-function: var(--#{$button}__icon--TransitionTimingFunction);
-  transition-duration: var(--#{$button}__icon--TransitionDuration);
-  transition-property: var(--#{$button}__icon--TransitionProperty);
-
-  &.pf-m-start {
-    --#{$button}__icon--MarginInlineEnd: var(--#{$button}__icon--m-start--MarginInlineEnd);
+  &__text {
+    // stylelint-disable property-disallowed-list
+    text-decoration: inherit;
+    // stylelint-enable property-disallowed-list
   }
 
-  &.pf-m-end {
-    --#{$button}__icon--MarginInlineStart: var(--#{$button}__icon--m-end--MarginInlineStart);
+  &__count {
+    display: inline-flex;
+    align-items: center;
   }
 }
 
-.#{$button}__icon-favorite,
-.#{$button}__icon-favorited {
-  grid-area: 1 / 1 / 1 / 1;
-  transition-duration: var(--#{$button}__icon--favorite--TransitionDuration);
-  transition-property: opacity;
-}
+// Docked
+@media (min-width: $pf-v6-global--breakpoint--dock--desktop) {
+  .#{$button}--docked {
+    justify-content: center;
+  }
 
-.#{$button}__icon-favorite {
-  opacity: var(--#{$button}__icon--favorite--Opacity);
-}
-
-.#{$button}__icon-favorited {
-  opacity: var(--#{$button}__icon--favorited--Opacity);
-}
-
-.#{$button}__progress {
-  position: var(--#{$button}__progress--Position);
-  inset-block-start: var(--#{$button}__progress--InsetBlockStart);
-  inset-inline-start: var(--#{$button}__progress--InsetInlineStart);
-  line-height: 1;
-  color: var(--#{$button}__progress--Color);
-  transform: translate(var(--#{$button}__progress--TranslateX), var(--#{$button}__progress--TranslateY));
-
-  .#{$spinner} {
-    --#{$spinner}--Color: currentcolor;
+  .#{$button}--docked .#{$button}__text {
+    display: none;
   }
 }
 
-// enable inline link to have underline when used with truncate
-.#{$button}__text {
-  // stylelint-disable property-disallowed-list
-  text-decoration: inherit;
-  // stylelint-enable property-disallowed-list
+:is(.#{$page}__dock, .#{$compass}__dock).pf-m-expanded .#{$button}--docked {
+  justify-content: flex-start;
+  width: 100%;
 }
 
-.#{$button}__count {
-  display: inline-flex;
-  align-items: center;
+:is(.#{$page}__dock, .#{$compass}__dock).pf-m-expanded .#{$button}--docked .#{$button}__text {
+  display: revert;
 }
-
-.#{$button}--hamburger-icon {
-  path {
-    fill: none;
-    stroke: currentcolor;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    transition: d var(--#{$button}--hamburger-icon--TransitionDuration) var(--#{$button}--hamburger-icon--TransitionTimingFunction);
-  }
-}
-
-// stylelint-disable plugin/browser-compat
-.#{$button}--hamburger-icon--top {
-  d: var(--#{$button}--hamburger-icon--top--path);
-}
-
-.#{$button}--hamburger-icon--middle {
-  d: var(--#{$button}--hamburger-icon--middle--path);
-}
-
-.#{$button}--hamburger-icon--arrow {
-  d: var(--#{$button}--hamburger-icon--arrow--path);
-}
-
-.#{$button}--hamburger-icon--bottom {
-  d: var(--#{$button}--hamburger-icon--bottom--path);
-}
-// stylelint-enable
 
 @keyframes #{$button}-icon-notify {
   33% {
@@ -1152,3 +938,4 @@
     scale: 1.5;
   }
 }
+
