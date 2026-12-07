@@ -22,6 +22,11 @@ import './Button.css'
 {{> button--variations button--IsSmall=true}}
 ```
 
+### Large buttons
+```hbs
+{{> button--variations button--IsLarge=true}}
+```
+
 ### Disabled
 ```hbs
 {{> button--variations button--IsDisabled=true}}
@@ -32,7 +37,7 @@ import './Button.css'
 {{> button--variations button--IsAriaDisabled=true}}
 ```
 
-### Links as buttons
+<!-- ### Links as buttons
 ```hbs
 {{#> button button--IsAnchor=true button--url="https://www.w3.org/TR/WCAG20-TECHS/ARIA8.html#ARIA8-examples" button--IsPrimary=true}}
   Primary link to W3.org
@@ -57,7 +62,7 @@ import './Button.css'
 {{#> button button--IsAnchor=true button--url="https://www.w3.org/TR/WCAG20-TECHS/ARIA8.html#ARIA8-examples" button--IsLink=true button--IsDanger=true}}
   Link danger to W3.org
 {{/button}}
-```
+``` -->
 
 ### Inline link as span
 ```hbs
@@ -100,7 +105,7 @@ Sed hendrerit nisi in cursus maximus. Ut malesuada nisi turpis, in condimentum v
 {{/button}}
 ```
 
-### Call to action
+<!-- ### Call to action
 ```hbs
 {{#*inline "cta-buttons"}}
   {{#> button button--IsPrimary=true }}
@@ -128,7 +133,7 @@ Sed hendrerit nisi in cursus maximus. Ut malesuada nisi turpis, in condimentum v
 <strong>disabled</strong>
 <br>
 {{> cta-buttons button--IsDisabled=true button--IsDisplayLg=true}}
-```
+``` -->
 
 ### Progress
 ```hbs

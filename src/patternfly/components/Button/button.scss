@@ -421,37 +421,17 @@ $felt-button-disabled: ":is(:disabled, .#{$button}--disabled, .#{$button}--aria-
     }
   
     // Display-lg
-    &--display-lg {
-      --#{$button}--FontSize: var(--#{$button}--m-display-lg--FontSize, var(--pf-t--global--font--size--body--default));
+    &--large {
       --_#{$button}--PaddingBlockEnd: var(--#{$button}--m-display-lg--PaddingBlockEnd, var(--pf-t--global--spacer--control--vertical--spacious));
       --_#{$button}--PaddingBlockStart: var(--#{$button}--m-display-lg--PaddingBlockStart, var(--pf-t--global--spacer--control--vertical--spacious));
       --_#{$button}--PaddingInlineEnd: var(--#{$button}--m-display-lg--PaddingInlineEnd, var(--pf-t--global--spacer--action--horizontal--spacious));
       --_#{$button}--PaddingInlineStart: var(--#{$button}--m-display-lg--PaddingInlineStart, var(--pf-t--global--spacer--action--horizontal--spacious));
-      --#{$button}--m-primary--BackgroundColor: var(--#{$button}--m-display-lg--m-primary--BackgroundColor, var(--pf-t--global--color--brand--accent--default));
-      --#{$button}--m-primary--Color: var(--#{$button}--m-display-lg--m-primary--Color, var(--pf-t--global--text--color--on-brand--accent--default));
-      --#{$button}--m-primary__icon--Color: var(--#{$button}--m-display-lg--m-primary__icon--Color, var(--pf-t--global--icon--color--on-brand--accent--default));
-      --#{$button}--m-primary--hover--BackgroundColor: var(--#{$button}--m-display-lg--m-primary--hover--BackgroundColor, var(--pf-t--global--color--brand--accent--hover));
-      --#{$button}--m-primary--hover--Color: var(--#{$button}--m-display-lg--m-primary--hover--Color, var(--pf-t--global--text--color--on-brand--accent--hover));
-      --#{$button}--m-primary--hover__icon--Color: var(--#{$button}--m-display-lg--m-primary--hover__icon--Color, var(--pf-t--global--icon--color--on-brand--accent--hover));
-      --#{$button}--m-primary--m-clicked--BackgroundColor: var(--#{$button}--m-display-lg--m-primary--m-clicked--BackgroundColor, var(--pf-t--global--color--brand--accent--clicked));
-      --#{$button}--m-primary--m-clicked--Color: var(--#{$button}--m-display-lg--m-primary--m-clicked--Color, var(--pf-t--global--text--color--on-brand--accent--clicked));
-      --#{$button}--m-primary--m-clicked__icon--Color: var(--#{$button}--m-display-lg--m-primary--m-clicked__icon--Color, var(--pf-t--global--icon--color--on-brand--accent--clicked));
-      --#{$button}--m-secondary--BorderColor: var(--#{$button}--m-display-lg--m-secondary--BorderColor, var(--pf-t--global--border--color--brand--accent--default));
-      --#{$button}--m-secondary--Color: var(--#{$button}--m-display-lg--m-secondary--Color, var(--pf-t--global--text--color--regular));
-      --#{$button}--m-secondary__icon--Color: var(--#{$button}--m-display-lg--m-secondary__icon--Color, var(--pf-t--global--icon--color--brand--accent--default));
-      --#{$button}--m-secondary--hover--BorderColor: var(--#{$button}--m-display-lg--m-secondary--hover--BorderColor, var(--pf-t--global--border--color--brand--accent--hover));
-      --#{$button}--m-secondary--hover--Color: var(--#{$button}--m-display-lg--m-secondary--hover--Color, var(--pf-t--global--text--color--regular));
-      --#{$button}--m-secondary--hover__icon--Color: var(--#{$button}--m-display-lg--m-secondary--hover__icon--Color, var(--pf-t--global--icon--color--brand--accent--hover));
-      --#{$button}--m-secondary--m-clicked--BorderColor: var(--#{$button}--m-display-lg--m-secondary--m-clicked--BorderColor, var(--pf-t--global--border--color--brand--accent--clicked));
-      --#{$button}--m-secondary--m-clicked--Color: var(--#{$button}--m-display-lg--m-secondary--m-clicked--Color, var(--pf-t--global--text--color--regular));
-      --#{$button}--m-secondary--m-clicked__icon--Color: var(--#{$button}--m-display-lg--m-secondary--m-clicked__icon--Color, var(--pf-t--global--icon--color--brand--accent--clicked));
-      --#{$button}--m-tertiary--hover--BorderColor: var(--#{$button}--m-display-lg--m-tertiary--hover--BorderColor, var(--pf-t--global--border--color--default));
-      --#{$button}--m-tertiary--m-clicked--BorderColor: var(--#{$button}--m-display-lg--m-tertiary--m-clicked--BorderColor, var(--pf-t--global--border--color--default));
       
       &#{$felt-button-hover} {
         --_#{$button}--TextDecorationColor:
           var(--#{$button}--m-display-lg--variant--hover--TextDecorationColor,
-              var(--#{$button}--m-display-lg--hover--TextDecorationColor, var(--pf-t--global--border--color--control--default)));
+          var(--#{$button}--m-display-lg--hover--TextDecorationColor, 
+          var(--pf-t--global--border--color--control--default)));
         --_#{$button}--TextDecorationLine: var(--#{$button}--m-display-lg--hover--TextDecorationLine, var(--pf-t--global--text-decoration--link--line--hover));
         --_#{$button}--TextDecorationStyle: var(--#{$button}--m-display-lg--hover--TextDecorationStyle, var(--pf-t--global--text-decoration--link--style--hover));
       }
