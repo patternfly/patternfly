@@ -1,4 +1,4 @@
-<span class="{{pfv}}button__icon
+<span class="{{feltv}}button__icon
   {{#unless button--IsIcon}}
     {{ternary button-icon--IsEnd 'pf-m-end' 'pf-m-start'}}
   {{/unless}}
@@ -7,8 +7,8 @@
     {{{button-icon--attribute}}}
   {{/if}}>
   {{#if button--IsFavorite}}
-    <span class="{{pfv}}button__icon-favorite">{{> icon-outlined-star}}</span>
-    <span class="{{pfv}}button__icon-favorited">{{> icon-star}}</span>
+    <span class="{{feltv}}button__icon-favorite">{{> icon-outlined-star}}</span>
+    <span class="{{feltv}}button__icon-favorited">{{> icon-star}}</span>
   {{else if button--IsSettings}}
     {{feltIcon "rh-ui-settings-fill"}}
   {{else if button--IsHamburger}}

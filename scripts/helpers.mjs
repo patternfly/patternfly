@@ -386,6 +386,25 @@ export const prefix = function (term) {
   return pfv('c') + term;
 }
 
+/**
+ * Builds the felt class name prefix. Unlike pfv, felt class names are unversioned.
+ * Usage: {{feltv}} -> felt-c-, {{feltv 'l'}} -> felt-l-, {{feltv 'unset-prefix'}} -> felt-
+ */
+export const feltv = (type) => {
+  const namespace = 'felt-';
+  let prefix = 'c-';
+
+  if (type === 'unset-prefix') {
+    prefix = '';
+  } else if (type === 'unset-version') {
+    // no-op: felt class names are unversioned, kept for parity with pfv
+  } else if (typeof type === 'string' && type.length) {
+    prefix = type + '-';
+  }
+
+  return namespace + prefix;
+};
+
 // ======================================================================================
 // feltIcon: a helper function to use svg's from @rh-felt/react-icons
 // ======================================================================================
