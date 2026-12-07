@@ -379,6 +379,8 @@ This component provides the basic chrome for a page, including sidebar and main 
 | `.pf-v6-c-page` | `<div>` | Declares the page component. |
 | `.pf-v6-c-page__header` | `<header>`, `<div>` | Declares the page header. |
 | `.pf-v6-c-page__sidebar` | `<aside>` | Declares the page sidebar. |
+| `.pf-v6-c-page__sidebar-header` | `<div>` | Creates a header region at the top of the sidebar. Renders a divider below it. |
+| `.pf-v6-c-page__sidebar-title` | `<h2>` | Declares the sidebar title within `.pf-v6-c-page__sidebar-header`. |
 | `.pf-v6-c-page__sidebar-body` | `<div>` | Creates a wrapper within the sidebar to hold content. **Note: The last/only `.pf-v6-c-page__sidebar-body` element will grow to fill the available vertical space. You can change this behavior using `.pf-m-fill` and `.pf-m-no-fill`, which are documented below.** |
 | `.pf-v6-c-page__dock` | `<div>` | Creates a dock region for persisting navigation or other content at the edge of the page. |
 | `.pf-v6-c-page__main` | `<main>` | Declares the main page area. |

@@ -159,6 +159,11 @@ import './Page.css'
 {{> page-template page-template--id="page-demo-sidebar-expanded" page-sidebar--modifier="pf-m-expanded"}}
 ```
 
+### Sidebar header
+```hbs isFullscreen
+{{> page-template page-template--id="page-demo-sidebar-header" page-template-sidebar--HasSidebarHeader=true}}
+```
+
 ### No sidebar
 ```hbs isFullscreen
 {{> page-template page-template--id="page-demo-no-sidebar" page-template--HasNoSidebar=true}}
