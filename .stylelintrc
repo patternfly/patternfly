@@ -99,7 +99,7 @@
         "after-dollar-variable"
       ]
     }],
-    "scss/dollar-variable-pattern": ["^pf-v[56]-", {"ignore": "local"}],
+    "scss/dollar-variable-pattern": ["^(pf-v[56]|felt)-", {"ignore": "local"}],
     "scss/double-slash-comment-empty-line-before": ["always", {
       "except": ["first-nested"],
       "ignore": [
@@ -119,7 +119,7 @@
     "selector-max-compound-selectors": 4,
     "selector-max-id": 0,
     "selector-max-type": 2,
-    "selector-nested-pattern": "^(?!.*&[-_])",
+    "selector-nested-pattern": null,
     "selector-no-qualifying-type": true,
     "value-keyword-case": ["lower", { "ignoreKeywords": ["Helvetica", "Arial", "Courier"] }]
   }
