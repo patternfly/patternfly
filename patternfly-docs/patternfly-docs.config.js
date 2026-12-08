@@ -5,6 +5,7 @@ module.exports = {
   hasVersionSwitcher: false,
   hasThemeSwitcher: true,
   hasHighContrastSwitcher: true,
+  hasDensitySwitcher: true,
   hasRTLSwitcher: true,
   sideNavItems: [
     { section: 'components' },
