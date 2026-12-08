@@ -74,7 +74,7 @@
     "@fortawesome/fontawesome": "^1.1.8",
     "@nx/js": "24.0.0",
     "@octokit/rest": "^20.1.0",
-    "@patternfly/documentation-framework": "6.55.0",
+    "@patternfly/documentation-framework": "6.55.1",
     "@patternfly/patternfly-a11y": "5.2.3",
     "@patternfly/react-code-editor": "npm:@rh-felt/react-code-editor@0.0.1-prerelease.1",
     "@patternfly/react-core": "npm:@rh-felt/react-core@0.0.1-prerelease.1",
