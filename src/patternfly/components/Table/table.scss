@@ -404,7 +404,7 @@
     }
   }
 
-  &:has(> .#{$table}__tfoot:not([hidden])) {
+  &:has(> .#{$table}__tfoot:where(:not([hidden]))) {
     > .#{$table}__tbody:last-of-type > .#{$table}__tr:last-of-type {
       border-block-end-color: transparent;
     }
