@@ -1,6 +1,6 @@
 # Felt Styles
  
-## Contributing 
+## Contributing
 
 We welcome contributions to Felt! Please read our [Contributing Guide](https://rh-felt-styles-staging.surge.sh/contribution) to learn how to get started, submit issues, and contribute code to the project. 
 

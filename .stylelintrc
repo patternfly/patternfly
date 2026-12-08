@@ -5,7 +5,8 @@
   ],
   "plugins": [
     "stylelint-order",
-    "stylelint-scss"
+    "stylelint-scss",
+    "stylelint-browser-compat"
   ],
   "ignoreFiles": [
     "./src/patternfly/assets/fontawesome/*.scss",
@@ -39,6 +40,14 @@
         "stylelint-commands"
       ]
     }],
+    "plugin/browser-compat": [
+      true,
+      {
+        "allow": {
+          "features": ["at-rules.function"]
+        }
+      }
+    ],
     "custom-property-pattern": "^pf-(v[56]|t-)-(color|global|chart|[lcud])-.+$",
     "declaration-block-no-redundant-longhand-properties": null,
     "declaration-no-important": true,
@@ -73,7 +82,7 @@
     ],
     "property-layout-mappings": [
       "flow-relative",
-      { "ignoreProperties": ["width", "max-width", "min-width", "height", "max-height", "min-height", "overflow-x", "overflow-y"] }
+      { "ignoreProperties": ["width", "max-width", "min-width", "height", "max-height", "min-height", "overflow-x", "overflow-y", "border-width"] }
     ],
     "scss/declaration-nested-properties": "never",
     "scss/dollar-variable-colon-space-after": "at-least-one-space",
