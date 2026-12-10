@@ -4477,11 +4477,11 @@ __metadata:
     webpack-dev-server: "npm:5.2.3"
     webpack-merge: "npm:5.10.0"
   peerDependencies:
-    "@patternfly/patternfly": ^6.7.0
-    "@patternfly/react-code-editor": ^6.7.0
-    "@patternfly/react-core": ^6.7.1-prerelease.0
-    "@patternfly/react-icons": ^6.7.0
-    "@patternfly/react-table": ^6.7.0
+    "@patternfly/patternfly": ^6.7.0-prerelease.3
+    "@patternfly/react-code-editor": ^6.7.0-prerelease.6
+    "@patternfly/react-core": ^6.7.0-prerelease.6
+    "@patternfly/react-icons": ^6.7.0-prerelease.3
+    "@patternfly/react-table": ^6.7.0-prerelease.7
     react: ^17.0.0 || ^18.0.0
     react-dom: ^17.0.0 || ^18.0.0
   bin:

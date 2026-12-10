@@ -148,7 +148,11 @@
     background-color: var(--pf-t--global--background--color--highlight--default);
   }
 
-  :where(.pf-v6-theme-dark) {
+  :where([data-felt-scheme="light"]) {
+    color-scheme: light; // remove once Felt is fully adopted
+  }
+
+  :where(.pf-v6-theme-dark, [data-felt-scheme="dark"]) {
     color-scheme: dark; // remove once Felt is fully adopted
   }
   // stylelint-enable selector-max-type
