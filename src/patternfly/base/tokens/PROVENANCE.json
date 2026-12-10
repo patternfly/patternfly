@@ -3,34 +3,34 @@
   "source": {
     "package": "felt-design-tokens",
     "version": "1.0.0",
-    "gitSha": "ea171452a01f",
+    "gitSha": "47521596611a",
     "dist": "../design-tokens/dist/css"
   },
   "files": {
     "global.scss": {
       "source": "dist/css/global.css",
-      "sourceSha256": "c9f10e44c94fd0c8e962fe19aab18cffcdd3d3bc61bcbd655e7cdff98bf532f0",
-      "outputSha256": "23d185f8b04e8c25719d89cb97c476948fed537c9ae566ceafc045eac8d8847e"
+      "sourceSha256": "36d39af7dbf0e59b290bcab0aa03594c8f6e8b9234c970b34043f33fb152721e",
+      "outputSha256": "a9ae3275ffb63074187b3564a1dd460af9b26cc60395f38a57920d44cedc2d77"
     },
     "glass.scss": {
       "source": "dist/css/modes/glass.css",
-      "sourceSha256": "62c34e755843c0a20a3a6152f4753d8302613faf704d45523518a15e796475db",
-      "outputSha256": "91a8467746c100b4c3441f9d05b16d9227885c74ff36d13c7916b0bfef899723"
+      "sourceSha256": "b421927bd7e8a888799897ada3668b9a3f4801e4d3b19dab17407b8a3faa4a38",
+      "outputSha256": "fd229287568a4e9bb9c671e9a4d7225a9b01e67794623d62f6b80fa188fb5023"
     },
     "high-contrast.scss": {
       "source": "dist/css/modes/high-contrast.css",
-      "sourceSha256": "e538cce1286bf6e3477da0ad8fc769df7127a20ac2353d3423e95d2d44f82e30",
-      "outputSha256": "51dcd11117604e3a5cb1889b48383e2b0a4f10cdb1195a571cbb485a50f44aae"
+      "sourceSha256": "1f84693a028901049b271e1d681a33d1cf242cc9f9f9b25b71648bbb417a2a31",
+      "outputSha256": "04418fe4a2dae885ac24d9dcc56ff27c8b8a85c81ec7d15267cd7701bcaa4ef8"
     },
     "compact.scss": {
       "source": "dist/css/density/compact.css",
-      "sourceSha256": "acf707d7138ff31184237fec8a627bdd5770e4076da5baa96f44f9dbc589f900",
-      "outputSha256": "a889468bb8a1d8ccac66118126e47d5c3b71ab885b639f6ff4febd75c48fc17c"
+      "sourceSha256": "03bc549ce13dac2ff07c6ca059fded44129dcaeefacf580eabcc32fa05c70045",
+      "outputSha256": "37c307edb0f67cfdee8eb212159df2175ffe1a4116879ce7ca2001364127e49b"
     },
     "spacious.scss": {
       "source": "dist/css/density/spacious.css",
-      "sourceSha256": "275572f3e6ccafa3c9b374f023cf66337117361ad8d6d83852efe6204cd74f11",
-      "outputSha256": "92bb81ef3e1b82dee4a14da78880ce228612fc53868e6a13b8fefe705e4fbcc2"
+      "sourceSha256": "e7bc9e86c67f4ad2c7e72996dad02e677cfc943a88b804d79af45525f8b5d5a8",
+      "outputSha256": "1d71d8b666eaed2bd679e30f6439571385afb22a05eb5bb6013b27fd94219375"
     }
   }
 }

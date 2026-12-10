@@ -10,9 +10,9 @@ $felt-button-disabled: ":is(:disabled, .#{$button}--disabled, .#{$button}--aria-
 //// Tokens — base
 @layer pf.base {
   @include pf-root($button) {
-    --_#{$button}-FontSize: var(--felt-font-size-body-sm);
+    --_#{$button}-FontSize: var(--felt-density-font-size-body-sm, var(--felt-font-size-body-sm));
     --_#{$button}-FontWeight: var(--felt-font-weight-body-default);
-    --_#{$button}-MinWidth: calc(1lh + var(--_#{$button}-PaddingBlockStart, var(--felt-space-interactive-vertical)) + var(--_#{$button}-PaddingBlockEnd, var(--felt-space-interactive-vertical)));
+    --_#{$button}-MinWidth: calc(1lh + var(--_#{$button}-PaddingBlockStart, var(--felt-density-space-interactive-vertical, var(--felt-space-interactive-vertical))) + var(--_#{$button}-PaddingBlockEnd, var(--felt-density-space-interactive-vertical, var(--felt-space-interactive-vertical))));
     --_#{$button}-ClickBackground: radial-gradient(circle, transparent 1%, color-mix(in srgb, currentcolor 15%, transparent) 2%) center/15000% 15000%;
     --_#{$button}-BorderRadius: var(--felt-border-radius-pill);
     --_#{$button}-Display: inline-flex;
@@ -30,7 +30,7 @@ $felt-button-disabled: ":is(:disabled, .#{$button}--disabled, .#{$button}--aria-
 
     // Progress
     --_#{$button}_progress-Color: var(--_#{$button}_icon-Color);
-    --_#{$button}_progress-Width: calc(var(--felt-icon-size-lg) + var(--felt-space-fluid-sm)); // matches medium spinner diameter plus a spacer // question: should this spacing track density with icon size?
+    --_#{$button}_progress-Width: calc(var(--felt-density-icon-size-lg, var(--felt-icon-size-lg)) + var(--felt-density-space-sm, var(--felt-space-sm))); // matches medium spinner diameter plus a spacer; tracks density with icon size
     --_#{$button}-BackgroundColor: transparent;
     --_#{$button}-BorderColor: transparent;
     --_#{$button}-BorderWidth: var(--felt-border-width-interactive-default);
@@ -54,7 +54,7 @@ $felt-button-disabled: ":is(:disabled, .#{$button}--disabled, .#{$button}--aria-
   .#{$button} {
     &#{$felt-button-hover} {
       --_#{$button}-BorderWidth: var(--felt-border-width-interactive-hover);
-      --_#{$button}-TextUnderlineOffset: var(--pf-t--global--text-decoration--offset--hover);
+      --_#{$button}-TextUnderlineOffset: var(--felt-density-text-decoration-link-offset, var(--felt-text-decoration-link-offset));
       --_#{$button}_icon-TransitionDuration: var(--_#{$button}_icon-hover-TransitionDuration, 0s);
       --_#{$button}_icon-TransitionProperty: var(--_#{$button}_icon-hover-TransitionProperty, none);
       --_#{$button}_icon-TransitionTimingFunction: var(--_#{$button}_icon-hover-TransitionTimingFunction, auto);
@@ -62,7 +62,7 @@ $felt-button-disabled: ":is(:disabled, .#{$button}--disabled, .#{$button}--aria-
 
     &#{$felt-button-clicked} {
       --_#{$button}-BorderWidth: var(--felt-border-width-interactive-pressed);
-      --_#{$button}-TextUnderlineOffset: var(--felt-text-decoration-link-style);
+      --_#{$button}-TextUnderlineOffset: var(--felt-density-text-decoration-link-offset, var(--felt-text-decoration-link-offset));
     }
   
     &__icon.pf-m-start {
@@ -92,18 +92,18 @@ $felt-button-disabled: ":is(:disabled, .#{$button}--disabled, .#{$button}--aria-
       
       &#{$felt-button-hover} {
         --_#{$button}-BackgroundColor: var(--_#{$button}-primary-hover-BackgroundColor, var(--felt-color-fill-interactive-hover));
-        --_#{$button}-Color: var(--_#{$button}-primary-hover-Color, var(--pf-t--global--text--color--on-brand--hover));
+        --_#{$button}-Color: var(--_#{$button}-primary-hover-Color, var(--felt-color-text-on-interactive));
         --_#{$button}_icon-hover-Color: var(--_#{$button}_icon-primary-hover-Color, var(--felt-color-icon-on-interactive));
       }
     
       &#{$felt-button-clicked} {
         --_#{$button}-BackgroundColor: var(--_#{$button}-primary-clicked-BackgroundColor, var(--felt-color-fill-interactive-pressed));
-        --_#{$button}-Color: var(--_#{$button}-primary-clicked-Color, var(--pf-t--global--text--color--on-brand--clicked));
+        --_#{$button}-Color: var(--_#{$button}-primary-clicked-Color, var(--felt-color-text-on-interactive));
         --_#{$button}_icon-clicked-Color: var(--_#{$button}_icon-primary-clicked-Color, var(--felt-color-icon-on-interactive));
       }
     
       & :where(.#{$badge}.pf-m-unread) {
-        --#{$badge}--BorderColor: var(--_#{$button}_badge-primary-BorderColor, var(--pf-t--global--border--color--alt));
+        --#{$badge}--BorderColor: var(--_#{$button}_badge-primary-BorderColor, var(--felt-color-border-subtle));
       }
     }
 
@@ -120,13 +120,13 @@ $felt-button-disabled: ":is(:disabled, .#{$button}--disabled, .#{$button}--aria-
       --_#{$button}-danger-Color: var(--_#{$button}-secondary-danger-Color, var(--felt-color-text-status-danger-default));
       --_#{$button}_icon-danger-Color: var(--_#{$button}_icon-secondary-danger-Color, var(--felt-color-icon-status-danger-default));
       --_#{$button}-danger-hover-BackgroundColor: transparent;
-      --_#{$button}-danger-hover-BorderColor: var(--_#{$button}-secondary-danger-hover-BorderColor, var(--pf-t--global--border--color--status--danger--hover));
+      --_#{$button}-danger-hover-BorderColor: var(--_#{$button}-secondary-danger-hover-BorderColor, var(--felt-color-border-status-danger-hover));
       --_#{$button}-danger-hover-Color: var(--_#{$button}-secondary-danger-hover-Color, var(--felt-color-text-status-danger-hover));
-      --_#{$button}_icon-danger-hover-Color: var(--_#{$button}_icon-secondary-danger-hover-Color, var(--pf-t--global--icon--color--status--danger--hover));
+      --_#{$button}_icon-danger-hover-Color: var(--_#{$button}_icon-secondary-danger-hover-Color, var(--felt-color-text-status-danger-hover));
       --_#{$button}-danger-clicked-BackgroundColor: transparent;
-      --_#{$button}-danger-clicked-BorderColor: var(--_#{$button}-secondary-danger-clicked-BorderColor, var(--pf-t--global--border--color--status--danger--clicked));
+      --_#{$button}-danger-clicked-BorderColor: var(--_#{$button}-secondary-danger-clicked-BorderColor, var(--felt-color-border-status-danger-pressed));
       --_#{$button}-danger-clicked-Color: var(--_#{$button}-secondary-danger-clicked-Color, var(--felt-color-text-status-danger-pressed));
-      --_#{$button}_icon-danger-clicked-Color: var(--_#{$button}_icon-secondary-danger-clicked-Color, var(--pf-t--global--icon--color--status--danger--clicked));
+      --_#{$button}_icon-danger-clicked-Color: var(--_#{$button}_icon-secondary-danger-clicked-Color, var(--felt-color-text-status-danger-pressed));
       
       &#{$felt-button-hover} {
         --_#{$button}-BorderColor: var(--_#{$button}-secondary-hover-BorderColor, var(--felt-color-border-interactive-hover));
@@ -166,22 +166,22 @@ $felt-button-disabled: ":is(:disabled, .#{$button}--disabled, .#{$button}--aria-
     // Link // moving?
     &--link {
       --_#{$button}-BorderRadius: var(--_#{$button}-link-BorderRadius, var(--felt-border-radius-interactive-action));
-      --_#{$button}-PaddingInlineEnd: var(--_#{$button}-link-PaddingInlineEnd, var(--felt-space-interactive-horizontal-subtle));
-      --_#{$button}-PaddingInlineStart: var(--_#{$button}-link-PaddingInlineStart, var(--felt-space-interactive-horizontal-subtle));
+      --_#{$button}-PaddingInlineEnd: var(--_#{$button}-link-PaddingInlineEnd, var(--felt-density-space-interactive-horizontal-subtle, var(--felt-space-interactive-horizontal-subtle)));
+      --_#{$button}-PaddingInlineStart: var(--_#{$button}-link-PaddingInlineStart, var(--felt-density-space-interactive-horizontal-subtle, var(--felt-space-interactive-horizontal-subtle)));
       --_#{$button}-BackgroundColor: var(--_#{$button}-link-BackgroundColor, var(--felt-color-fill-interactive-subtle-default));
       --_#{$button}-BorderWidth: var(--_#{$button}-link-BorderWidth, var(--pf-t--global--border--width--action--plain--default));
       --_#{$button}-Color: var(--_#{$button}-link-Color, var(--felt-color-text-interactive-default));
       --_#{$button}_icon-Color: var(--_#{$button}_icon-link-Color, var(--felt-color-icon-interactive-default));
   
       // Remaps read by --small and by --danger.
-      --_#{$button}-small-PaddingInlineEnd: var(--_#{$button}-link-small-PaddingInlineEnd, var(--pf-t--global--spacer--action--horizontal--plain--compact));
-      --_#{$button}-small-PaddingInlineStart: var(--_#{$button}-link-small-PaddingInlineStart, var(--pf-t--global--spacer--action--horizontal--plain--compact));
+      --_#{$button}-small-PaddingInlineEnd: var(--_#{$button}-link-small-PaddingInlineEnd, var(--felt-space-20));
+      --_#{$button}-small-PaddingInlineStart: var(--_#{$button}-link-small-PaddingInlineStart, var(--felt-space-20));
       --_#{$button}-danger-BackgroundColor: var(--_#{$button}-link-danger-BackgroundColor, var(--felt-color-fill-interactive-subtle-default));
       --_#{$button}-danger-Color: var(--_#{$button}-link-danger-Color, var(--felt-color-text-status-danger-default));
       --_#{$button}_icon-danger-Color: var(--_#{$button}_icon-link-danger-Color, var(--felt-color-text-status-danger-default));
       --_#{$button}-danger-hover-BackgroundColor: var(--_#{$button}-link-danger-hover-BackgroundColor, var(--felt-color-fill-interactive-subtle-hover));
-      --_#{$button}-danger-hover-Color: var(--_#{$button}-link-danger-hover-Color, var(--pf-t--global--felt-color-text-status-danger-hover));
-      --_#{$button}_icon-danger-hover-Color: var(--_#{$button}_icon-link-danger-hover-Color, var(--pf-t--global--felt-color-text-status-danger-hover));
+      --_#{$button}-danger-hover-Color: var(--_#{$button}-link-danger-hover-Color, var(--felt-color-text-status-danger-hover));
+      --_#{$button}_icon-danger-hover-Color: var(--_#{$button}_icon-link-danger-hover-Color, var(--felt-color-text-status-danger-hover));
       --_#{$button}-danger-clicked-BackgroundColor: var(--_#{$button}-link-danger-clicked-BackgroundColor, var(--felt-color-fill-interactive-subtle-pressed));
       --_#{$button}-danger-clicked-Color: var(--_#{$button}-link-danger-clicked-Color, var(--felt-color-text-status-danger-pressed));
       --_#{$button}_icon-danger-clicked-Color: var(--_#{$button}_icon-link-danger-clicked-Color, var(--felt-color-text-status-danger-pressed));
@@ -206,20 +206,20 @@ $felt-button-disabled: ":is(:disabled, .#{$button}--disabled, .#{$button}--aria-
   
     // Control // moving
     &--control {
-      --_#{$button}-BorderRadius: var(--_#{$button}-control-BorderRadius, var(--felt-border-radius-interactive-form-element));
-      --_#{$button}-PaddingInlineEnd: var(--_#{$button}-control-PaddingInlineEnd, var(--felt-space-interactive-horizontal-control));
-      --_#{$button}-PaddingInlineStart: var(--_#{$button}-control-PaddingInlineStart, var(--felt-space-interactive-horizontal-control));
+      --_#{$button}-BorderRadius: var(--_#{$button}-control-BorderRadius, var(--felt-density-border-radius-interactive-form-element, var(--felt-border-radius-interactive-form-element)));
+      --_#{$button}-PaddingInlineEnd: var(--_#{$button}-control-PaddingInlineEnd, var(--felt-density-space-interactive-horizontal-control, var(--felt-space-interactive-horizontal-control)));
+      --_#{$button}-PaddingInlineStart: var(--_#{$button}-control-PaddingInlineStart, var(--felt-density-space-interactive-horizontal-control, var(--felt-space-interactive-horizontal-control)));
       --_#{$button}-BackgroundColor: var(--_#{$button}-control-BackgroundColor, var(--felt-color-fill-interactive-control-default));
       --_#{$button}-BorderColor: var(--_#{$button}-control-BorderColor, var(--felt-color-border-interactive-control-default));
       --_#{$button}-BorderWidth: var(--_#{$button}-control-BorderWidth, var(--felt-border-width-interactive-default));
       --_#{$button}-Color: var(--_#{$button}-control-Color, var(--felt-color-text-primary));
       --_#{$button}_icon-Color: var(--_#{$button}_icon-control-Color, var(--felt-color-icon-primary));
-      --_#{$button}-small-PaddingInlineEnd: var(--_#{$button}-control-small-PaddingInlineEnd, var(--pf-t--global--spacer--control--horizontal--compact));
-      --_#{$button}-small-PaddingInlineStart: var(--_#{$button}-control-small-PaddingInlineStart, var(--pf-t--global--spacer--control--horizontal--compact));
+      --_#{$button}-small-PaddingInlineEnd: var(--_#{$button}-control-small-PaddingInlineEnd, var(--felt-space-30));
+      --_#{$button}-small-PaddingInlineStart: var(--_#{$button}-control-small-PaddingInlineStart, var(--felt-space-30));
       
       &#{$felt-button-hover} {
         --_#{$button}-BorderColor: var(--_#{$button}-control-hover-BorderColor, var(--felt-color-border-interactive-subtle-hover));
-        --_#{$button}-BorderWidth: var(--_#{$button}-control-hover-BorderWidth, var(--pf-t--global--border--width--control--hover));
+        --_#{$button}-BorderWidth: var(--_#{$button}-control-hover-BorderWidth, var(--felt-border-width-interactive-hover));
         --_#{$button}_icon-hover-Color: var(--_#{$button}_icon-control-hover-Color, var(--felt-color-icon-primary));
       }
     
@@ -235,24 +235,24 @@ $felt-button-disabled: ":is(:disabled, .#{$button}--disabled, .#{$button}--aria-
     // Plain
     &--plain {
       --_#{$button}-BorderRadius: var(--_#{$button}-plain-BorderRadius, var(--felt-border-radius-interactive-action));
-      --_#{$button}-PaddingInlineEnd: var(--_#{$button}-plain-PaddingInlineEnd, var(--felt-space-interactive-horizontal-subtle)); // Question: 1:1 for now but designs are different but none -subtle will change the icon-only version
-      --_#{$button}-PaddingInlineStart: var(--_#{$button}-plain-PaddingInlineStart, var(--felt-space-interactive-horizontal-subtle)); // Question: 1:1 for now but designs are different but none -subtle will change the icon-only version
+      --_#{$button}-PaddingInlineEnd: var(--_#{$button}-plain-PaddingInlineEnd, var(--felt-density-space-interactive-horizontal-subtle, var(--felt-space-interactive-horizontal-subtle))); // Question: 1:1 for now but designs are different but none -subtle will change the icon-only version
+      --_#{$button}-PaddingInlineStart: var(--_#{$button}-plain-PaddingInlineStart, var(--felt-density-space-interactive-horizontal-subtle, var(--felt-space-interactive-horizontal-subtle))); // Question: 1:1 for now but designs are different but none -subtle will change the icon-only version
       --_#{$button}-BackgroundColor: var(--_#{$button}-plain-BackgroundColor, var(--felt-color-fill-interactive-subtle-default));
       --_#{$button}-BorderColor: var(--_#{$button}-plain-BorderColor, transparent);
       --_#{$button}-BorderWidth: var(--_#{$button}-plain-BorderWidth, var(--pf-t--global--border--width--action--plain--default));
       --_#{$button}-Color: var(--_#{$button}-plain-Color, var(--felt-color-icon-primary));
       --_#{$button}_icon-Color: var(--_#{$button}_icon-plain-Color, var(--felt-color-text-primary));
       --_#{$button}_progress-Color: var(--_#{$button}-in-progress-plain-Color, var(--felt-color-icon-interactive-default));
-      --_#{$button}-small-PaddingInlineEnd: var(--_#{$button}-plain-small-PaddingInlineEnd, var(--pf-t--global--spacer--action--horizontal--plain--compact));
-      --_#{$button}-small-PaddingInlineStart: var(--_#{$button}-plain-small-PaddingInlineStart, var(--pf-t--global--spacer--action--horizontal--plain--compact));
-      --_#{$button}-stateful-PaddingInlineEnd: var(--_#{$button}-plain-PaddingInlineEnd, var(--felt-space-interactive-horizontal-subtle));
-      --_#{$button}-stateful-PaddingInlineStart: var(--_#{$button}-plain-PaddingInlineStart, var(--felt-space-interactive-horizontal-subtle));
+      --_#{$button}-small-PaddingInlineEnd: var(--_#{$button}-plain-small-PaddingInlineEnd, var(--felt-space-20));
+      --_#{$button}-small-PaddingInlineStart: var(--_#{$button}-plain-small-PaddingInlineStart, var(--felt-space-20));
+      --_#{$button}-stateful-PaddingInlineEnd: var(--_#{$button}-plain-PaddingInlineEnd, var(--felt-density-space-interactive-horizontal-subtle, var(--felt-space-interactive-horizontal-subtle)));
+      --_#{$button}-stateful-PaddingInlineStart: var(--_#{$button}-plain-PaddingInlineStart, var(--felt-density-space-interactive-horizontal-subtle, var(--felt-space-interactive-horizontal-subtle)));
       --_#{$button}-read-BackgroundColor: var(--_#{$button}-plain-BackgroundColor, var(--felt-color-fill-interactive-subtle-default));
       --_#{$button}-read-hover-BackgroundColor: var(--_#{$button}-plain-hover-BackgroundColor, var(--felt-color-fill-interactive-subtle-hover));
       --_#{$button}-read-clicked-BackgroundColor: var(--_#{$button}-plain-clicked-BackgroundColor, var(--felt-color-fill-interactive-subtle-pressed));
       --_#{$button}_child-in-progress-Opacity: 0;
-      --_#{$button}-in-progress-PaddingInlineEnd: var(--_#{$button}-plain-PaddingInlineEnd, var(--felt-space-interactive-horizontal-subtle));
-      --_#{$button}-in-progress-PaddingInlineStart: var(--_#{$button}-plain-PaddingInlineStart, var(--felt-space-interactive-horizontal-subtle));
+      --_#{$button}-in-progress-PaddingInlineEnd: var(--_#{$button}-plain-PaddingInlineEnd, var(--felt-density-space-interactive-horizontal-subtle, var(--felt-space-interactive-horizontal-subtle)));
+      --_#{$button}-in-progress-PaddingInlineStart: var(--_#{$button}-plain-PaddingInlineStart, var(--felt-density-space-interactive-horizontal-subtle, var(--felt-space-interactive-horizontal-subtle)));
       --_#{$button}_progress-InsetInlineStart: var(--_#{$button}_progress-in-progress-plain-InsetInlineStart, 50%);
       --_#{$button}_progress-TranslateX: var(--_#{$button}_progress-in-progress-plain-TranslateX, -50%);
       
@@ -274,10 +274,10 @@ $felt-button-disabled: ":is(:disabled, .#{$button}--disabled, .#{$button}--aria-
     // Stateful // moving
     &--stateful {
       --_#{$button}-BorderRadius: var(--_#{$button}-stateful-BorderRadius, var(--felt-border-radius-interactive-action));
-      --_#{$button}-PaddingInlineEnd: var(--_#{$button}-stateful-PaddingInlineEnd, var(--felt-space-interactive-horizontal-control));
-      --_#{$button}-PaddingInlineStart: var(--_#{$button}-stateful-PaddingInlineStart, var(--felt-space-interactive-horizontal-control));
-      --_#{$button}-small-PaddingInlineEnd: var(--_#{$button}-stateful-small-PaddingInlineEnd, var(--pf-t--global--spacer--control--horizontal--compact));
-      --_#{$button}-small-PaddingInlineStart: var(--_#{$button}-stateful-small-PaddingInlineStart, var(--pf-t--global--spacer--control--horizontal--compact));
+      --_#{$button}-PaddingInlineEnd: var(--_#{$button}-stateful-PaddingInlineEnd, var(--felt-density-space-interactive-horizontal-control, var(--felt-space-interactive-horizontal-control)));
+      --_#{$button}-PaddingInlineStart: var(--_#{$button}-stateful-PaddingInlineStart, var(--felt-density-space-interactive-horizontal-control, var(--felt-space-interactive-horizontal-control)));
+      --_#{$button}-small-PaddingInlineEnd: var(--_#{$button}-stateful-small-PaddingInlineEnd, var(--felt-space-30));
+      --_#{$button}-small-PaddingInlineStart: var(--_#{$button}-stateful-small-PaddingInlineStart, var(--felt-space-30));
     }
   
     // Read // moving
@@ -299,40 +299,40 @@ $felt-button-disabled: ":is(:disabled, .#{$button}--disabled, .#{$button}--aria-
   
     // Unread // moving
     &--unread {
-      --_#{$button}-BackgroundColor: var(--_#{$button}-unread-BackgroundColor, var(--pf-t--global--color--status--unread--default));
-      --_#{$button}-Color: var(--_#{$button}-unread-Color, var(--pf-t--global--text--color--status--unread--on-default--default));
-      --_#{$button}_icon-Color: var(--_#{$button}_icon-unread-Color, var(--pf-t--global--icon--color--status--unread--on-default--default));
+      --_#{$button}-BackgroundColor: var(--_#{$button}-unread-BackgroundColor, var(--felt-color-fill-interactive-default));
+      --_#{$button}-Color: var(--_#{$button}-unread-Color, var(--felt-color-text-on-interactive));
+      --_#{$button}_icon-Color: var(--_#{$button}_icon-unread-Color, var(--felt-color-icon-on-interactive));
       
       &#{$felt-button-hover} {
-        --_#{$button}-BackgroundColor: var(--_#{$button}-unread-hover-BackgroundColor, var(--pf-t--global--color--status--unread--hover));
-        --_#{$button}-Color: var(--_#{$button}-unread-hover-Color, var(--pf-t--global--text--color--status--unread--on-default--hover));
-        --_#{$button}_icon-hover-Color: var(--_#{$button}_icon-unread-hover-Color, var(--pf-t--global--icon--color--status--unread--on-default--hover));
+        --_#{$button}-BackgroundColor: var(--_#{$button}-unread-hover-BackgroundColor, var(--felt-color-fill-interactive-hover));
+        --_#{$button}-Color: var(--_#{$button}-unread-hover-Color, var(--felt-color-text-on-interactive));
+        --_#{$button}_icon-hover-Color: var(--_#{$button}_icon-unread-hover-Color, var(--felt-color-icon-on-interactive));
       }
     
       &#{$felt-button-clicked} {
-        --_#{$button}-BackgroundColor: var(--_#{$button}-unread-clicked-BackgroundColor, var(--pf-t--global--color--status--unread--clicked));
-        --_#{$button}-Color: var(--_#{$button}-unread-clicked-Color, var(--pf-t--global--text--color--status--unread--on-default--clicked));
-        --_#{$button}_icon-clicked-Color: var(--_#{$button}_icon-unread-clicked-Color, var(--pf-t--global--icon--color--status--unread--on-default--clicked));
+        --_#{$button}-BackgroundColor: var(--_#{$button}-unread-clicked-BackgroundColor, var(--felt-color-fill-interactive-pressed));
+        --_#{$button}-Color: var(--_#{$button}-unread-clicked-Color, var(--felt-color-text-on-interactive));
+        --_#{$button}_icon-clicked-Color: var(--_#{$button}_icon-unread-clicked-Color, var(--felt-color-icon-on-interactive));
       }
     }
   
   
     // Attention
     &--attention {
-      --_#{$button}-BackgroundColor: var(--_#{$button}-attention-BackgroundColor, var(--pf-t--global--color--status--unread--attention--default));
-      --_#{$button}-Color: var(--_#{$button}-attention-Color, var(--pf-t--global--text--color--status--unread--on-attention--default));
-      --_#{$button}_icon-Color: var(--_#{$button}_icon-attention-Color, var(--pf-t--global--icon--color--status--unread--on-attention--default));
+      --_#{$button}-BackgroundColor: var(--_#{$button}-attention-BackgroundColor, var(--felt-color-fill-status-danger-default));
+      --_#{$button}-Color: var(--_#{$button}-attention-Color, var(--felt-color-text-status-on-danger));
+      --_#{$button}_icon-Color: var(--_#{$button}_icon-attention-Color, var(--felt-color-icon-status-on-danger));
       
       &#{$felt-button-hover} {
-        --_#{$button}-BackgroundColor: var(--_#{$button}-attention-hover-BackgroundColor, var(--pf-t--global--color--status--unread--attention--hover));
-        --_#{$button}-Color: var(--_#{$button}-attention-hover-Color, var(--pf-t--global--text--color--status--unread--on-attention--hover));
-        --_#{$button}_icon-hover-Color: var(--_#{$button}_icon-attention-hover-Color, var(--pf-t--global--icon--color--status--unread--on-attention--hover));
+        --_#{$button}-BackgroundColor: var(--_#{$button}-attention-hover-BackgroundColor, var(--felt-color-fill-status-danger-hover));
+        --_#{$button}-Color: var(--_#{$button}-attention-hover-Color, var(--felt-color-text-status-on-danger));
+        --_#{$button}_icon-hover-Color: var(--_#{$button}_icon-attention-hover-Color, var(--felt-color-icon-status-on-danger));
       }
     
       &#{$felt-button-clicked} {
-        --_#{$button}-BackgroundColor: var(--_#{$button}-attention-clicked-BackgroundColor, var(--pf-t--global--color--status--unread--attention--clicked));
-        --_#{$button}-Color: var(--_#{$button}-attention-clicked-Color, var(--pf-t--global--text--color--status--unread--on-attention--clicked));
-        --_#{$button}_icon-clicked-Color: var(--_#{$button}_icon-attention-clicked-Color, var(--pf-t--global--icon--color--status--unread--on-attention--clicked));
+        --_#{$button}-BackgroundColor: var(--_#{$button}-attention-clicked-BackgroundColor, var(--felt-color-fill-status-danger-pressed));
+        --_#{$button}-Color: var(--_#{$button}-attention-clicked-Color, var(--felt-color-text-status-on-danger));
+        --_#{$button}_icon-clicked-Color: var(--_#{$button}_icon-attention-clicked-Color, var(--felt-color-icon-status-on-danger));
       }
     }
   
@@ -340,19 +340,19 @@ $felt-button-disabled: ":is(:disabled, .#{$button}--disabled, .#{$button}--aria-
     // Warning
     &--warning {
       --_#{$button}-BackgroundColor: var(--_#{$button}-warning-BackgroundColor, var(--felt-color-fill-status-warning-default));
-      --_#{$button}-Color: var(--_#{$button}-warning-Color, var(--pf-t--global--text--color--status--on-warning--default));
-      --_#{$button}_icon-Color: var(--_#{$button}_icon-warning-Color, var(--pf-t--global--icon--color--status--on-warning--default));
+      --_#{$button}-Color: var(--_#{$button}-warning-Color, var(--felt-color-text-status-on-warning));
+      --_#{$button}_icon-Color: var(--_#{$button}_icon-warning-Color, var(--felt-color-icon-status-on-warning));
       
       &#{$felt-button-hover} {
-        --_#{$button}-BackgroundColor: var(--_#{$button}-warning-hover-BackgroundColor, var(--pf-t--global--color--status--warning--hover));
-        --_#{$button}-Color: var(--_#{$button}-warning-hover-Color, var(--pf-t--global--text--color--status--on-warning--hover));
-        --_#{$button}_icon-hover-Color: var(--_#{$button}_icon-warning-hover-Color, var(--pf-t--global--icon--color--status--on-warning--hover));
+        --_#{$button}-BackgroundColor: var(--_#{$button}-warning-hover-BackgroundColor, var(--felt-color-fill-status-warning-hover));
+        --_#{$button}-Color: var(--_#{$button}-warning-hover-Color, var(--felt-color-text-status-on-warning));
+        --_#{$button}_icon-hover-Color: var(--_#{$button}_icon-warning-hover-Color, var(--felt-color-icon-status-on-warning));
       }
     
       &#{$felt-button-clicked} {
-        --_#{$button}-BackgroundColor: var(--_#{$button}-warning-clicked-BackgroundColor, var(--pf-t--global--color--status--warning--clicked));
-        --_#{$button}-Color: var(--_#{$button}-warning-clicked-Color, var(--pf-t--global--text--color--status--on-warning--clicked));
-        --_#{$button}_icon-clicked-Color: var(--_#{$button}_icon-warning-clicked-Color, var(--pf-t--global--icon--color--status--on-warning--clicked));
+        --_#{$button}-BackgroundColor: var(--_#{$button}-warning-clicked-BackgroundColor, var(--felt-color-fill-status-warning-pressed));
+        --_#{$button}-Color: var(--_#{$button}-warning-clicked-Color, var(--felt-color-text-status-on-warning));
+        --_#{$button}_icon-clicked-Color: var(--_#{$button}_icon-warning-clicked-Color, var(--felt-color-icon-status-on-warning));
       }
     }
   
@@ -360,27 +360,27 @@ $felt-button-disabled: ":is(:disabled, .#{$button}--disabled, .#{$button}--aria-
     // Danger
     &--danger {
       --_#{$button}-BackgroundColor: var(--_#{$button}-danger-BackgroundColor, var(--felt-color-fill-status-danger-default));
-      --_#{$button}-Color: var(--_#{$button}-danger-Color, var(--pf-t--global--text--color--status--on-danger--default));
-      --_#{$button}_icon-Color: var(--_#{$button}_icon-danger-Color, var(--pf-t--global--icon--color--status--on-danger--default));
+      --_#{$button}-Color: var(--_#{$button}-danger-Color, var(--felt-color-text-status-on-danger));
+      --_#{$button}_icon-Color: var(--_#{$button}_icon-danger-Color, var(--felt-color-icon-status-on-danger));
    
       &:not(.#{$button}--link) {
         --_#{$button}-BorderColor: var(--_#{$button}-secondary-danger-BorderColor, transparent);
       }
     
       &#{$felt-button-hover} {
-        --_#{$button}-BackgroundColor: var(--_#{$button}-danger-hover-BackgroundColor, var(--pf-t--global--color--status--danger--hover));
-        --_#{$button}-Color: var(--_#{$button}-danger-hover-Color, var(--pf-t--global--text--color--status--on-danger--hover));
-        --_#{$button}_icon-hover-Color: var(--_#{$button}_icon-danger-hover-Color, var(--pf-t--global--icon--color--status--on-danger--hover));
+        --_#{$button}-BackgroundColor: var(--_#{$button}-danger-hover-BackgroundColor, var(--felt-color-fill-status-danger-hover));
+        --_#{$button}-Color: var(--_#{$button}-danger-hover-Color, var(--felt-color-text-status-on-danger));
+        --_#{$button}_icon-hover-Color: var(--_#{$button}_icon-danger-hover-Color, var(--felt-color-icon-status-on-danger));
       }
     
       &:not(.#{$button}--link)#{$felt-button-hover} {
-        --_#{$button}-BorderColor: var(--_#{$button}-danger-hover-BorderColor, var(--pf-t--global--border--color--status--danger--hover));
+        --_#{$button}-BorderColor: var(--_#{$button}-danger-hover-BorderColor, var(--felt-color-border-status-danger-hover));
       }
     
       &#{$felt-button-clicked} {
-        --_#{$button}-BackgroundColor: var(--_#{$button}-danger-clicked-BackgroundColor, var(--pf-t--global--color--status--danger--clicked));
-        --_#{$button}-Color: var(--_#{$button}-danger-clicked-Color, var(--pf-t--global--text--color--status--on-danger--clicked));
-        --_#{$button}_icon-clicked-Color: var(--_#{$button}_icon-danger-clicked-Color, var(--pf-t--global--icon--color--status--on-danger--clicked));
+        --_#{$button}-BackgroundColor: var(--_#{$button}-danger-clicked-BackgroundColor, var(--felt-color-fill-status-danger-pressed));
+        --_#{$button}-Color: var(--_#{$button}-danger-clicked-Color, var(--felt-color-text-status-on-danger));
+        --_#{$button}_icon-clicked-Color: var(--_#{$button}_icon-danger-clicked-Color, var(--felt-color-icon-status-on-danger));
       }
     
       &:not(.#{$button}--link)#{$felt-button-clicked} {
@@ -402,8 +402,8 @@ $felt-button-disabled: ":is(:disabled, .#{$button}--disabled, .#{$button}--aria-
       --_#{$button}-PaddingInlineEnd: var(--_#{$button}-plain-no-padding-PaddingInlineEnd, 0);
       --_#{$button}-PaddingInlineStart: var(--_#{$button}-plain-no-padding-PaddingInlineStart, 0);
       --_#{$button}-BorderOffset: var(--_#{$button}-plain-no-padding-BorderOffset, calc(#{pf-size-prem(2px)} * -1)); // name is misleading (inset of ::after)
-      --_#{$button}-small-PaddingInlineEnd: var(--_#{$button}-plain-small-PaddingInlineEnd, var(--pf-t--global--spacer--action--horizontal--plain--compact));
-      --_#{$button}-small-PaddingInlineStart: var(--_#{$button}-plain-small-PaddingInlineStart, var(--pf-t--global--spacer--action--horizontal--plain--compact));
+      --_#{$button}-small-PaddingInlineEnd: var(--_#{$button}-plain-small-PaddingInlineEnd, var(--felt-space-20));
+      --_#{$button}-small-PaddingInlineStart: var(--_#{$button}-plain-small-PaddingInlineStart, var(--felt-space-20));
       --_#{$button}-BackgroundColor: var(--_#{$button}-plain-no-padding-BackgroundColor, transparent);
       --_#{$button}_icon-Color: var(--_#{$button}_icon-plain-no-padding-Color, var(--felt-color-icon-interactive-subtle-default));
       
@@ -414,18 +414,18 @@ $felt-button-disabled: ":is(:disabled, .#{$button}--disabled, .#{$button}--aria-
   
     // Small
     &--small {
-      --_#{$button}-PaddingBlockEnd: var(--_#{$button}-small-PaddingBlockEnd, var(--pf-t--global--spacer--control--vertical--compact));
-      --_#{$button}-PaddingBlockStart: var(--_#{$button}-small-PaddingBlockStart, var(--pf-t--global--spacer--control--vertical--compact));
-      --_#{$button}-PaddingInlineEnd: var(--_#{$button}-small-PaddingInlineEnd, var(--pf-t--global--spacer--action--horizontal--compact));
-      --_#{$button}-PaddingInlineStart: var(--_#{$button}-small-PaddingInlineStart, var(--pf-t--global--spacer--action--horizontal--compact));
+      --_#{$button}-PaddingBlockEnd: var(--_#{$button}-small-PaddingBlockEnd, var(--felt-space-20));
+      --_#{$button}-PaddingBlockStart: var(--_#{$button}-small-PaddingBlockStart, var(--felt-space-20));
+      --_#{$button}-PaddingInlineEnd: var(--_#{$button}-small-PaddingInlineEnd, var(--felt-space-40));
+      --_#{$button}-PaddingInlineStart: var(--_#{$button}-small-PaddingInlineStart, var(--felt-space-40));
     }
   
     // Display-lg
     &--large {
-      --_#{$button}-PaddingBlockEnd: var(--_#{$button}-display-lg-PaddingBlockEnd, var(--pf-t--global--spacer--control--vertical--spacious));
-      --_#{$button}-PaddingBlockStart: var(--_#{$button}-display-lg-PaddingBlockStart, var(--pf-t--global--spacer--control--vertical--spacious));
-      --_#{$button}-PaddingInlineEnd: var(--_#{$button}-display-lg-PaddingInlineEnd, var(--pf-t--global--spacer--action--horizontal--spacious));
-      --_#{$button}-PaddingInlineStart: var(--_#{$button}-display-lg-PaddingInlineStart, var(--pf-t--global--spacer--action--horizontal--spacious));
+      --_#{$button}-PaddingBlockEnd: var(--_#{$button}-display-lg-PaddingBlockEnd, var(--felt-space-40));
+      --_#{$button}-PaddingBlockStart: var(--_#{$button}-display-lg-PaddingBlockStart, var(--felt-space-40));
+      --_#{$button}-PaddingInlineEnd: var(--_#{$button}-display-lg-PaddingInlineEnd, var(--felt-space-60));
+      --_#{$button}-PaddingInlineStart: var(--_#{$button}-display-lg-PaddingInlineStart, var(--felt-space-60));
       
       &#{$felt-button-hover} {
         --_#{$button}-TextDecorationColor:
@@ -442,7 +442,7 @@ $felt-button-disabled: ":is(:disabled, .#{$button}--disabled, .#{$button}--aria-
               var(--_#{$button}-display-lg-clicked-TextDecorationColor, var(--felt-color-border-interactive-control-default)));
         --_#{$button}-TextDecorationLine: var(--_#{$button}-display-lg-clicked-TextDecorationLine, var(--felt-text-decoration-link-line));
         --_#{$button}-TextDecorationStyle: var(--_#{$button}-display-lg-clicked-TextDecorationStyle, var(--felt-text-decoration-link-style));
-        --_#{$button}-TextUnderlineOffset: var(--_#{$button}-display-lg-clicked-TextUnderlineOffset, var(--pf-t--global--text-decoration--offset--hover));
+        --_#{$button}-TextUnderlineOffset: var(--_#{$button}-display-lg-clicked-TextUnderlineOffset, var(--felt-density-text-decoration-link-offset, var(--felt-text-decoration-link-offset)));
       }
     }
   
@@ -455,10 +455,10 @@ $felt-button-disabled: ":is(:disabled, .#{$button}--disabled, .#{$button}--aria-
       --_#{$button}-FontWeight: var(--_#{$button}-link-inline-FontWeight, initial);
       --_#{$button}-JustifyContent: var(--_#{$button}-link-inline-JustifyContent, flex-start);
       --_#{$button}-LineHeight: var(--_#{$button}-link-inline-LineHeight, initial);
-      --_#{$button}-TransitionDuration: var(--_#{$button}-link-inline-TransitionDuration, var(--felt-motion-duration-fade-default), var(--pf-t--global--motion--duration--lg));
+      --_#{$button}-TransitionDuration: var(--_#{$button}-link-inline-TransitionDuration, var(--felt-motion-duration-fade-default), var(--felt-motion-duration-lg));
       --_#{$button}-TransitionProperty: var(--_#{$button}-link-inline-TransitionProperty, color, text-underline-offset);
       --_#{$button}-TransitionTimingFunction: var(--_#{$button}-link-inline-TransitionTimingFunction, var(--felt-motion-easing-accelerate), var(--felt-motion-easing-default));
-      --_#{$button}_progress-InsetInlineStart: var(--_#{$button}_progress-link-inline-InsetInlineStart, var(--felt-space-fixed-xs)); // question: should this spacing track density?
+      --_#{$button}_progress-InsetInlineStart: var(--_#{$button}_progress-link-inline-InsetInlineStart, var(--felt-density-space-xs, var(--felt-space-xs))); // tracks density
       --_#{$button}-PaddingBlockEnd: var(--_#{$button}-link-inline-PaddingBlockEnd, 0);
       --_#{$button}-PaddingBlockStart: var(--_#{$button}-link-inline-PaddingBlockStart, 0);
       --_#{$button}-PaddingInlineEnd: var(--_#{$button}-link-inline-PaddingInlineEnd, 0);
@@ -471,13 +471,13 @@ $felt-button-disabled: ":is(:disabled, .#{$button}--disabled, .#{$button}--aria-
       --_#{$button}-TextDecorationColor: var(--_#{$button}-link-inline-TextDecorationColor, var(--felt-color-text-decoration-default));
       --_#{$button}-TextDecorationLine: var(--_#{$button}-link-inline-TextDecorationLine, var(--felt-text-decoration-link-line));
       --_#{$button}-TextDecorationStyle: var(--_#{$button}-link-inline-TextDecorationStyle, var(--felt-text-decoration-link-style));
-      --_#{$button}-TextUnderlineOffset: var(--_#{$button}-link-inline-TextUnderlineOffset, var(--felt-text-decoration-link-offset));
+      --_#{$button}-TextUnderlineOffset: var(--_#{$button}-link-inline-TextUnderlineOffset, var(--felt-density-text-decoration-link-offset, var(--felt-text-decoration-link-offset)));
       --_#{$button}_icon-Color: var(--_#{$button}_icon-link-inline-Color, var(--felt-color-icon-interactive-default));
       
       @at-root span.#{$button}#{&} {
         --_#{$button}-link-inline-Display: var(--_#{$button}-span-link-inline-Display, inline);
-        --_#{$button}_icon-end-MarginInlineStart: var(--_#{$button}_icon-span-link-inline-end-MarginInlineStart, var(--felt-space-interactive-horizontal-subtle));
-        --_#{$button}_icon-start-MarginInlineEnd: var(--_#{$button}_icon-span-link-inline-start-MarginInlineEnd, var(--felt-space-interactive-horizontal-subtle));
+        --_#{$button}_icon-end-MarginInlineStart: var(--_#{$button}_icon-span-link-inline-end-MarginInlineStart, var(--felt-density-space-gap-text-to-element, var(--felt-space-gap-text-to-element)));
+        --_#{$button}_icon-start-MarginInlineEnd: var(--_#{$button}_icon-span-link-inline-start-MarginInlineEnd, var(--felt-density-space-gap-text-to-element, var(--felt-space-gap-text-to-element)));
       }
     
       &#{$felt-button-hover} {
@@ -485,7 +485,7 @@ $felt-button-disabled: ":is(:disabled, .#{$button}--disabled, .#{$button}--aria-
         --_#{$button}-TextDecorationColor: var(--_#{$button}-link-inline-hover-TextDecorationColor, var(--felt-color-text-decoration-hover));
         --_#{$button}-TextDecorationLine: var(--_#{$button}-link-inline-hover-TextDecorationLine, var(--felt-text-decoration-link-line));
         --_#{$button}-TextDecorationStyle: var(--_#{$button}-link-inline-hover-TextDecorationStyle, var(--felt-text-decoration-link-style));
-        --_#{$button}-TextUnderlineOffset: var(--_#{$button}-link-inline-hover-TextUnderlineOffset, var(--pf-t--global--text-decoration--offset--hover));
+        --_#{$button}-TextUnderlineOffset: var(--_#{$button}-link-inline-hover-TextUnderlineOffset, var(--felt-density-text-decoration-link-offset, var(--felt-text-decoration-link-offset)));
         --_#{$button}_icon-hover-Color: var(--_#{$button}_icon-link-inline-hover-Color, var(--felt-color-icon-interactive-hover));
       }
     
@@ -494,7 +494,7 @@ $felt-button-disabled: ":is(:disabled, .#{$button}--disabled, .#{$button}--aria-
         --_#{$button}-TextDecorationColor: var(--_#{$button}-link-inline-clicked-TextDecorationColor, var(--felt-color-text-decoration-hover));
         --_#{$button}-TextDecorationLine: var(--_#{$button}-link-inline-clicked-TextDecorationLine, var(--felt-text-decoration-link-line));
         --_#{$button}-TextDecorationStyle: var(--_#{$button}-link-inline-clicked-TextDecorationStyle, var(--felt-text-decoration-link-style));
-        --_#{$button}-TextUnderlineOffset: var(--_#{$button}-link-inline-clicked-TextUnderlineOffset, var(--pf-t--global--text-decoration--offset--hover));
+        --_#{$button}-TextUnderlineOffset: var(--_#{$button}-link-inline-clicked-TextUnderlineOffset, var(--felt-density-text-decoration-link-offset, var(--felt-text-decoration-link-offset)));
         --_#{$button}_icon-clicked-Color: var(--_#{$button}_icon-link-inline-clicked-Color, var(--felt-color-icon-interactive-pressed));
       }
     }
@@ -515,25 +515,25 @@ $felt-button-disabled: ":is(:disabled, .#{$button}--disabled, .#{$button}--aria-
   .#{$button} {
     // Progress
     &--progress {
-      --_#{$button}-PaddingInlineEnd: var(--_#{$button}-progress-PaddingInlineEnd, calc(var(--felt-space-interactive-horizontal-control) + var(--_#{$button}_progress-Width) / 2));
-      --_#{$button}-PaddingInlineStart: var(--_#{$button}-progress-PaddingInlineStart, calc(var(--felt-space-interactive-horizontal-control) + var(--_#{$button}_progress-Width) / 2));
+      --_#{$button}-PaddingInlineEnd: var(--_#{$button}-progress-PaddingInlineEnd, calc(var(--felt-density-space-interactive-horizontal-control, var(--felt-space-interactive-horizontal-control)) + var(--_#{$button}_progress-Width) / 2));
+      --_#{$button}-PaddingInlineStart: var(--_#{$button}-progress-PaddingInlineStart, calc(var(--felt-density-space-interactive-horizontal-control, var(--felt-space-interactive-horizontal-control)) + var(--_#{$button}_progress-Width) / 2));
     }
 
     // In progress
     &--in-progress {
-      --_#{$button}-PaddingInlineEnd: var(--_#{$button}-in-progress-PaddingInlineEnd, var(--felt-space-interactive-horizontal-control));
-      --_#{$button}-PaddingInlineStart: var(--_#{$button}-in-progress-PaddingInlineStart, calc(var(--felt-space-interactive-horizontal-control) + var(--_#{$button}_progress-Width)));
-      --_#{$button}-link-inline-PaddingInlineStart: var(--_#{$button}-link-inline-in-progress-PaddingInlineStart, calc(var(--_#{$button}_progress-link-inline-InsetInlineStart, var(--felt-space-fixed-xs)) + 1rem + var(--felt-space-fixed-sm))); // question: should these spacing track density?
+      --_#{$button}-PaddingInlineEnd: var(--_#{$button}-in-progress-PaddingInlineEnd, var(--felt-density-space-interactive-horizontal-control, var(--felt-space-interactive-horizontal-control)));
+      --_#{$button}-PaddingInlineStart: var(--_#{$button}-in-progress-PaddingInlineStart, calc(var(--felt-density-space-interactive-horizontal-control, var(--felt-space-interactive-horizontal-control)) + var(--_#{$button}_progress-Width)));
+      --_#{$button}-link-inline-PaddingInlineStart: var(--_#{$button}-link-inline-in-progress-PaddingInlineStart, calc(var(--_#{$button}_progress-link-inline-InsetInlineStart, var(--felt-density-space-xs, var(--felt-space-xs))) + 1rem + var(--felt-density-space-sm, var(--felt-space-sm)))); // tracks density
     }
   
     // Favorited
     &--favorited {
       --_#{$button}_icon-favorite-Opacity: var(--_#{$button}_icon-favorited-favorite-Opacity, 0);
       --_#{$button}_icon-favorited-Opacity: var(--_#{$button}_icon-favorited-favorited-Opacity, 1);
-      --_#{$button}_icon-Color: var(--_#{$button}_icon-favorited-Color, var(--pf-t--global--color--favorite--default));
+      --_#{$button}_icon-Color: var(--_#{$button}_icon-favorited-Color, var(--felt-color-icon-favorite-default));
       
       &#{$felt-button-hover} {
-        --_#{$button}_icon-hover-Color: var(--_#{$button}_icon-favorited-hover-Color, var(--pf-t--global--color--favorite--hover));
+        --_#{$button}_icon-hover-Color: var(--_#{$button}_icon-favorited-hover-Color, var(--felt-color-icon-favorite-hover));
       }
     }
   
@@ -622,14 +622,14 @@ $felt-button-disabled: ":is(:disabled, .#{$button}--disabled, .#{$button}--aria-
 .#{$button} {
   position: relative;
   display: var(--_#{$button}-Display);
-  gap: var(--_#{$button}-Gap, var(--felt-space-interactive-horizontal-subtle));
+  gap: var(--_#{$button}-Gap, var(--felt-density-space-gap-text-to-element, var(--felt-space-gap-text-to-element)));
   align-items: var(--_#{$button}-AlignItems, baseline);
   justify-content: var(--_#{$button}-JustifyContent, center);
   min-width: var(--_#{$button}-MinWidth, revert);
-  padding-block-start: var(--_#{$button}-PaddingBlockStart, var(--felt-space-interactive-vertical));
-  padding-block-end: var(--_#{$button}-PaddingBlockEnd, var(--felt-space-interactive-vertical));
-  padding-inline-start: var(--_#{$button}-PaddingInlineStart, var(--felt-space-interactive-horizontal-action));
-  padding-inline-end: var(--_#{$button}-PaddingInlineEnd, var(--felt-space-interactive-horizontal-action));
+  padding-block-start: var(--_#{$button}-PaddingBlockStart, var(--felt-density-space-interactive-vertical, var(--felt-space-interactive-vertical)));
+  padding-block-end: var(--_#{$button}-PaddingBlockEnd, var(--felt-density-space-interactive-vertical, var(--felt-space-interactive-vertical)));
+  padding-inline-start: var(--_#{$button}-PaddingInlineStart, var(--felt-density-space-interactive-horizontal-action, var(--felt-space-interactive-horizontal-action)));
+  padding-inline-end: var(--_#{$button}-PaddingInlineEnd, var(--felt-density-space-interactive-horizontal-action, var(--felt-space-interactive-horizontal-action)));
   font-size: var(--_#{$button}-FontSize);
   font-weight: var(--_#{$button}-FontWeight);
   line-height: var(--_#{$button}-LineHeight, var(--felt-font-line-height-body));
@@ -774,7 +774,7 @@ $felt-button-disabled: ":is(:disabled, .#{$button}--disabled, .#{$button}--aria-
   
   &--notify &__icon {
     animation-name: #{$button}-icon-notify;
-    animation-duration: var(--_#{$button}_icon-notify-NotifyAnimationDuration, var(--pf-t--global--motion--duration--3xl));
+    animation-duration: var(--_#{$button}_icon-notify-NotifyAnimationDuration, var(--felt-motion-duration-3xl));
     animation-timing-function: var(--_#{$button}_icon-notify-NotifyAnimationTimingFunction, var(--felt-motion-easing-default));
   }
   
@@ -860,7 +860,7 @@ $felt-button-disabled: ":is(:disabled, .#{$button}--disabled, .#{$button}--aria-
   &__progress {
     position: var(--_#{$button}_progress-Position, absolute);
     inset-block-start: var(--_#{$button}_progress-InsetBlockStart, 50%);
-    inset-inline-start: var(--_#{$button}_progress-InsetInlineStart, var(--felt-space-interactive-horizontal-control));
+    inset-inline-start: var(--_#{$button}_progress-InsetInlineStart, var(--felt-density-space-interactive-horizontal-control, var(--felt-space-interactive-horizontal-control)));
     line-height: 1;
     color: var(--_#{$button}_progress-Color);
     transform: translate(var(--_#{$button}_progress-TranslateX, 0), var(--_#{$button}_progress-TranslateY, -50%));

@@ -53,7 +53,7 @@
         }
       }
     ],
-    "custom-property-pattern": ["^(pf-(v[56]|t-)-(color|global|chart|[lcud])-|felt-(color|space|border|glyph|font|icon|opacity|effect|layout|motion|easing|text|duration)-).+$|^_(?:#\\{\\$[a-z0-9-]+\\}|[a-z0-9]+(?:-[a-z0-9]+)*)(?:_[a-z0-9]+)?(?:-[a-z0-9]+)*-[A-Z][A-Za-z0-9]*$", {
+    "custom-property-pattern": ["^(pf-(v[56]|t-)-(color|global|chart|[lcud])-|felt-(color|space|border|glyph|font|icon|opacity|effect|layout|motion|easing|text|duration|density)-).+$|^_(?:#\\{\\$[a-z0-9-]+\\}|[a-z0-9]+(?:-[a-z0-9]+)*)(?:_[a-z0-9]+)?(?:-[a-z0-9]+)*-[A-Z][A-Za-z0-9]*$", {
       "message": "Component tokens must match --_<component>[_<element>][-<modifier>][-<state>]-<Property> (one PascalCase property word)"
     }],
     "declaration-block-no-redundant-longhand-properties": null,
