@@ -3,6 +3,6 @@
   margin-block-end: var(--pf-t--global--spacer--sm);
 }
 
-#ws-core-c-button-plain-with-no-padding .felt-c-button {
+#ws-core-c-button-ghost-with-no-padding .felt-c-button {
   margin: 0;
 }

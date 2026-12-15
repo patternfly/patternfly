@@ -7,22 +7,22 @@
     button--IsDanger=(concat (feltv) 'button--danger')
     button--IsLink=(concat (feltv) 'button--link')
     button--IsGhost=(concat (feltv) 'button--ghost')
-    button--IsActive=(concat (feltv) 'button--active')
+    button--IsActive=(concat (feltv 'unset-prefix') 'm-active')
     button--IsInline=(concat (feltv) 'button--inline')
     button--IsControl=(concat (feltv) 'button--control')
     button--IsProgress=(concat (feltv) 'button--progress')
-    button--IsInProgress=(concat (feltv) 'button--in-progress')
-    button--IsAriaDisabled=(concat (feltv) 'button--aria-disabled')
+    button--IsInProgress=(concat (feltv 'unset-prefix') 'm-in-progress')
+    button--IsAriaDisabled=(concat (feltv 'unset-prefix') 'm-aria-disabled')
     button--HasNoPadding=(concat (feltv) 'button--no-padding')
     button--IsSmall=(concat (feltv) 'button--small')
     button--IsLarge=(concat (feltv) 'button--large')
-    button--IsClicked=(concat (feltv) 'button--clicked')
+    button--IsClicked=(concat (feltv 'unset-prefix') 'm-clicked')
     button--IsStateful=(concat (feltv) 'button--stateful')
-    button--IsRead=(concat (feltv) 'button--read')
-    button--IsUnread=(concat (feltv) 'button--unread')
+    button--IsRead=(concat (feltv 'unset-prefix') 'm-read')
+    button--IsUnread=(concat (feltv 'unset-prefix') 'm-unread')
     button--IsAttention=(concat (feltv) 'button--attention')
     button--IsFavorite=(concat (feltv) 'button--favorite')
-    button--IsFavorited=(concat (feltv) 'button--favorited')
+    button--IsFavorited=(concat (feltv 'unset-prefix') 'm-favorited')
     button--IsDisplayLg=(concat (feltv) 'button--display-lg')
     button--IsBlock=(concat (feltv) 'button--block')
     button--IsSettings=(concat (feltv) 'button--settings')
@@ -33,7 +33,7 @@
   }}
   {{#if button--IsDisabled}}
     {{#if (concat button--type button--IsSpan button--IsAnchor)}}
-      pf-m-disabled
+      felt-m-disabled
     {{/if}}
   {{/if}}"
   {{{ternary  button--id (concat 'id="' button--id '"') null}}}

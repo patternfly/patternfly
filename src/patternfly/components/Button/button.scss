@@ -1,14 +1,14 @@
 @use '../../sass-utilities' as *;
 
-@layer pf.base, pf.variant, pf.sizing, pf.context, pf.disabled;
+@layer button.base, button.variant, button.sizing, button.context, button.disabled;
 
 // State selectors
 $felt-button-hover-focus: ":is(:hover, :focus-visible)";
-$felt-button-clicked: ":is(:active, .#{$button}--clicked)";
-$felt-button-disabled: ":is(:disabled, .#{$button}--disabled, .#{$button}--aria-disabled)";
+$felt-button-clicked: ":is(:active, .felt-m-clicked)";
+$felt-button-disabled: ":is(:disabled, .felt-m-disabled, .felt-m-aria-disabled)";
 
 //// Tokens — base
-@layer pf.base {
+@layer button.base {
   @include pf-root($button) {
     --_#{$button}-FontSize: var(--felt-density-font-size-body-sm, var(--felt-font-size-body-sm));
     --_#{$button}-FontWeight: var(--felt-font-weight-body-default);
@@ -80,7 +80,7 @@ $felt-button-disabled: ":is(:disabled, .#{$button}--disabled, .#{$button}--aria-
 }
 
 //// Variant
-@layer pf.variant {
+@layer button.variant {
   // Primary
   .#{$button} {
     &--primary {
@@ -157,7 +157,7 @@ $felt-button-disabled: ":is(:disabled, .#{$button}--disabled, .#{$button}--aria-
       }
     }
 
-    // // Link // moving?
+    // // Link?
     // &--link {
     //   --_#{$button}-BorderRadius: var(--_#{$button}-link-BorderRadius, var(--felt-border-radius-interactive-action));
     //   --_#{$button}-PaddingInlineEnd: var(--_#{$button}-link-PaddingInlineEnd, var(--felt-density-space-interactive-horizontal-subtle, var(--felt-space-interactive-horizontal-subtle)));
@@ -261,48 +261,13 @@ $felt-button-disabled: ":is(:disabled, .#{$button}--disabled, .#{$button}--aria-
       }
     }
 
-    // Stateful // moving
+    // Stateful
     &--stateful {
       --_#{$button}-BorderRadius: var(--_#{$button}-stateful-BorderRadius, var(--felt-border-radius-interactive-action));
       --_#{$button}-PaddingInlineEnd: var(--_#{$button}-stateful-PaddingInlineEnd, var(--felt-density-space-interactive-horizontal-control, var(--felt-space-interactive-horizontal-control)));
       --_#{$button}-PaddingInlineStart: var(--_#{$button}-stateful-PaddingInlineStart, var(--felt-density-space-interactive-horizontal-control, var(--felt-space-interactive-horizontal-control)));
       --_#{$button}-small-PaddingInlineEnd: var(--_#{$button}-stateful-small-PaddingInlineEnd, var(--felt-space-interactive-horizontal-subtle));
       --_#{$button}-small-PaddingInlineStart: var(--_#{$button}-stateful-small-PaddingInlineStart, var(--felt-space-interactive-horizontal-subtle));
-    }
-
-    // Read // moving
-    &--read {
-      --_#{$button}-BackgroundColor: var(--_#{$button}-read-BackgroundColor, var(--felt-color-fill-interactive-control-default));
-      --_#{$button}-BorderColor: var(--_#{$button}-read-BorderColor, var(--felt-color-border-interactive-control-default));
-
-      &#{$felt-button-hover-focus} {
-        --_#{$button}-BackgroundColor: var(--_#{$button}-read-hover-BackgroundColor, var(--felt-color-fill-interactive-control-default));
-        --_#{$button}-BorderColor: var(--_#{$button}-read-hover-BorderColor, var(--felt-color-border-interactive-subtle-hover));
-      }
-
-      &#{$felt-button-clicked} {
-        --_#{$button}-BackgroundColor: var(--_#{$button}-read-clicked-BackgroundColor, var(--felt-color-fill-interactive-control-default));
-        --_#{$button}-BorderColor: var(--_#{$button}-read-clicked-BorderColor, var(--felt-color-border-interactive-subtle-pressed));
-      }
-    }
-
-    // Unread // moving
-    &--unread {
-      --_#{$button}-BackgroundColor: var(--_#{$button}-unread-BackgroundColor, var(--felt-color-fill-interactive-default));
-      --_#{$button}-Color: var(--_#{$button}-unread-Color, var(--felt-color-text-on-interactive));
-      --_#{$button}_icon-Color: var(--_#{$button}_icon-unread-Color, var(--felt-color-icon-on-interactive));
-
-      &#{$felt-button-hover-focus} {
-        --_#{$button}-BackgroundColor: var(--_#{$button}-unread-hover-BackgroundColor, var(--felt-color-fill-interactive-hover));
-        --_#{$button}-Color: var(--_#{$button}-unread-hover-Color, var(--felt-color-text-on-interactive));
-        --_#{$button}_icon-hover-Color: var(--_#{$button}_icon-unread-hover-Color, var(--felt-color-icon-on-interactive));
-      }
-
-      &#{$felt-button-clicked} {
-        --_#{$button}-BackgroundColor: var(--_#{$button}-unread-clicked-BackgroundColor, var(--felt-color-fill-interactive-pressed));
-        --_#{$button}-Color: var(--_#{$button}-unread-clicked-Color, var(--felt-color-text-on-interactive));
-        --_#{$button}_icon-clicked-Color: var(--_#{$button}_icon-unread-clicked-Color, var(--felt-color-icon-on-interactive));
-      }
     }
 
     // Attention
@@ -374,10 +339,45 @@ $felt-button-disabled: ":is(:disabled, .#{$button}--disabled, .#{$button}--aria-
       }
     }
   }
+
+  // Read
+  .felt-m-read {
+    --_#{$button}-BackgroundColor: var(--_#{$button}-read-BackgroundColor, var(--felt-color-fill-interactive-control-default));
+    --_#{$button}-BorderColor: var(--_#{$button}-read-BorderColor, var(--felt-color-border-interactive-control-default));
+
+    &#{$felt-button-hover-focus} {
+      --_#{$button}-BackgroundColor: var(--_#{$button}-read-hover-BackgroundColor, var(--felt-color-fill-interactive-control-default));
+      --_#{$button}-BorderColor: var(--_#{$button}-read-hover-BorderColor, var(--felt-color-border-interactive-subtle-hover));
+    }
+
+    &#{$felt-button-clicked} {
+      --_#{$button}-BackgroundColor: var(--_#{$button}-read-clicked-BackgroundColor, var(--felt-color-fill-interactive-control-default));
+      --_#{$button}-BorderColor: var(--_#{$button}-read-clicked-BorderColor, var(--felt-color-border-interactive-subtle-pressed));
+    }
+  }
+
+  // Unread
+  .felt-m-unread {
+    --_#{$button}-BackgroundColor: var(--_#{$button}-unread-BackgroundColor, var(--felt-color-fill-interactive-default));
+    --_#{$button}-Color: var(--_#{$button}-unread-Color, var(--felt-color-text-on-interactive));
+    --_#{$button}_icon-Color: var(--_#{$button}_icon-unread-Color, var(--felt-color-icon-on-interactive));
+
+    &#{$felt-button-hover-focus} {
+      --_#{$button}-BackgroundColor: var(--_#{$button}-unread-hover-BackgroundColor, var(--felt-color-fill-interactive-hover));
+      --_#{$button}-Color: var(--_#{$button}-unread-hover-Color, var(--felt-color-text-on-interactive));
+      --_#{$button}_icon-hover-Color: var(--_#{$button}_icon-unread-hover-Color, var(--felt-color-icon-on-interactive));
+    }
+
+    &#{$felt-button-clicked} {
+      --_#{$button}-BackgroundColor: var(--_#{$button}-unread-clicked-BackgroundColor, var(--felt-color-fill-interactive-pressed));
+      --_#{$button}-Color: var(--_#{$button}-unread-clicked-Color, var(--felt-color-text-on-interactive));
+      --_#{$button}_icon-clicked-Color: var(--_#{$button}_icon-unread-clicked-Color, var(--felt-color-icon-on-interactive));
+    }
+  }
 }
 
 //// Sizing
-@layer pf.sizing {
+@layer button.sizing {
   // No padding
   .#{$button} {
     &--no-padding {
@@ -478,34 +478,12 @@ $felt-button-disabled: ":is(:disabled, .#{$button}--disabled, .#{$button}--aria-
 }
 
 //// Context
-@layer pf.context {
+@layer button.context {
   .#{$button} {
     // Progress
     &--progress {
       --_#{$button}-PaddingInlineEnd: var(--_#{$button}-inline-progress-PaddingInlineEnd, calc(var(--felt-density-space-interactive-horizontal-control, var(--felt-space-interactive-horizontal-control)) + var(--_#{$button}_progress-Width) / 2));
       --_#{$button}-PaddingInlineStart: var(--_#{$button}-inline-progress-PaddingInlineStart, calc(var(--felt-density-space-interactive-horizontal-control, var(--felt-space-interactive-horizontal-control)) + var(--_#{$button}_progress-Width) / 2));
-    }
-
-    // In progress
-    &--in-progress {
-      --_#{$button}-PaddingInlineEnd: var(--_#{$button}-in-progress-PaddingInlineEnd, var(--felt-density-space-interactive-horizontal-control, var(--felt-space-interactive-horizontal-control)));
-      --_#{$button}-PaddingInlineStart: var(--_#{$button}-in-progress-PaddingInlineStart, calc(var(--felt-density-space-interactive-horizontal-control, var(--felt-space-interactive-horizontal-control)) + var(--_#{$button}_progress-Width)));
-
-      &:not(:has(.#{$button}__text)) {
-        --_#{$button}-PaddingInlineEnd: 0;
-        --_#{$button}-PaddingInlineStart: 0;
-      }
-    }
-
-    // Favorited
-    &--favorited {
-      --_#{$button}_icon-favorite-Opacity: 0;
-      --_#{$button}_icon-favorited-Opacity: 1;
-      --_#{$button}_icon-Color: var(--_#{$button}_icon-favorited-Color, var(--felt-color-icon-favorite-default));
-
-      &#{$felt-button-hover-focus} {
-        --_#{$button}_icon-hover-Color: var(--_#{$button}_icon-favorited-hover-Color, var(--felt-color-icon-favorite-hover));
-      }
     }
 
     // Settings
@@ -540,6 +518,28 @@ $felt-button-disabled: ":is(:disabled, .#{$button}--disabled, .#{$button}--aria-
     }
   }
 
+  // In progress
+  .felt-m-in-progress {
+    --_#{$button}-PaddingInlineEnd: var(--_#{$button}-in-progress-PaddingInlineEnd, var(--felt-density-space-interactive-horizontal-control, var(--felt-space-interactive-horizontal-control)));
+    --_#{$button}-PaddingInlineStart: var(--_#{$button}-in-progress-PaddingInlineStart, calc(var(--felt-density-space-interactive-horizontal-control, var(--felt-space-interactive-horizontal-control)) + var(--_#{$button}_progress-Width)));
+
+    &:not(:has(.#{$button}__text)) {
+      --_#{$button}-PaddingInlineEnd: 0;
+      --_#{$button}-PaddingInlineStart: 0;
+    }
+  }
+
+  // Favorited
+  .felt-m-favorited {
+    --_#{$button}_icon-favorite-Opacity: 0;
+    --_#{$button}_icon-favorited-Opacity: 1;
+    --_#{$button}_icon-Color: var(--_#{$button}_icon-favorited-Color, var(--felt-color-icon-favorite-default));
+
+    &#{$felt-button-hover-focus} {
+      --_#{$button}_icon-hover-Color: var(--_#{$button}_icon-favorited-hover-Color, var(--felt-color-icon-favorite-hover));
+    }
+  }
+
   // Expand / Collapse
   .felt-m-expand {
     --_#{$button}_hamburger-arrow-Path: var(--_#{$button}_hamburger-arrow-collapse-Path);
@@ -559,7 +559,7 @@ $felt-button-disabled: ":is(:disabled, .#{$button}--disabled, .#{$button}--aria-
 }
 
 //// Disabled
-@layer pf.disabled {
+@layer button.disabled {
   .#{$button} {
     &#{$felt-button-disabled} {
       --_#{$button}-BackgroundColor: var(--_#{$button}-disabled-BackgroundColor, var(--felt-color-fill-disabled));
@@ -580,11 +580,11 @@ $felt-button-disabled: ":is(:disabled, .#{$button}--disabled, .#{$button}--aria-
       --_#{$button}-Color: var(--_#{$button}-inline-disabled-Color, var(--felt-color-text-disabled));
       --_#{$button}_icon-disabled-Color: var(--_#{$button}_icon-inline-disabled-Color, var(--felt-color-icon-disabled));
     }
+  }
 
-    &--aria-disabled {
-      --_#{$button}-inline-hover-TextDecorationLine: var(--_#{$button}-inline-TextDecorationLine, var(--felt-text-decoration-link-line));
-      --_#{$button}-inline-hover-TextDecorationStyle: var(--_#{$button}-inline-TextDecorationStyle, var(--felt-text-decoration-link-style));
-    }
+  .felt-m-aria-disabled {
+    --_#{$button}-inline-hover-TextDecorationLine: var(--_#{$button}-inline-TextDecorationLine, var(--felt-text-decoration-link-line));
+    --_#{$button}-inline-hover-TextDecorationStyle: var(--_#{$button}-inline-TextDecorationStyle, var(--felt-text-decoration-link-style));
   }
 }
 
@@ -683,12 +683,15 @@ $felt-button-disabled: ":is(:disabled, .#{$button}--disabled, .#{$button}--aria-
     }
   }
 
-  &:disabled,
-  &--disabled {
+  &:disabled {
     pointer-events: none;
   }
 
-  &--aria-disabled {
+  @at-root .felt-m-disabled {
+    pointer-events: none;
+  }
+
+  @at-root .felt-m-aria-disabled {
     cursor: default;
   }
 
@@ -712,7 +715,8 @@ $felt-button-disabled: ":is(:disabled, .#{$button}--disabled, .#{$button}--aria-
   &--block &__progress {
     align-self: center;
   }
-  &--in-progress > :not(&__progress) {
+
+  @at-root .felt-m-in-progress > :not(.#{$button}__progress) {
     opacity: var(--_#{$button}_child-in-progress-Opacity, 1);
   }
 
@@ -723,13 +727,13 @@ $felt-button-disabled: ":is(:disabled, .#{$button}--disabled, .#{$button}--aria-
     transition-property: color;
   }
 
-  &--favorited &__icon {
+  @at-root .felt-m-favorited .#{$button}__icon {
     animation-name: #{$button}-icon-favorited;
     animation-duration: var(--_#{$button}_icon-favorited-AnimationDuration, var(--felt-motion-duration-md));
     animation-timing-function: var(--_#{$button}_icon-favorited-AnimationTimingFunction, var(--felt-motion-easing-default));
   }
 
-  &--notify &__icon {
+  @at-root .felt-m-notify .#{$button}__icon {
     animation-name: #{$button}-icon-notify;
     animation-duration: var(--_#{$button}_icon-notify-AnimationDuration, var(--felt-motion-duration-3xl));
     animation-timing-function: var(--_#{$button}_icon-notify-AnimationTimingFunction, var(--felt-motion-easing-default));
