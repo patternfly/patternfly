@@ -17,16 +17,6 @@ import './Button.css'
 {{> button--variations button--IsClicked=true}}
 ```
 
-### Small buttons
-```hbs
-{{> button--variations button--IsSmall=true}}
-```
-
-### Large buttons
-```hbs
-{{> button--variations button--IsLarge=true}}
-```
-
 ### Disabled
 ```hbs
 {{> button--variations button--IsDisabled=true}}
@@ -35,6 +25,16 @@ import './Button.css'
 ### Aria-disabled
 ```hbs
 {{> button--variations button--IsAriaDisabled=true}}
+```
+
+### Small buttons
+```hbs
+{{> button--variations button--IsSmall=true}}
+```
+
+### Large buttons
+```hbs
+{{> button--variations button--IsLarge=true}}
 ```
 
 <!-- ### Links as buttons
@@ -66,16 +66,6 @@ import './Button.css'
 
 ### Inline link as span
 ```hbs
-<strong>Plain</strong>
-<br>
-{{> button button--aria-label="Remove" button--IsSpan=true button--IsPlain=true button--IsIcon=true button--icon="rh-microns-close"}}
-<br><br>
-<strong>Plain no padding</strong>
-<br>
-{{> button button--aria-label="Remove" button--IsSpan=true button--IsPlain=true button--HasNoPadding=true button--IsIcon=true button--icon="rh-microns-close"}}
-<br><br>
-<strong>Inline link</strong>
-<br>
 Lorem ipsum dolor sit amet, consectetur adipiscing elit.
 {{#> button button--IsSpan=true button--IsLink=true button--IsInline=true}}
   This is long button text that needs to be a span so that it will wrap inline with the text around it.

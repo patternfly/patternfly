@@ -35,8 +35,6 @@
     Warning
   {{/button}}
 
-  <br><br>
-
   {{!-- {{#> button button--IsLink=true}}
     Link
   {{/button}} --}}
@@ -49,15 +47,15 @@
     Inline link
   {{/button}} --}}
 
-  {{> button button--IsPlain=true button--aria-label="Remove" button--IsIcon=true button--icon="rh-microns-close"}}
+  {{!-- {{> button button--IsPlain=true button--aria-label="Remove" button--IsIcon=true button--icon="rh-microns-close"}} --}}
 
   {{> button button--IsPlain=true button--aria-label="Remove" button--icon="rh-microns-close" button--text="Plain with text"}}
 
-  {{!-- <br><br> --}}
+  <br><br>
 
-  {{!-- {{#> button button--IsControl=true}}
+  {{#> button button--IsControl=true}}
     Control
   {{/button}}
 
-  {{> button button--IsControl=true button--aria-label="Copy input" button--IsIcon=true button--icon="rh-ui-copy"}} --}}
+  {{> button button--IsControl=true button--aria-label="Copy input" button--IsIcon=true button--icon="rh-ui-copy"}}
 {{/inline}}
