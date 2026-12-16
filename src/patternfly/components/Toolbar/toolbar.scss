@@ -135,6 +135,15 @@ $pf-v6-c-toolbar--container-name: #{$pf-prefix}contain-toolbar;
   row-gap: var(--#{$toolbar}__content--RowGap);
   padding-inline-start: var(--#{$toolbar}__content--PaddingInlineStart);
   padding-inline-end: var(--#{$toolbar}__content--PaddingInlineEnd);
+
+  // - Toolbar content with an inline label group
+  &.pf-m-label-group-inline {
+    --#{$pf-prefix}hidden-visible--visible--Display: flex;
+
+    flex-wrap: wrap;
+    column-gap: var(--#{$toolbar}__group--ColumnGap);
+    align-items: baseline;
+  }
 }
 
 // Toolbar content section

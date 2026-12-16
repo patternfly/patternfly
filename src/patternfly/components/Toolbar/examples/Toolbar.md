@@ -36,6 +36,7 @@ Toolbar relies on groups (`.pf-v6-c-toolbar__group`) and items (`.pf-v6-c-toolba
 | `.pf-m-align-[start/end]` | `.pf-v6-c-toolbar__group`, `.pf-v6-c-toolbar__item` | Modifies toolbar [main axis](https://developer.mozilla.org/en-US/docs/Glossary/Main_Axis) element alignment. |
 | `.pf-m-align-items-[stretch/baseline/start/center/end]` | `.pf-v6-c-toolbar__content-section`, `.pf-v6-c-toolbar__group`, `.pf-v6-c-toolbar__item` | Modifies toolbar element [cross axis](https://developer.mozilla.org/en-US/docs/Glossary/Cross_Axis) child alignment. |
 | `.pf-m-align-self-[stretch/baseline/start/center/end]` | `.pf-v6-c-toolbar__group`, `.pf-v6-c-toolbar__item` | Modifies toolbar element [cross axis](https://developer.mozilla.org/en-US/docs/Glossary/Cross_Axis) self alignment. |
+| `.pf-m-label-group-inline` | `.pf-v6-c-toolbar__content` | Renders the filter label groups and the "Clear all filters" button on the same line. |
 
 ### Special notes
 
@@ -338,6 +339,24 @@ _Debugging note: `xl` and `2xl` may not trigger when the content area is narrowe
     {{#> toolbar-content-section}}
       {{> toolbar-group-label-group}}
     {{/toolbar-content-section}}
+  {{/toolbar-content}}
+{{/toolbar}}
+```
+
+### Inline label group
+Applying the `.pf-m-label-group-inline` modifier to a `.pf-v6-c-toolbar__content` renders the filter label groups and the "Clear all filters" button on the same line, saving vertical space.
+
+```hbs
+{{#> toolbar toolbar--id="toolbar-label-group-inline-example"}}
+  {{#> toolbar-content}}
+    {{#> toolbar-content-section}}
+      {{> toolbar-item-search-filter}}
+      {{> toolbar-group-filter}}
+    {{/toolbar-content-section}}
+  {{/toolbar-content}}
+  {{#> toolbar-content toolbar-content--modifier="pf-m-label-group-inline"}}
+    {{> toolbar-group-label-group}}
+    {{> toolbar-item-clear}}
   {{/toolbar-content}}
 {{/toolbar}}
 ```
