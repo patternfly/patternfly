@@ -3,7 +3,8 @@
     {{{button-progress--attribute}}}
   {{/if}}>
   {{#if button--IsInline}}
-    {{> button-progress--spinner button-progress--spinner--modifier="felt-c-button--inline"}}
+    {{!-- TODO: update to felt spinner modifier when Spinner is converted --}}
+    {{> button-progress--spinner button-progress--spinner--modifier="pf-m-inline"}}
   {{else}}
     {{> button-progress--spinner button-progress--spinner--modifier="pf-m-md"}}
   {{/if}}
