@@ -147,11 +147,11 @@
   align-self: flex-start;
 
   .#{$button} {
-    --#{$button}--FontSize: var(--#{$label-group}__close--c-button--FontSize);
-    --#{$button}--m-plain--m-no-padding--PaddingBlockStart: var(--#{$label-group}__close--c-button--PaddingBlockStart);
-    --#{$button}--m-plain--m-no-padding--PaddingInlineEnd: var(--#{$label-group}__close--c-button--PaddingInlineEnd);
-    --#{$button}--m-plain--m-no-padding--PaddingBlockEnd: var(--#{$label-group}__close--c-button--PaddingBlockEnd);
-    --#{$button}--m-plain--m-no-padding--PaddingInlineStart: var(--#{$label-group}__close--c-button--PaddingInlineStart);
+    --_#{$button}-FontSize: var(--#{$label-group}__close--c-button--FontSize);
+    --_#{$button}-small-PaddingBlockStart: var(--#{$label-group}__close--c-button--PaddingBlockStart);
+    --_#{$button}-small-PaddingInlineEnd: var(--#{$label-group}__close--c-button--PaddingInlineEnd);
+    --_#{$button}-small-PaddingBlockEnd: var(--#{$label-group}__close--c-button--PaddingBlockEnd);
+    --_#{$button}-small-PaddingInlineStart: var(--#{$label-group}__close--c-button--PaddingInlineStart);
   }
 }
 

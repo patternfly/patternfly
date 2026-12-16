@@ -107,7 +107,7 @@ import './CodeEditor.css';
       {{/code-editor-controls}}
       {{> code-editor-header-main code-editor-header-main--text="Header main content"}}
       {{#> code-editor-keyboard-shortcuts}}
-        {{#> button button--IsLink=true button--icon="rh-ui-question-mark-circle"}}
+        {{#> button button--icon="rh-ui-question-mark-circle"}}
           View shortcuts
         {{/button}}
       {{/code-editor-keyboard-shortcuts}}
@@ -132,10 +132,10 @@ import './CodeEditor.css';
 ```
 
 
-### With optional code editor container 
+### With optional code editor container
 This is an extra container used in React to prevent event propagation if upload is enabled or there is a provided empty state.
 
-```hbs 
+```hbs
 {{#> code-editor}}
   {{#> code-editor-container}}
   {{#> code-editor-header}}
@@ -176,7 +176,7 @@ This is an extra container used in React to prevent event propagation if upload 
             {{/button}}
           {{/empty-state-actions}}
           {{#> empty-state-actions}}
-            {{#> button button--IsLink=true}}
+            {{#> button}}
               Start from scratch
             {{/button}}
           {{/empty-state-actions}}
@@ -200,7 +200,7 @@ This is an extra container used in React to prevent event propagation if upload 
       {{/code-editor-controls}}
       {{> code-editor-header-main code-editor-header-main--text="Header main content"}}
       {{#> code-editor-keyboard-shortcuts}}
-        {{#> button button--IsLink=true button--icon="rh-ui-question-mark-circle"}}
+        {{#> button button--icon="rh-ui-question-mark-circle"}}
           View shortcuts
         {{/button}}
       {{/code-editor-keyboard-shortcuts}}

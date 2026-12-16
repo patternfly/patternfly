@@ -435,7 +435,7 @@
 
   &.pf-m-filled {
     .#{$label}__actions .#{$button} {
-      --#{$button}__icon--Color: var(--#{$label}--m-filled__actions--c-button__icon--Color);
+      --_#{$button}_icon-Color: var(--#{$label}--m-filled__actions--c-button__icon--Color);
     }
   }
 
@@ -535,7 +535,7 @@
     pointer-events: none;
 
     .#{$button} {
-      --#{$button}--m-plain--disabled__icon--Color: var(--#{$label}--m-disabled--c-button--disabled__icon--Color);
+      --_#{$button}_icon-ghost-disabled-Color: var(--#{$label}--m-disabled--c-button--disabled__icon--Color);
     }
   }
 }
@@ -598,11 +598,11 @@
       border-end-end-radius: var(--#{$label}--BorderRadius);
     }
 
-    --#{$button}--FontSize: var(--#{$label}__actions--c-button--FontSize);
-    --#{$button}--m-plain--m-no-padding--PaddingBlockStart: var(--#{$label}__actions--c-button--PaddingBlockStart);
-    --#{$button}--m-plain--m-no-padding--PaddingInlineEnd: var(--#{$label}__actions--c-button--PaddingInlineEnd);
-    --#{$button}--m-plain--m-no-padding--PaddingBlockEnd: var(--#{$label}__actions--c-button--PaddingBlockEnd);
-    --#{$button}--m-plain--m-no-padding--PaddingInlineStart: var(--#{$label}__actions--c-button--PaddingInlineStart);
+    --_#{$button}-FontSize: var(--#{$label}__actions--c-button--FontSize);
+    --_#{$button}-no-padding-PaddingBlockStart: var(--#{$label}__actions--c-button--PaddingBlockStart);
+    --_#{$button}-no-padding-PaddingInlineEnd: var(--#{$label}__actions--c-button--PaddingInlineEnd);
+    --_#{$button}-no-padding-PaddingBlockEnd: var(--#{$label}__actions--c-button--PaddingBlockEnd);
+    --_#{$button}-no-padding-PaddingInlineStart: var(--#{$label}__actions--c-button--PaddingInlineStart);
 
     margin-block-start: var(--#{$label}__actions--c-button--MarginBlockStart);
     margin-block-end: var(--#{$label}__actions--c-button--MarginBlockEnd);

@@ -72,10 +72,6 @@ $felt-button-disabled: ":is(:disabled, .felt-m-disabled, .felt-m-aria-disabled)"
     &__icon.felt-m-end {
       --_#{$button}_icon-MarginInlineStart: var(--_#{$button}_icon-end-MarginInlineStart, 0);
     }
-
-    &__progress .#{$spinner} {
-      --#{$spinner}--Color: currentcolor;
-    }
   }
 }
 
@@ -156,46 +152,6 @@ $felt-button-disabled: ":is(:disabled, .felt-m-disabled, .felt-m-aria-disabled)"
         --_#{$button}_icon-clicked-Color: var(--_#{$button}_icon-tertiary-clicked-Color, var(--felt-color-icon-interactive-pressed));
       }
     }
-
-    // // Link?
-    // &--link {
-    //   --_#{$button}-BorderRadius: var(--_#{$button}-link-BorderRadius, var(--felt-border-radius-interactive-action));
-    //   --_#{$button}-PaddingInlineEnd: var(--_#{$button}-link-PaddingInlineEnd, var(--felt-density-space-interactive-horizontal-subtle, var(--felt-space-interactive-horizontal-subtle)));
-    //   --_#{$button}-PaddingInlineStart: var(--_#{$button}-link-PaddingInlineStart, var(--felt-density-space-interactive-horizontal-subtle, var(--felt-space-interactive-horizontal-subtle)));
-    //   --_#{$button}-BackgroundColor: var(--_#{$button}-link-BackgroundColor, var(--felt-color-fill-interactive-subtle-default));
-    //   --_#{$button}-BorderWidth: var(--_#{$button}-link-BorderWidth, var(--felt-border-width-interactive-default));
-    //   --_#{$button}-Color: var(--_#{$button}-link-Color, var(--felt-color-text-interactive-default));
-    //   --_#{$button}_icon-Color: var(--_#{$button}_icon-link-Color, var(--felt-color-icon-interactive-default));
-
-    //   // Remaps read by --small and by --danger.
-    //   --_#{$button}-small-PaddingInlineEnd: var(--_#{$button}-link-small-PaddingInlineEnd, var(--felt-space-20));
-    //   --_#{$button}-small-PaddingInlineStart: var(--_#{$button}-link-small-PaddingInlineStart, var(--felt-space-20));
-    //   --_#{$button}-danger-BackgroundColor: var(--_#{$button}-link-danger-BackgroundColor, var(--felt-color-fill-interactive-subtle-default));
-    //   --_#{$button}-danger-Color: var(--_#{$button}-link-danger-Color, var(--felt-color-text-status-danger-default));
-    //   --_#{$button}_icon-danger-Color: var(--_#{$button}_icon-link-danger-Color, var(--felt-color-text-status-danger-default));
-    //   --_#{$button}-danger-hover-BackgroundColor: var(--_#{$button}-link-danger-hover-BackgroundColor, var(--felt-color-fill-interactive-subtle-hover));
-    //   --_#{$button}-danger-hover-Color: var(--_#{$button}-link-danger-hover-Color, var(--felt-color-text-status-danger-hover));
-    //   --_#{$button}_icon-danger-hover-Color: var(--_#{$button}_icon-link-danger-hover-Color, var(--felt-color-text-status-danger-hover));
-    //   --_#{$button}-danger-clicked-BackgroundColor: var(--_#{$button}-link-danger-clicked-BackgroundColor, var(--felt-color-fill-interactive-subtle-pressed));
-    //   --_#{$button}-danger-clicked-Color: var(--_#{$button}-link-danger-clicked-Color, var(--felt-color-text-status-danger-pressed));
-    //   --_#{$button}_icon-danger-clicked-Color: var(--_#{$button}_icon-link-danger-clicked-Color, var(--felt-color-text-status-danger-pressed));
-
-    //   &#{$felt-button-hover-focus} {
-    //     --_#{$button}-BackgroundColor: var(--_#{$button}-link-hover-BackgroundColor, var(--felt-color-fill-interactive-subtle-hover));
-    //     --_#{$button}-BorderColor: var(--_#{$button}-link-hover-BorderColor, var(--pf-t--global--border--color--high-contrast));
-    //     --_#{$button}-BorderWidth: var(--_#{$button}-link-hover-BorderWidth, var(--pf-t--global--border--width--action--ghost--hover));
-    //     --_#{$button}-Color: var(--_#{$button}-link-hover-Color, var(--felt-color-text-interactive-hover));
-    //     --_#{$button}_icon-hover-Color: var(--_#{$button}_icon-link-hover-Color, var(--felt-color-text-interactive-hover));
-    //   }
-
-    //   &#{$felt-button-clicked} {
-    //     --_#{$button}-BackgroundColor: var(--_#{$button}-link-clicked-BackgroundColor, var(--felt-color-fill-interactive-subtle-pressed));
-    //     --_#{$button}-BorderColor: var(--_#{$button}-link-clicked-BorderColor, var(--pf-t--global--border--color--high-contrast));
-    //     --_#{$button}-BorderWidth: var(--_#{$button}-link-clicked-BorderWidth, var(--pf-t--global--border--width--action--ghost--clicked));
-    //     --_#{$button}-Color: var(--_#{$button}-link-clicked-Color, var(--felt-color-text-interactive-pressed));
-    //     --_#{$button}_icon-clicked-Color: var(--_#{$button}_icon-link-clicked-Color, var(--felt-color-text-interactive-pressed));
-    //   }
-    // }
 
     // Control
     &--control {
@@ -313,18 +269,12 @@ $felt-button-disabled: ":is(:disabled, .felt-m-disabled, .felt-m-aria-disabled)"
       --_#{$button}-BackgroundColor: var(--_#{$button}-danger-BackgroundColor, var(--felt-color-fill-status-danger-default));
       --_#{$button}-Color: var(--_#{$button}-danger-Color, var(--felt-color-text-status-on-danger));
       --_#{$button}_icon-Color: var(--_#{$button}_icon-danger-Color, var(--felt-color-icon-status-on-danger));
-
-      &:not(.#{$button}--link) {
-        --_#{$button}-BorderColor: var(--_#{$button}-danger-BorderColor, transparent);
-      }
+      --_#{$button}-BorderColor: var(--_#{$button}-danger-BorderColor, transparent);
 
       &#{$felt-button-hover-focus} {
         --_#{$button}-BackgroundColor: var(--_#{$button}-danger-hover-BackgroundColor, var(--felt-color-fill-status-danger-hover));
         --_#{$button}-Color: var(--_#{$button}-danger-hover-Color, var(--felt-color-text-status-on-danger));
         --_#{$button}_icon-hover-Color: var(--_#{$button}_icon-danger-hover-Color, var(--felt-color-icon-status-on-danger));
-      }
-
-      &:not(.#{$button}--link)#{$felt-button-hover-focus} {
         --_#{$button}-BorderColor: var(--_#{$button}-danger-hover-BorderColor, var(--felt-color-border-status-danger-hover));
       }
 
@@ -332,9 +282,6 @@ $felt-button-disabled: ":is(:disabled, .felt-m-disabled, .felt-m-aria-disabled)"
         --_#{$button}-BackgroundColor: var(--_#{$button}-danger-clicked-BackgroundColor, var(--felt-color-fill-status-danger-pressed));
         --_#{$button}-Color: var(--_#{$button}-danger-clicked-Color, var(--felt-color-text-status-on-danger));
         --_#{$button}_icon-clicked-Color: var(--_#{$button}_icon-danger-clicked-Color, var(--felt-color-icon-status-on-danger));
-      }
-
-      &:not(.#{$button}--link)#{$felt-button-clicked} {
         --_#{$button}-BorderColor: var(--_#{$button}-danger-clicked-BorderColor, transparent);
       }
     }
@@ -506,12 +453,12 @@ $felt-button-disabled: ":is(:disabled, .felt-m-disabled, .felt-m-aria-disabled)"
       --_#{$button}_icon-TransitionProperty: scale;
     }
 
-    :where(.#{$felt-prefix}m-dir-rtl, [dir="rtl"]) &--hamburger {
+    // update m-dir-rtl to felt prefix when available
+    :where(.#{$pf-prefix}m-dir-rtl, [dir="rtl"]) &--hamburger {
       --_#{$button}_icon-hamburger-collapse-ScaleX: -1;
       --_#{$button}_icon-hamburger-expand-ScaleX: 1;
     }
 
-    
     &:has(.#{$button}__icon:only-child) {
       --_#{$button}-PaddingInlineEnd: 0;
       --_#{$button}-PaddingInlineStart: 0;
@@ -548,7 +495,7 @@ $felt-button-disabled: ":is(:disabled, .felt-m-disabled, .felt-m-aria-disabled)"
     --_#{$button}_icon-TransitionDelay: var(--felt-motion-delay-none);
     --_#{$button}_icon-ScaleX: var(--_#{$button}_icon-hamburger-expand-ScaleX, -1);
   }
-  
+
   .felt-m-collapse {
     --_#{$button}_hamburger-arrow-Path: var(--_#{$button}_hamburger-arrow-collapse-Path);
     --_#{$button}_hamburger-bottom-Path: var(--_#{$button}_hamburger-bottom-collapse-Path);
@@ -824,6 +771,10 @@ $felt-button-disabled: ":is(:disabled, .felt-m-disabled, .felt-m-aria-disabled)"
     line-height: 1;
     color: var(--_#{$button}_progress-Color);
     transform: translate(var(--_#{$button}_progress-TranslateX, 0), var(--_#{$button}_progress-TranslateY, -50%));
+
+    & .#{$spinner} {
+      --#{$spinner}--Color: currentcolor;
+    }
   }
 
   &__text {

@@ -99,7 +99,7 @@ subsection: forms
             {{/button}}
           {{/action-list-item}}
           {{#> action-list-item}}
-            {{#> button button--IsLink=true}}
+            {{#> button}}
               Cancel
             {{/button}}
           {{/action-list-item}}
@@ -171,7 +171,7 @@ subsection: forms
             {{/button}}
           {{/action-list-item}}
           {{#> action-list-item}}
-            {{#> button button--IsLink=true}}
+            {{#> button}}
               Cancel
             {{/button}}
           {{/action-list-item}}
@@ -307,7 +307,7 @@ subsection: forms
               {{/button}}
             {{/action-list-item}}
             {{#> action-list-item}}
-              {{#> button button--IsLink=true}}
+              {{#> button}}
                 Cancel
               {{/button}}
             {{/action-list-item}}
@@ -378,7 +378,7 @@ subsection: forms
             {{> form-control controlType="input" input="true" form-control--IsRequired='true' form-control--attribute=(concat 'type="text" id="' form-group--id '-input-1" name="' form-group--id '-input-1" aria-labelledby="' form-group--id ' ' form-group--id '-input-1"')}}
           {{/input-group-item}}
           {{#> input-group-item input-group-item--IsPlain=true}}
-            {{> button button--IsPlain=true button--IsIcon=true button--icon="minus-circle" button--aria-label="Remove"}}
+            {{> button button--IsGhost=true button--IsIcon=true button--icon="minus-circle" button--aria-label="Remove"}}
           {{/input-group-item}}
         {{/input-group}}
         {{#> input-group}}
@@ -386,7 +386,7 @@ subsection: forms
             {{> form-control controlType="input" input="true" form-control--IsRequired='true' form-control--attribute=(concat 'type="text" id="' form-group--id '-input-2" name="' form-group--id '-input-2" aria-labelledby="' form-group--id ' ' form-group--id '-input-2"')}}
           {{/input-group-item}}
           {{#> input-group-item input-group-item--IsPlain=true}}
-            {{> button button--IsPlain=true button--IsIcon=true button--icon="minus-circle" button--aria-label="Remove"}}
+            {{> button button--IsGhost=true button--IsIcon=true button--icon="minus-circle" button--aria-label="Remove"}}
           {{/input-group-item}}
         {{/input-group}}
         {{#> input-group}}
@@ -394,10 +394,10 @@ subsection: forms
             {{> form-control controlType="input" input="true" form-control--IsRequired='true' form-control--attribute=(concat 'type="text" id="' form-group--id '-input-3" name="' form-group--id '-input-3" aria-labelledby="' form-group--id ' ' form-group--id '-input-3"')}}
           {{/input-group-item}}
           {{#> input-group-item input-group-item--IsPlain=true}}
-            {{> button button--IsPlain=true button--IsIcon=true button--icon="minus-circle" button--aria-label="Remove"}}
+            {{> button button--IsGhost=true button--IsIcon=true button--icon="minus-circle" button--aria-label="Remove"}}
           {{/input-group-item}}
         {{/input-group}}
-        {{#> button button--IsLink=true button--IsInline=true button--icon="plus-circle"}}
+        {{#> button button--IsInline=true button--icon="plus-circle"}}
           Add valid redirect URI
         {{/button}}
       {{/form-group-control}}
@@ -562,10 +562,10 @@ subsection: forms
                         {{!-- {{/form-helper-text}} --}}
                       {{/input-group-item}}
                       {{#> input-group-item input-group-item--IsPlain=true}}
-                        {{> button button--IsPlain=true button--IsIcon=true button--icon="minus-circle" button--aria-label="Remove"}}
+                        {{> button button--IsGhost=true button--IsIcon=true button--icon="minus-circle" button--aria-label="Remove"}}
                       {{/input-group-item}}
                     {{/input-group}}
-                    {{#> button button--IsLink=true button--IsInline=true button--icon="plus-circle"}}
+                    {{#> button button--IsInline=true button--icon="plus-circle"}}
                       Add valid redirect URI
                     {{/button}}
                   {{/form-group-control}}
@@ -675,7 +675,7 @@ subsection: forms
         {{#> form-field-group-body}}
           {{#> form-group form-group--id=(concat form-field-group--id "-add-readiness")}}
             {{#> form-group-control}}
-              {{#> button button--IsLink=true button--IsInline=true button--icon="plus-circle"}}
+              {{#> button button--IsInline=true button--icon="plus-circle"}}
                 Add liveness probe
               {{/button}}
             {{/form-group-control}}
@@ -697,7 +697,7 @@ subsection: forms
         {{#> form-field-group-body}}
           {{#> form-group form-group--id=(concat form-field-group--id "-add-startup")}}
             {{#> form-group-control}}
-              {{#> button button--IsLink=true button--IsInline=true button--icon="plus-circle"}}
+              {{#> button button--IsInline=true button--icon="plus-circle"}}
                 Add startup probe
               {{/button}}
             {{/form-group-control}}

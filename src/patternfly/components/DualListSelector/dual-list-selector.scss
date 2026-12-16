@@ -324,7 +324,7 @@ $pf-v6-c-dual-list-selector__item--MaxNesting: 10;
   }
 
   .#{$button} {
-    --#{$button}--FontSize: inherit;
+    --_#{$button}-FontSize: inherit;
 
     cursor: grab;
 

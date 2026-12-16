@@ -445,7 +445,7 @@ import './Wizard.css'
               Description can be used to further elaborate on the validation step, or give the user a better idea of how long the process will take.
             {{/empty-state-body}}
             {{#> empty-state-secondary}}
-              {{#> button button--IsLink=true}}
+              {{#> button}}
                 Cancel
               {{/button}}
             {{/empty-state-secondary}}

@@ -26,11 +26,11 @@
   }
 
   .#{$button} {
-    --#{$button}--FontSize: var(--#{$back-to-top}--c-button--FontSize);
-    --#{$button}--PaddingBlockStart: var(--#{$back-to-top}--c-button--PaddingBlockStart);
-    --#{$button}--PaddingInlineEnd: var(--#{$back-to-top}--c-button--PaddingInlineEnd);
-    --#{$button}--PaddingBlockEnd: var(--#{$back-to-top}--c-button--PaddingBlockEnd);
-    --#{$button}--PaddingInlineStart: var(--#{$back-to-top}--c-button--PaddingInlineStart);
+    --_#{$button}-FontSize: var(--#{$back-to-top}--c-button--FontSize);
+    --_#{$button}-PaddingBlockStart: var(--#{$back-to-top}--c-button--PaddingBlockStart);
+    --_#{$button}-PaddingInlineEnd: var(--#{$back-to-top}--c-button--PaddingInlineEnd);
+    --_#{$button}-PaddingBlockEnd: var(--#{$back-to-top}--c-button--PaddingBlockEnd);
+    --_#{$button}-PaddingInlineStart: var(--#{$back-to-top}--c-button--PaddingInlineStart);
 
     box-shadow: var(--#{$back-to-top}--c-button--BoxShadow);
   }

@@ -37,37 +37,10 @@ import './Button.css'
 {{> button--variations button--IsLarge=true}}
 ```
 
-<!-- ### Links as buttons
-```hbs
-{{#> button button--IsAnchor=true button--url="https://www.w3.org/TR/WCAG20-TECHS/ARIA8.html#ARIA8-examples" button--IsPrimary=true}}
-  Primary link to W3.org
-{{/button}}
-
-{{#> button button--IsAnchor=true button--url="#overview" button--aria-label="Read more about button documentation" button--IsSecondary=true}}
-  Secondary link to anchor
-{{/button}}
-
-{{#> button button--IsAnchor=true button--url="#overview" button--aria-label="Read more about button documentation" button--IsSecondary=true button--IsDanger=true}}
-  Secondary danger link to anchor
-{{/button}}
-
-{{#> button button--IsAnchor=true button--url="https://www.w3.org/TR/WCAG20-TECHS/ARIA8.html#ARIA8-examples" button--attribute='aria-disabled=true tabindex="-1"' button--IsDisabled=true button--IsTertiary=true}}
-  Tertiary link to W3.org
-{{/button}}
-
-{{#> button button--IsAnchor=true button--url="https://www.w3.org/TR/WCAG20-TECHS/ARIA8.html#ARIA8-examples" button--IsLink=true}}
-  Link to W3.org
-{{/button}}
-
-{{#> button button--IsAnchor=true button--url="https://www.w3.org/TR/WCAG20-TECHS/ARIA8.html#ARIA8-examples" button--IsLink=true button--IsDanger=true}}
-  Link danger to W3.org
-{{/button}}
-``` -->
-
 ### Inline link as span
 ```hbs
 Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-{{#> button button--IsSpan=true button--IsLink=true button--IsInline=true}}
+{{#> button button--IsSpan=true button--IsInline=true}}
   This is long button text that needs to be a span so that it will wrap inline with the text around it.
 {{/button}}
 Sed hendrerit nisi in cursus maximus. Ut malesuada nisi turpis, in condimentum velit elementum non.
@@ -95,36 +68,6 @@ Sed hendrerit nisi in cursus maximus. Ut malesuada nisi turpis, in condimentum v
 {{/button}}
 ```
 
-<!-- ### Call to action
-```hbs
-{{#*inline "cta-buttons"}}
-  {{#> button button--IsPrimary=true }}
-    Call to action
-  {{/button}}
-
-  {{#> button button--IsSecondary=true}}
-    Call to action
-  {{/button}}
-
-  {{#> button button--IsTertiary=true}}
-    Call to action
-  {{/button}}
-
-  {{#> button button--IsLink=true button--IsDisplayLg=true button--icon="rh-ui-arrow-right" button-icon--IsEnd=true}}
-    Call to action
-  {{/button}}
-
-  {{#> button button--IsLink=true button--IsInline=true button--IsDisplayLg=true button--icon="rh-ui-arrow-right" button-icon--IsEnd=true}}
-    Call to action
-  {{/button}}
-{{/inline}}
-{{> cta-buttons button--IsDisplayLg=true}}
-<br><br>
-<strong>disabled</strong>
-<br>
-{{> cta-buttons button--IsDisabled=true button--IsDisplayLg=true}}
-``` -->
-
 ### Progress
 ```hbs
 {{#> button button--IsPrimary=true button--IsProgress=true}}
@@ -147,11 +90,11 @@ Sed hendrerit nisi in cursus maximus. Ut malesuada nisi turpis, in condimentum v
 
 {{> button button--IsGhost=true button--IsIcon=true button--icon="rh-ui-upload" button--IsInProgress=true button--progress-text="Uploading..."}}
 <br/>
-{{#> button button--IsLink=true button--IsInline=true button--IsProgress=true}}
+{{#> button button--IsInline=true button--IsProgress=true}}
   Inline loader
 {{/button}}
 
-{{#> button button--IsLink=true button--IsInline=true button--IsProgress=true button--IsInProgress=true}}
+{{#> button button--IsInline=true button--IsProgress=true button--IsInProgress=true}}
   Inline loading
 {{/button}}
 ```
@@ -165,10 +108,10 @@ Sed hendrerit nisi in cursus maximus. Ut malesuada nisi turpis, in condimentum v
   {{#> button button--IsPrimary=true button-count--IsRead=true}}
     View issues
   {{/button}}
-  {{#> button button--IsLink=true button-count--IsUnread=true}}
+  {{#> button button-count--IsUnread=true}}
     View issues
   {{/button}}
-  {{#> button button--IsLink=true button-count--IsRead=true}}
+  {{#> button button-count--IsRead=true}}
     View issues
   {{/button}}
 {{/inline}}
@@ -313,13 +256,13 @@ Semantic buttons and links are important for usability as well as accessibility.
 | -- | -- | -- |
 | `aria-pressed="true or false"` | `.felt-c-button` | Indicates that the button is a toggle. When set to true, `felt-m-active` should also be set so that the button displays in an active state. **Required when button is a toggle** |
 | `aria-label="[button label text]"` | `.felt-c-button--ghost` | Provides an accessible name for the button when an icon is used instead of text. **Required when icon is used with no supporting text** |
-| `aria-label="[descriptive text]"` | `a.felt-c-button`, `span.felt-c-button--link.felt-c-button--inline` | The button component's text should adequately describe its purpose. If it does not, `aria-label` can provide more detailed interaction information. |
+| `aria-label="[descriptive text]"` | `a.felt-c-button`, `span.felt-c-button--inline` | The button component's text should adequately describe its purpose. If it does not, `aria-label` can provide more detailed interaction information. |
 | `disabled` | `button.felt-c-button` | When a button element is used, indicates that it is unavailable and removes it from keyboard focus. **Required when button is disabled** |
 | `aria-disabled=true` | `button.felt-c-button` | When a button element is used, indicates that it is unavailable but does not prevent keyboard or hover interactions. Used when a disabled button provides interactive elements like a tooltip. |
-| `aria-disabled=true` | `a.felt-c-button.felt-m-disabled`, `span.felt-c-button--link.felt-c-button--inline.felt-m-disabled` | When a non-button element is used, indicates that it is unavailable. **Required when element is disabled** |
+| `aria-disabled=true` | `a.felt-c-button.felt-m-disabled`, `span.felt-c-button--inline.felt-m-disabled` | When a non-button element is used, indicates that it is unavailable. **Required when element is disabled** |
 | `aria-expanded=true` | `.felt-c-button` | Indicates that the expanded content element is visible. **Required** |
-| `tabindex="-1"` | `a.felt-c-button.felt-m-disabled`, `span.felt-c-button--link.felt-c-button--inline.felt-m-disabled` | When a non-button element is used, removes it from keyboard focus. **Required when element is disabled** |
-| `tabindex="0"` | `span.felt-c-button--link.felt-c-button--inline` | Inserts the span into the tab order of the page so that it is focusable. **Required when the element is a span** |
+| `tabindex="-1"` | `a.felt-c-button.felt-m-disabled`, `span.felt-c-button--inline.felt-m-disabled` | When a non-button element is used, removes it from keyboard focus. **Required when element is disabled** |
+| `tabindex="0"` | `span.felt-c-button--inline` | Inserts the span into the tab order of the page so that it is focusable. **Required when the element is a span** |
 
 ### Usage
 | Class | Applied to | Outcome |
@@ -327,16 +270,15 @@ Semantic buttons and links are important for usability as well as accessibility.
 | `.felt-c-button` | `<button>, <span>` |  Initiates a button. Always use it with a modifier class. **Required** |
 | `.felt-c-button__icon` | `<span>` | Initiates a button icon. |
 | `.felt-c-button__progress` | `<span>` | Initiates a button progress container. |
-| `.felt-c-button__count` | `<span>` | Initiates a button count container. **Note:** Count should only be used on link buttons. |
+| `.felt-c-button__count` | `<span>` | Initiates a button count container. |
 | `.felt-c-button--primary` | `.felt-c-button` | Modifies for primary styles. |
 | `.felt-c-button--secondary` | `.felt-c-button` | Modifies for secondary styles. |
 | `.felt-c-button--tertiary` | `.felt-c-button` | Modifies for tertiary styles. |
 | `.felt-c-button--danger` | `.felt-c-button` | Modifies for danger styles. |
 | `.felt-c-button--warning` | `.felt-c-button` | Modifies for warning styles. |
-| `.felt-c-button--link` | `.felt-c-button` | Modifies for link styles. This button has no background or border and is styled as a link. This button would commonly appear in a form and may include an icon. |
 | `.felt-c-button--ghost` | `.felt-c-button` | Modifies for icon styles. This button has no background or border, uses a standard text color, and is used for `.felt-c-button--ghost` icon buttons such as close, expand, kebab, stateful, etc. |
 | `.felt-c-button--no-padding` | `.felt-c-button--ghost` | Modifies a ghost button to remove padding. This modifier should only be used when the button is inline within a sentence or block of text. Adjacent ghost buttons without padding should always have spacing between them. |
-| `.felt-c-button--inline` | `.felt-c-button--link` | Modifies for inline styles. This button is presented similar to a normal link and has no padding and is displayed inline with other inline content. When used as a `<span>`, the text will flow inline with text around it. |
+| `.felt-c-button--inline` | `.felt-c-button` | Modifies for inline styles. This button is presented similar to a normal link and has no padding and is displayed inline with other inline content. When used as a `<span>`, the text will flow inline with text around it. |
 | `.felt-c-button--block` | `.felt-c-button` | Creates a block level button. |
 | `.felt-c-button--control` | `.felt-c-button` | Modifies for control styles. **Note:** This modifier should only be used when using buttons in the Input Group or Clipboard Copy components. |
 | `.felt-m-start` | `.felt-c-button__icon` | Applies right spacing to an icon inside of a button when the icon comes before text. |
@@ -345,8 +287,8 @@ Semantic buttons and links are important for usability as well as accessibility.
 | `.felt-m-clicked` | `.felt-c-button` | Forces display of the clicked state of the button. |
 | `.felt-c-button--small` | `.felt-c-button` | Modifies the button for small/compact styles. |
 | `.felt-m-aria-disabled` | `.felt-c-button` | Modifies a button to be visually disabled, yet is still focusable. |
-| `.felt-c-button--large` | `.felt-c-button`, `.felt-c-button--link` | Modifies the button and link button for large display styling. For example, use this modifier to achieve "call to action" styles. |
-| `.felt-c-button--progress` | `.felt-c-button` | Indicates that the button supports the progress state. **Note:** Not used with the ghost variation. |
+| `.felt-c-button--large` | `.felt-c-button` | Modifies the button for large display styling. For example, use this modifier to achieve "call to action" styles. |
+| `.felt-c-button--progress` | `.felt-c-button` | Indicates that the button supports the progress state. |
 | `.felt-m-in-progress` | `.felt-c-button` | Indicates that the button is in the in progress state. |
 | `.felt-c-button--stateful` | `.felt-c-button` | Indicates that the button is used for one of read, unread, and attention states. **Note:** Always use with a modifier of `.felt-m-read`, `.felt-m-unread`, or `.felt-c-button--attention`. |
 | `.felt-m-read` | `.felt-c-button--stateful` | Modifies a stateful button to indicate the read state. |

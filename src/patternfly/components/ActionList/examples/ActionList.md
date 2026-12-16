@@ -36,7 +36,7 @@ With kebab
       {{/button}}
     {{/action-list-item}}
     {{#> action-list-item}}
-      {{> button button--IsPlain=true button--aria-label="Toggle" button--IsIcon=true button--icon="rh-ui-ellipsis-vertical-fill"}}
+      {{> button button--IsGhost=true button--aria-label="Toggle" button--IsIcon=true button--icon="rh-ui-ellipsis-vertical-fill"}}
     {{/action-list-item}}
   {{/action-list-group}}
 {{/action-list}}
@@ -46,10 +46,10 @@ With kebab
 ```hbs
 {{#> action-list action-list--modifier="pf-m-icons"}}
   {{#> action-list-item}}
-    {{> button button--IsPlain=true button--aria-label="Close" button--IsIcon=true button--icon="rh-microns-close"}}
+    {{> button button--IsGhost=true button--aria-label="Close" button--IsIcon=true button--icon="rh-microns-close"}}
   {{/action-list-item}}
   {{#> action-list-item}}
-    {{> button button--IsPlain=true button--aria-label="Toggle" button--IsIcon=true button--icon="check"}}
+    {{> button button--IsGhost=true button--aria-label="Toggle" button--IsIcon=true button--icon="check"}}
   {{/action-list-item}}
 {{/action-list}}
 <br>
@@ -57,18 +57,18 @@ With group icons wrapper
 {{#> action-list}}
   {{#> action-list-group action-list-group--modifier="pf-m-icons"}}
     {{#> action-list-item}}
-      {{> button button--IsPlain=true button--aria-label="Close" button--icon="rh-microns-close"}}
+      {{> button button--IsGhost=true button--aria-label="Close" button--icon="rh-microns-close"}}
     {{/action-list-item}}
     {{#> action-list-item}}
-      {{> button button--IsPlain=true button--aria-label="Toggle" button--IsIcon=true button--icon="check"}}
+      {{> button button--IsGhost=true button--aria-label="Toggle" button--IsIcon=true button--icon="check"}}
     {{/action-list-item}}
   {{/action-list-group}}
   {{#> action-list-group action-list-group--modifier="pf-m-icons"}}
     {{#> action-list-item}}
-      {{> button button--IsPlain=true button--aria-label="Close" button--IsIcon=true button--icon="rh-microns-close"}}
+      {{> button button--IsGhost=true button--aria-label="Close" button--IsIcon=true button--icon="rh-microns-close"}}
     {{/action-list-item}}
     {{#> action-list-item}}
-      {{> button button--IsPlain=true button--aria-label="Toggle" button--IsIcon=true button--icon="check"}}
+      {{> button button--IsGhost=true button--aria-label="Toggle" button--IsIcon=true button--icon="check"}}
     {{/action-list-item}}
   {{/action-list-group}}
 {{/action-list}}
@@ -96,7 +96,7 @@ With group icons wrapper
       {{/button}}
     {{/action-list-item}}
     {{#> action-list-item}}
-      {{#> button button--IsLink=true}}
+      {{#> button}}
         Cancel
       {{/button}}
     {{/action-list-item}}
@@ -115,7 +115,7 @@ In modals, forms, data lists
       {{/button}}
     {{/action-list-item}}
     {{#> action-list-item}}
-      {{#> button button--IsLink=true}}
+      {{#> button}}
         Cancel
       {{/button}}
     {{/action-list-item}}
@@ -136,7 +136,7 @@ In wizards
       {{/button}}
     {{/action-list-item}}
     {{#> action-list-item}}
-      {{#> button button--IsLink=true}}
+      {{#> button}}
         Cancel
       {{/button}}
     {{/action-list-item}}
@@ -168,7 +168,7 @@ Multiple groups
       {{/button}}
     {{/action-list-item}}
     {{#> action-list-item}}
-      {{#> button button--IsLink=true}}
+      {{#> button}}
         Cancel
       {{/button}}
     {{/action-list-item}}
@@ -179,18 +179,18 @@ Icons, in two groups
 {{#> action-list action-list--IsVertical="true"}}
   {{#> action-list-group action-list-group--modifier="pf-m-icons"}}
     {{#> action-list-item}}
-      {{> button button--IsPlain=true button--aria-label="Close" button--icon="rh-microns-close"}}
+      {{> button button--IsGhost=true button--aria-label="Close" button--icon="rh-microns-close"}}
     {{/action-list-item}}
     {{#> action-list-item}}
-      {{> button button--IsPlain=true button--aria-label="Toggle" button--IsIcon=true button--icon="check"}}
+      {{> button button--IsGhost=true button--aria-label="Toggle" button--IsIcon=true button--icon="check"}}
     {{/action-list-item}}
   {{/action-list-group}}
   {{#> action-list-group action-list-group--modifier="pf-m-icons"}}
     {{#> action-list-item}}
-      {{> button button--IsPlain=true button--aria-label="Close" button--IsIcon=true button--icon="rh-microns-close"}}
+      {{> button button--IsGhost=true button--aria-label="Close" button--IsIcon=true button--icon="rh-microns-close"}}
     {{/action-list-item}}
     {{#> action-list-item}}
-      {{> button button--IsPlain=true button--aria-label="Toggle" button--IsIcon=true button--icon="check"}}
+      {{> button button--IsGhost=true button--aria-label="Toggle" button--IsIcon=true button--icon="check"}}
     {{/action-list-item}}
   {{/action-list-group}}
 {{/action-list}}

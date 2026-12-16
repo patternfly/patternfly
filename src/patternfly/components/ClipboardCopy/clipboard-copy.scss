@@ -125,9 +125,9 @@
 
 .#{$clipboard-copy}__actions-item {
 
-  .#{$button}.pf-m-plain {
-    --#{$button}--m-plain__icon--Color: var(--#{$clipboard-copy}__actions-item--button--Color);
-    --#{$button}--m-plain--hover__icon--Color: var(--#{$clipboard-copy}__actions-item--button--hover--Color);
+  .#{$button}.felt-c-button--ghost {
+    --_#{$button}_icon-Color: var(--#{$clipboard-copy}__actions-item--button--Color);
+    --_#{$button}_icon-hover-Color: var(--#{$clipboard-copy}__actions-item--button--hover--Color);
   }
 }
 

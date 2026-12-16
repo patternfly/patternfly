@@ -167,7 +167,7 @@ import './Table.css'
         {{#> modal-box-description}}
           {{#> content}}
             <p>Selected categories will be displayed in the table.</p>
-            {{#> button button--IsLink=true button--IsInline=true}}Select all{{/button}}
+            {{#> button button--IsInline=true}}Select all{{/button}}
           {{/content}}
         {{/modal-box-description}}
       {{/modal-box-header}}
@@ -178,7 +178,7 @@ import './Table.css'
         {{#> button button--IsPrimary=true}}
           Save
         {{/button}}
-        {{#> button button--IsLink=true}}
+        {{#> button}}
           Cancel
         {{/button}}
       {{/modal-box-footer}}

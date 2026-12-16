@@ -80,7 +80,7 @@
   // text color transition for current
   --#{$nav}__link--m-current--TransitionDuration--color: var(--pf-t--global--motion--duration--fade--short);
   --#{$nav}__link--m-current--TransitionTimingFunction--color: var(--pf-t--global--motion--timing-function--default);
-  
+
   // * Nav link icon
   --#{$nav}__link-icon--Color: var(--pf-t--global--icon--color--subtle);
   --#{$nav}__link-icon--hover--Color: var(--pf-t--global--icon--color--regular);
@@ -194,7 +194,7 @@
 
   &.pf-m-inset {
     --#{$nav}--PaddingInlineStart: var(--pf-t--global--spacer--md);
-    --#{$nav}--PaddingInlineEnd: var(--pf-t--global--spacer--md);  
+    --#{$nav}--PaddingInlineEnd: var(--pf-t--global--spacer--md);
   }
 
   &.pf-m-fill {
@@ -221,7 +221,7 @@
       scale: var(--#{$nav}--m-docked__link-expandable-icon--Scale);
       translate: -50% calc(-50% + var(--#{$nav}--m-docked__link-expandable-icon--offset));
     }
-  
+
     @media (min-width: #{$pf-v6-global--breakpoint--dock--desktop}) {
       width: fit-content;
 
@@ -483,10 +483,10 @@
 
   &:first-of-type {
     .#{$button} {
-      --#{$button}--BorderStartStartRadius: var(--#{$nav}__scroll-button--first-of-type--c-button--BorderStartStartRadius);
-      --#{$button}--BorderStartEndRadius: 0;
-      --#{$button}--BorderEndStartRadius: var(--#{$nav}__scroll-button--first-of-type--c-button--BorderEndStartRadius);
-      --#{$button}--BorderEndEndRadius: 0;
+      --_#{$button}-BorderStartStartRadius: var(--#{$nav}__scroll-button--first-of-type--c-button--BorderStartStartRadius);
+      --_#{$button}--BorderStartEndRadius: 0;
+      --_#{$button}--BorderEndStartRadius: var(--#{$nav}__scroll-button--first-of-type--c-button--BorderEndStartRadius);
+      --_#{$button}--BorderEndEndRadius: 0;
     }
 
     &::before {
@@ -496,10 +496,10 @@
 
   &:last-of-type {
     .#{$button} {
-      --#{$button}--BorderStartStartRadius: 0;
-      --#{$button}--BorderStartEndRadius: var(--#{$nav}__scroll-button--last-of-type--c-button--BorderStartEndRadius);
-      --#{$button}--BorderEndStartRadius: 0;
-      --#{$button}--BorderEndEndRadius: var(--#{$nav}__scroll-button--last-of-type--c-button--BorderEndEndRadius);
+      --_#{$button}--BorderStartStartRadius: 0;
+      --_#{$button}--BorderStartEndRadius: var(--#{$nav}__scroll-button--last-of-type--c-button--BorderStartEndRadius);
+      --_#{$button}--BorderEndStartRadius: 0;
+      --_#{$button}--BorderEndEndRadius: var(--#{$nav}__scroll-button--last-of-type--c-button--BorderEndEndRadius);
     }
 
     &::before {

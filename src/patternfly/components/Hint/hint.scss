@@ -40,12 +40,6 @@
   background-color: var(--#{$hint}--BackgroundColor);
   border: var(--#{$hint}--BorderWidth) solid var(--#{$hint}--BorderColor);
   border-radius: var(--#{$hint}--BorderRadius);
-
-  // Remove this when the inline link button is updated
-  .#{$button}.pf-m-link.pf-m-inline {
-    text-align: start;
-    white-space: normal;
-  }
 }
 
 .#{$hint}__actions {

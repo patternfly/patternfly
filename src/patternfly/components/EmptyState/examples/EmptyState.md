@@ -29,22 +29,22 @@ cssPrefix: pf-v6-c-empty-state
       {{/button}}
     {{/empty-state-actions}}
     {{#> empty-state-actions}}
-      {{#> button button--IsLink=true}}
+      {{#> button}}
         Multiple
       {{/button}}
-      {{#> button button--IsLink=true}}
+      {{#> button}}
         Action buttons
       {{/button}}
-      {{#> button button--IsLink=true}}
+      {{#> button}}
         Can
       {{/button}}
-      {{#> button button--IsLink=true}}
+      {{#> button}}
         Go here
       {{/button}}
-      {{#> button button--IsLink=true}}
+      {{#> button}}
         In the second
       {{/button}}
-      {{#> button button--IsLink=true}}
+      {{#> button}}
         Action area
       {{/button}}
     {{/empty-state-actions}}
@@ -70,22 +70,22 @@ cssPrefix: pf-v6-c-empty-state
 
   {{#> empty-state-footer}}
     {{#> empty-state-actions}}
-      {{#> button button--IsLink=true button--IsSmall=true}}
+      {{#> button button--IsSmall=true}}
         Multiple
       {{/button}}
-      {{#> button button--IsLink=true button--IsSmall=true}}
+      {{#> button button--IsSmall=true}}
         Action buttons
       {{/button}}
-      {{#> button button--IsLink=true button--IsSmall=true}}
+      {{#> button button--IsSmall=true}}
         Can
       {{/button}}
-      {{#> button button--IsLink=true button--IsSmall=true}}
+      {{#> button button--IsSmall=true}}
         Go here
       {{/button}}
-      {{#> button button--IsLink=true button--IsSmall=true}}
+      {{#> button button--IsSmall=true}}
         In the
       {{/button}}
-      {{#> button button--IsLink=true button--IsSmall=true}}
+      {{#> button button--IsSmall=true}}
         Action area
       {{/button}}
     {{/empty-state-actions}}
@@ -117,22 +117,22 @@ cssPrefix: pf-v6-c-empty-state
     {{/empty-state-actions}}
 
     {{#> empty-state-actions}}
-      {{#> button button--IsLink=true}}
+      {{#> button}}
         Multiple
       {{/button}}
-      {{#> button button--IsLink=true}}
+      {{#> button}}
         Action buttons
       {{/button}}
-      {{#> button button--IsLink=true}}
+      {{#> button}}
         Can
       {{/button}}
-      {{#> button button--IsLink=true}}
+      {{#> button}}
         Go here
       {{/button}}
-      {{#> button button--IsLink=true}}
+      {{#> button}}
         In the second
       {{/button}}
-      {{#> button button--IsLink=true}}
+      {{#> button}}
         Action area
       {{/button}}
     {{/empty-state-actions}}
@@ -163,22 +163,22 @@ cssPrefix: pf-v6-c-empty-state
       {{/button}}
     {{/empty-state-actions}}
     {{#> empty-state-actions}}
-      {{#> button button--IsLink=true}}
+      {{#> button}}
         Multiple
       {{/button}}
-      {{#> button button--IsLink=true}}
+      {{#> button}}
         Action buttons
       {{/button}}
-      {{#> button button--IsLink=true}}
+      {{#> button}}
         Can
       {{/button}}
-      {{#> button button--IsLink=true}}
+      {{#> button}}
         Go here
       {{/button}}
-      {{#> button button--IsLink=true}}
+      {{#> button}}
         In the second
       {{/button}}
-      {{#> button button--IsLink=true}}
+      {{#> button}}
         Action area
       {{/button}}
     {{/empty-state-actions}}
@@ -208,22 +208,22 @@ cssPrefix: pf-v6-c-empty-state
       {{/button}}
     {{/empty-state-actions}}
     {{#> empty-state-actions}}
-      {{#> button button--IsLink=true}}
+      {{#> button}}
         Multiple
       {{/button}}
-      {{#> button button--IsLink=true}}
+      {{#> button}}
         Action buttons
       {{/button}}
-      {{#> button button--IsLink=true}}
+      {{#> button}}
         Can
       {{/button}}
-      {{#> button button--IsLink=true}}
+      {{#> button}}
         Go here
       {{/button}}
-      {{#> button button--IsLink=true}}
+      {{#> button}}
         In the second
       {{/button}}
-      {{#> button button--IsLink=true}}
+      {{#> button}}
         Action area
       {{/button}}
     {{/empty-state-actions}}
@@ -254,22 +254,22 @@ cssPrefix: pf-v6-c-empty-state
       {{/button}}
     {{/empty-state-actions}}
     {{#> empty-state-actions}}
-      {{#> button button--IsLink=true}}
+      {{#> button}}
         Multiple
       {{/button}}
-      {{#> button button--IsLink=true}}
+      {{#> button}}
         Action buttons
       {{/button}}
-      {{#> button button--IsLink=true}}
+      {{#> button}}
         Can
       {{/button}}
-      {{#> button button--IsLink=true}}
+      {{#> button}}
         Go here
       {{/button}}
-      {{#> button button--IsLink=true}}
+      {{#> button}}
         In the second
       {{/button}}
-      {{#> button button--IsLink=true}}
+      {{#> button}}
         Action area
       {{/button}}
     {{/empty-state-actions}}

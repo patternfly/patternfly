@@ -42,7 +42,7 @@ cssPrefix: pf-v6-c-hint
     Upgrade to Red Hat Smart Management to remediate all your systems across regions and geographies.
   {{/hint-body}}
   {{#> hint-footer}}
-    {{#> button button--IsLink=true button--IsInline=true}}
+    {{#> button button--IsInline=true}}
       Try it for 90 days
     {{/button}}
   {{/hint-footer}}
@@ -72,7 +72,7 @@ cssPrefix: pf-v6-c-hint
     Upgrade to Red Hat Smart Management to remediate all your systems across regions and geographies.
   {{/hint-body}}
   {{#> hint-footer}}
-    {{#> button button--IsLink=true button--IsInline=true}}
+    {{#> button button--IsInline=true}}
       Try it for 90 days
     {{/button}}
   {{/hint-footer}}

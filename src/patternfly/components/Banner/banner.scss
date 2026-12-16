@@ -59,7 +59,7 @@
   --#{$banner}--m-blue--Color: var(--pf-t--global--text--color--nonstatus--on-blue--default);
   --#{$banner}--m-purple--BackgroundColor: var(--pf-t--global--color--nonstatus--purple--default);
   --#{$banner}--m-purple--Color: var(--pf-t--global--text--color--nonstatus--on-purple--default);
-  
+
   // pill
   --#{$banner}--m-pill--BorderRadius: var(--pf-t--global--border--radius--pill);
 }
@@ -171,14 +171,14 @@
     // stylelint-enable selector-no-qualifying-type
   }
 
-  .#{$button}.pf-m-inline {
-    --#{$button}--m-link--m-inline--Color: var(--#{$banner}--link--Color);
-    --#{$button}--m-link--m-inline--hover--Color: var(--#{$banner}--link--hover--Color);
-    --#{$button}--m-link--m-inline--m-clicked--Color: var(--#{$banner}--link--clicked--Color);
-    --#{$button}--disabled--Color: var(--#{$banner}--link--disabled--Color);
-    --#{$button}--m-link--m-inline--TextDecorationColor: var(--#{$banner}--link--TextDecorationColor);
-    --#{$button}--m-link--m-inline--hover--TextDecorationColor: var(--#{$banner}--link--TextDecorationColor);
-    --#{$button}--m-link--m-inline--m-clicked--TextDecorationColor: var(--#{$banner}--link--TextDecorationColor);
+  .#{$button}.felt-c-button--inline {
+    --_#{$button}-Color: var(--#{$banner}--link--Color);
+    --_#{$button}-hover-Color: var(--#{$banner}--link--hover--Color);
+    --_#{$button}-clicked-Color: var(--#{$banner}--link--clicked--Color);
+    --_#{$button}-disabled-Color: var(--#{$banner}--link--disabled--Color);
+    --_#{$button}-TextDecorationColor: var(--#{$banner}--link--TextDecorationColor);
+    --_#{$button}-hover-TextDecorationColor: var(--#{$banner}--link--TextDecorationColor);
+    --_#{$button}-clicked-TextDecorationColor: var(--#{$banner}--link--TextDecorationColor);
 
     text-decoration-line: var(--#{$banner}--link--TextDecoration);
 
