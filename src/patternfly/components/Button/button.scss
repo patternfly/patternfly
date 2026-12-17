@@ -1,6 +1,6 @@
 @use '../../sass-utilities' as *;
 
-@layer button.base, button.variant, button.sizing, button.context, button.disabled;
+@layer button, button.base, button.variant, button.sizing, button.context, button.disabled;
 
 // State selectors
 $felt-button-hover-focus: ":is(:hover, :focus-visible)";
