@@ -3,7 +3,7 @@
     {{{expandable-section-toggle--attribute}}}
   {{/if}}>
   {{#> button
-    button--IsLink=true
+
     button--IsInline=expandable-section--IsTruncate
     button--AriaExpanded=(ternary expandable-section--IsExpanded expandable-section--IsExpanded false)
     button--aria-controls=(ternary expandable-section--id (concat expandable-section--id '-content') null)

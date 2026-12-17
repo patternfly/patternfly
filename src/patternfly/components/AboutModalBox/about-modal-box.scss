@@ -208,7 +208,7 @@
 
   // Close button
   // Since this btn is unique to the about modal, use contextual selectors in this specific instance
-  .#{$button}.pf-m-plain {
+  .#{$button}.felt-c-button--ghost {
     font-size: var(--#{$about-modal-box}__close--c-button--FontSize);
   }
 }

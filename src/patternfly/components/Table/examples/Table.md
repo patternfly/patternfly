@@ -663,7 +663,7 @@ These classes can be used to ensure that the table changes between the tabular a
       {{/table-td}}
       {{> table-cell-action}}
     {{/table-tr}}
-    
+
     {{#> table-tr}}
       {{#> table-td table-td--data-label="Deployment"}}
         Deployment 2
@@ -683,7 +683,7 @@ These classes can be used to ensure that the table changes between the tabular a
       {{/table-td}}
       {{> table-cell-action}}
     {{/table-tr}}
-    
+
     {{#> table-tr}}
       {{#> table-td table-td--data-label="Deployment"}}
         Deployment 3
@@ -3762,7 +3762,7 @@ There are a few ways this can be handled:
 ### Sticky header
 ```hbs
 <div class="pf-v6-c-scroll-inner-wrapper">
-  {{> 
+  {{>
     table--default
     table--aria-label="This is a table with sticky header cells"
     table--HasStickyHeader=true}}
@@ -3775,7 +3775,7 @@ This example shows the use of `.pf-m-sticky-header-base` and `.pf-m-sticky-heade
 
 ```hbs
 <div class="pf-v6-c-scroll-inner-wrapper">
-  {{> 
+  {{>
     table--default
     table--aria-label="This is a table with sticky header cells"
     table--HasStickyHeaderBase=true
@@ -4268,7 +4268,7 @@ For sticky columns to function correctly, the parent table's width must be contr
           Kaliq Ray
         {{/table-td}}
         {{#> table-td table-td--data-label="Last commit"}}
-          {{#> button button--IsLink=true button--IsInline=true}}
+          {{#> button button--IsInline=true}}
             Message us!
           {{/button}}
         {{/table-td}}
@@ -4302,7 +4302,7 @@ For sticky columns to function correctly, the parent table's width must be contr
           Kaliq Ray
         {{/table-td}}
         {{#> table-td table-td--data-label="Last commit"}}
-          {{#> button button--IsLink=true button--IsInline=true}}
+          {{#> button button--IsInline=true}}
             Message us!
           {{/button}}
         {{/table-td}}
@@ -4336,7 +4336,7 @@ For sticky columns to function correctly, the parent table's width must be contr
           Kaliq Ray
         {{/table-td}}
         {{#> table-td table-td--data-label="Last commit"}}
-          {{#> button button--IsLink=true button--IsInline=true}}
+          {{#> button button--IsInline=true}}
             Message us!
           {{/button}}
         {{/table-td}}

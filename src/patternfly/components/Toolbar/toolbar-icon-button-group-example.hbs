@@ -11,13 +11,13 @@
         {{#> overflow-menu-content}}
           {{#> overflow-menu-group overflow-menu-group--modifier="pf-m-icon-button-group"}}
             {{#> overflow-menu-item}}
-              {{> button button--IsPlain=true button--IsIcon=true button--icon="edit" button--aria-label="Edit"}}
+              {{> button button--IsGhost=true button--IsIcon=true button--icon="edit" button--aria-label="Edit"}}
             {{/overflow-menu-item}}
             {{#> overflow-menu-item}}
-              {{> button button--IsPlain=true button--IsIcon=true button--icon="clone" button--aria-label="Clone"}}
+              {{> button button--IsGhost=true button--IsIcon=true button--icon="clone" button--aria-label="Clone"}}
             {{/overflow-menu-item}}
             {{#> overflow-menu-item}}
-              {{> button button--IsPlain=true button--IsIcon=true button--icon="sync" button--aria-label="Sync"}}
+              {{> button button--IsGhost=true button--IsIcon=true button--icon="sync" button--aria-label="Sync"}}
             {{/overflow-menu-item}}
           {{/overflow-menu-group}}
         {{/overflow-menu-content}}
@@ -27,13 +27,13 @@
 {{else}}
   {{#> toolbar-group toolbar-group--IsActionGroupPlain=true}}
     {{#> toolbar-item}}
-      {{> button button--IsPlain=true button--IsIcon=true button--icon="edit" button--aria-label="Edit"}}
+      {{> button button--IsGhost=true button--IsIcon=true button--icon="edit" button--aria-label="Edit"}}
     {{/toolbar-item}}
     {{#> toolbar-item}}
-      {{> button button--IsPlain=true button--IsIcon=true button--icon="clone" button--aria-label="Clone"}}
+      {{> button button--IsGhost=true button--IsIcon=true button--icon="clone" button--aria-label="Clone"}}
     {{/toolbar-item}}
     {{#> toolbar-item}}
-      {{> button button--IsPlain=true button--IsIcon=true button--icon="sync" button--aria-label="Sync"}}
+      {{> button button--IsGhost=true button--IsIcon=true button--icon="sync" button--aria-label="Sync"}}
     {{/toolbar-item}}
   {{/toolbar-group}}
 {{/if}}

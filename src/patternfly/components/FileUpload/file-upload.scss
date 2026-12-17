@@ -47,7 +47,7 @@
 }
 
 .#{$file-upload}__file-select {
-  .#{$button}.pf-m-control {
+  .#{$button}.felt-c-button--control {
     outline-offset: var(--#{$file-upload}__file-select__c-button--m-control--OutlineOffset);
   }
 }

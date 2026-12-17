@@ -531,30 +531,25 @@
 // $reset - will reset the bars to the default (no arrow)
 @mixin pf-v6-hamburger($collapse: false, $reset: false) {
   @if $reset {
-    --#{$button}--hamburger-icon--top--path: var(--#{$button}--hamburger-icon--top--path--base);
-    --#{$button}--hamburger-icon--arrow--path: var(--#{$button}--hamburger-icon--arrow--path--base);
-    --#{$button}--hamburger-icon--bottom--path: var(--#{$button}--hamburger-icon--bottom--path--base);
-    --#{$button}__icon--TransitionDelay: var(--#{$button}--hamburger-icon--TransitionDuration);
-    --#{$button}--hover__icon--TransitionDelay: var(--#{$button}--hamburger-icon--TransitionDuration);
+    // Path literals mirror the defaults seeded in button.base; there is no --base alias slot to read.
+    --_#{$button}_hamburger-arrow-Path: path("M1,5 L1,5 L1,5");
+    --_#{$button}_hamburger-bottom-Path: path("M9,9 L1,9");
+    --_#{$button}_hamburger-top-Path: path("M1,1 L9,1");
+    --_#{$button}_icon-TransitionDelay: var(--_#{$button}_hamburger-TransitionDuration);
   } @else {
     // set direction vars
-    --#{$button}--hamburger-icon--top--path: var(--#{$button}--hamburger-icon--top--collapse--path);
-    --#{$button}--hamburger-icon--arrow--path: var(--#{$button}--hamburger-icon--arrow--collapse--path);
-    --#{$button}--hamburger-icon--bottom--path: var(--#{$button}--hamburger-icon--bottom--collapse--path);
+    --_#{$button}_hamburger-arrow-Path: var(--_#{$button}_hamburger-arrow-collapse-Path);
+    --_#{$button}_hamburger-bottom-Path: var(--_#{$button}_hamburger-bottom-collapse-Path);
+    --_#{$button}_hamburger-top-Path: var(--_#{$button}_hamburger-top-collapse-Path);
+    --_#{$button}_icon-TransitionDelay: var(--felt-motion-delay-none);
 
     // collapse
     @if $collapse {
-      --#{$button}__icon--TransitionDelay: 0s;
-      --#{$button}__icon--ScaleX: var(--#{$button}--m-hamburger__icon--m-collapse--ScaleX);
-      --#{$button}--hover__icon--TransitionDelay: 0s;
-      --#{$button}--hover__icon--ScaleX: var(--#{$button}--m-hamburger__icon--m-collapse--ScaleX);
+      --_#{$button}_icon-ScaleX: var(--_#{$button}_icon-hamburger-collapse-ScaleX, 1);
 
     // expand
     } @else {
-      --#{$button}__icon--TransitionDelay: 0s;
-      --#{$button}__icon--ScaleX: var(--#{$button}--m-hamburger__icon--m-expand--ScaleX);
-      --#{$button}--hover__icon--TransitionDelay: 0s;
-      --#{$button}--hover__icon--ScaleX: var(--#{$button}--m-hamburger__icon--m-expand--ScaleX);
+      --_#{$button}_icon-ScaleX: var(--_#{$button}_icon-hamburger-expand-ScaleX, -1);
     }
   }
 }

@@ -139,11 +139,21 @@
   }
 
   :where(:root) {
-    color-scheme: light;
+    color-scheme: light dark;
   }
 
-  :where(.pf-v6-theme-dark) {
-    color-scheme: dark;
+  // lacking support with Safari
+  ::selection {
+    color: var(--pf-t--global--text--color--on-highlight);
+    background-color: var(--pf-t--global--background--color--highlight--default);
+  }
+
+  :where([data-felt-scheme="light"]) {
+    color-scheme: light; // remove once Felt is fully adopted
+  }
+
+  :where(.pf-v6-theme-dark, [data-felt-scheme="dark"]) {
+    color-scheme: dark; // remove once Felt is fully adopted
   }
   // stylelint-enable selector-max-type
 }

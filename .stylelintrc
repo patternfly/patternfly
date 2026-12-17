@@ -11,6 +11,11 @@
   "ignoreFiles": [
     "./src/patternfly/assets/fontawesome/*.scss",
     "./src/patternfly/assets/pficon/*.scss",
+    "./src/patternfly/base/tokens/global.scss",
+    "./src/patternfly/base/tokens/glass.scss",
+    "./src/patternfly/base/tokens/high-contrast.scss",
+    "./src/patternfly/base/tokens/compact.scss",
+    "./src/patternfly/base/tokens/spacious.scss",
     "./scripts/template/**/*.scss",
     "./scripts/gulp/*.scss"
   ],
@@ -48,7 +53,9 @@
         }
       }
     ],
-    "custom-property-pattern": "^pf-(v[56]|t-)-(color|global|chart|[lcud])-.+$",
+    "custom-property-pattern": ["^(pf-(v[56]|t-)-(color|global|chart|[lcud])-|felt-(color|space|border|glyph|font|icon|opacity|effect|layout|motion|easing|text|duration|density)-).+$|^_(?:#\\{\\$[a-z0-9-]+\\}|[a-z0-9]+(?:-[a-z0-9]+)*)(?:_[a-z0-9]+)?(?:-[a-z0-9]+)*-[A-Z][A-Za-z0-9]*$", {
+      "message": "Component tokens must match --_<component>[_<element>][-<modifier>][-<state>]-<Property> (one PascalCase property word)"
+    }],
     "declaration-block-no-redundant-longhand-properties": null,
     "declaration-no-important": true,
     "declaration-property-value-disallowed-list": {
@@ -94,7 +101,7 @@
         "after-dollar-variable"
       ]
     }],
-    "scss/dollar-variable-pattern": ["^pf-v[56]-", {"ignore": "local"}],
+    "scss/dollar-variable-pattern": ["^(pf-v[56]|felt)-", {"ignore": "local"}],
     "scss/double-slash-comment-empty-line-before": ["always", {
       "except": ["first-nested"],
       "ignore": [
@@ -107,14 +114,14 @@
     "scss/no-global-function-names": null,
     "scss/comment-no-loud": true,
     "scss/percent-placeholder-pattern": "^pf-",
-    "selector-class-pattern": "pf-",
+    "selector-class-pattern": "(pf-|felt-)",
     "selector-max-attribute": 2,
     "selector-max-class": 4,
     "selector-max-combinators": 4,
     "selector-max-compound-selectors": 4,
     "selector-max-id": 0,
     "selector-max-type": 2,
-    "selector-nested-pattern": "^(?!.*&[-_])",
+    "selector-nested-pattern": null,
     "selector-no-qualifying-type": true,
     "value-keyword-case": ["lower", { "ignoreKeywords": ["Helvetica", "Arial", "Courier"] }]
   }

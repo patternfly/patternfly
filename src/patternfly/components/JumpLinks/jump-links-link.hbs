@@ -2,7 +2,7 @@
   {{#if jump-links-link--attribute}}
     {{{jump-links-link--attribute}}}
   {{/if}}>
-  {{#> button button--IsAnchor="true" button--url=(concat '#' jump-links-link--target ) button--IsLink=true}}
+  {{#> button button--IsAnchor="true" button--url=(concat '#' jump-links-link--target )}}
     {{> @partial-block}}
   {{/button}}
 </span>

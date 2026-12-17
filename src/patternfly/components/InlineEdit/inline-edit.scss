@@ -54,11 +54,11 @@
 }
 
 // Valid icon action button
-.#{$inline-edit}__action.pf-m-valid .#{$button}.pf-m-plain {
-  --#{$button}--m-plain--Color: var(--#{$inline-edit}__action--c-button--m-valid--m-plain--Color);
+.#{$inline-edit}__action.pf-m-valid .#{$button}--ghost {
+  --_#{$button}_icon-ghost-Color: var(--#{$inline-edit}__action--c-button--m-valid--m-plain--Color);
 
-  &:hover {
-    --#{$button}--m-plain--Color: var(--#{$inline-edit}__action--c-button--m-valid--m-plain--hover--Color);
+  &:is(:hover, :focus-visible) {
+    --_#{$button}_icon-hover-Color: var(--#{$inline-edit}__action--c-button--m-valid--m-plain--hover--Color);
   }
 }
 
@@ -102,8 +102,8 @@
 
 // offset button by top padding
 .#{$inline-edit}__label + .#{$inline-edit}__action.pf-m-enable > .#{$button} {
-  margin-block-start: calc(var(--#{$button}--PaddingBlockStart) * -1);
-  margin-block-end: calc(var(--#{$button}--PaddingBlockEnd) * -1);
+  margin-block-start: calc(var(--_#{$button}-PaddingBlockStart, var(--felt-density-space-interactive-vertical, var(--felt-space-interactive-vertical))) * -1);
+  margin-block-end: calc(var(--_#{$button}-PaddingBlockEnd, var(--felt-density-space-interactive-vertical, var(--felt-space-interactive-vertical))) * -1);
 }
 
 .#{$inline-edit}__label.pf-m-bold {

@@ -289,7 +289,7 @@
   }
 }
 
-.#{$data-list}__item-draggable-button.#{$button}.pf-m-plain {
+.#{$data-list}__item-draggable-button.#{$button}.felt-c-button--ghost {
   display: flex;
   flex-direction: column; // fixes safari alignment
   justify-content: start;

@@ -41,6 +41,8 @@
     "build:docs": "gulp buildWebpack",
     "build:pficons": "gulp pfIcons",
     "build:pficonfont": "gulp pfIconFont",
+    "sync-felt-tokens": "node scripts/sync-felt-tokens.mjs",
+    "check-felt-tokens": "node scripts/sync-felt-tokens.mjs --check",
     "clean": "gulp clean",
     "superclean": "npm install && npm run clean && git clean -dfx",
     "dev": "gulp develop",

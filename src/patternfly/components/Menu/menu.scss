@@ -21,7 +21,7 @@
   --#{$menu}--icon--disabled--Color: var(--pf-t--global--icon--color--disabled);
   --#{$menu}--TransitionDuration: 0s;
   --#{$menu}--TransitionTimingFunction: var(--pf-t--global--motion--timing-function--default);
-  
+
   @media (prefers-reduced-motion: no-preference) {
     --#{$menu}--TransitionDuration: var(--pf-t--global--motion--duration--fade--default);
   }
@@ -146,7 +146,7 @@
   --#{$menu}--m-drilldown__content--TransitionDuration--height: var(--pf-t--global--motion--duration--slide-in--default);
   --#{$menu}--m-drilldown__content--TransitionDuration--transform: var(--pf-t--global--motion--duration--slide-in--default);
   --#{$menu}--m-drilldown__content--Transition: height var(--#{$menu}--m-drilldown__content--TransitionDuration--height);
-  
+
   @media (prefers-reduced-motion: no-preference) {
     --#{$menu}--m-drilldown__content--Transition: transform var(--#{$menu}--m-drilldown__content--TransitionDuration--transform), height var(--#{$menu}--m-drilldown__content--TransitionDuration--height);
   }
@@ -163,7 +163,7 @@
   // * Menu drilldown list
   --#{$menu}--m-drilldown__list--TransitionDuration--transform: 0s;
   --#{$menu}--m-drilldown__list--Transition: transform var(--#{$menu}--m-drilldown__list--TransitionDuration--transform);
-  
+
   @media (prefers-reduced-motion: no-preference) {
     --#{$menu}--m-drilldown__list--TransitionDuration--transform: var(--pf-t--global--motion--duration--slide-in--default);
   }
@@ -251,7 +251,7 @@
   transition-timing-function: var(--#{$menu}--TransitionTimingFunction) !important; // Note that this timing function is overriding the default that Popper is using
   transition-duration: var(--#{$menu}--TransitionDuration) !important; // Note that this duration is overriding whatever value is supplied as a prop to Popper
   // stylelint-enable declaration-no-important
-    
+
   .#{$menu} {
     min-width: 100%;
   }
@@ -660,11 +660,11 @@
 .#{$menu}__item-action {
   &.pf-m-favorited,
   &.pf-m-favorited:hover,
-  &.pf-m-favorited .#{$button}:not(.pf-m-favorited) {
-    --#{$button}--m-plain__icon--Color: var(--#{$menu}__item-action--m-favorited--Color);
-    
+  &.pf-m-favorited .#{$button}:not(.felt-m-favorited) {
+    --_#{$button}_icon-ghost-Color: var(--#{$menu}__item-action--m-favorited--Color);
+
     &:is(:hover, :focus) {
-      --#{$button}--hover__icon--Color: var(--#{$menu}__item-action--m-favorited--Color);
+      --_#{$button}_icon-hover-Color: var(--#{$menu}__item-action--m-favorited--Color);
     }
   }
 }

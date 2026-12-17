@@ -24,7 +24,7 @@ section: components
       {{#> button button--IsPrimary=true}}
         Overwrite
       {{/button}}
-      {{#> button button--IsLink=true}}
+      {{#> button}}
         Save a copy
       {{/button}}
     {{/modal-box-footer}}
@@ -62,7 +62,7 @@ section: components
       {{#> button button--IsPrimary=true}}
         Overwrite
       {{/button}}
-      {{#> button button--IsLink=true}}
+      {{#> button}}
         Save a copy
       {{/button}}
     {{/modal-box-footer}}
@@ -90,7 +90,7 @@ section: components
       {{#> button button--IsPrimary=true}}
         Save
       {{/button}}
-      {{#> button button--IsLink=true}}
+      {{#> button}}
         Cancel
       {{/button}}
     {{/modal-box-footer}}
@@ -118,7 +118,7 @@ section: components
       {{#> button button--IsPrimary=true}}
         Save
       {{/button}}
-      {{#> button button--IsLink=true}}
+      {{#> button}}
         Cancel
       {{/button}}
     {{/modal-box-footer}}
@@ -146,7 +146,7 @@ section: components
       {{#> button button--IsPrimary=true}}
         Save
       {{/button}}
-      {{#> button button--IsLink=true}}
+      {{#> button}}
         Cancel
       {{/button}}
     {{/modal-box-footer}}
@@ -210,7 +210,7 @@ section: components
       {{#> button button--IsPrimary=true button--attribute=(concat 'form="' form--id '"')}}
         Create
       {{/button}}
-      {{#> button button--IsLink=true}}
+      {{#> button}}
         Cancel
       {{/button}}
     {{/modal-box-footer}}

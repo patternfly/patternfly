@@ -1,11 +1,11 @@
 {{#if inline-edit-action-save--IsIcon}}
   {{#if inline-edit-action-save--IsInvalid}}
     {{#> inline-edit-action}}
-      {{> button button--IsPlain=true button--IsDisabled=true button--attribute='aria-label="Save edits"' button--IsIcon=true button--icon="check"}}
+      {{> button button--IsGhost=true button--IsDisabled=true button--attribute='aria-label="Save edits"' button--IsIcon=true button--icon="check"}}
     {{/inline-edit-action}}
   {{else}}
     {{#> inline-edit-action inline-edit-action--modifier="pf-m-valid"}}
-      {{> button button--IsPlain=true button--attribute='aria-label="Save edits"' button--IsIcon=true button--icon="check"}}
+      {{> button button--IsGhost=true button--attribute='aria-label="Save edits"' button--IsIcon=true button--icon="check"}}
     {{/inline-edit-action}}
   {{/if}}
 {{else}}

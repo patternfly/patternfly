@@ -1,38 +1,36 @@
-<{{#if button--type}}{{button--type}}{{else if button--IsSpan}}span{{else if button--IsAnchor}}a{{else}}button{{/if}} class="{{pfv}}button
+<{{#if button--type}}{{button--type}}{{else if button--IsSpan}}span{{else if button--IsAnchor}}a{{else}}button{{/if}} class="{{feltv}}button
   {{setModifiers
-    button--IsPrimary='pf-m-primary'
-    button--IsSecondary='pf-m-secondary'
-    button--IsTertiary='pf-m-tertiary'
-    button--IsWarning='pf-m-warning'
-    button--IsDanger='pf-m-danger'
-    button--IsLink='pf-m-link'
-    button--IsPlain='pf-m-plain'
-    button--IsActive='pf-m-active'
-    button--IsInline='pf-m-inline'
-    button--IsControl='pf-m-control'
-    button--IsProgress='pf-m-progress'
-    button--IsInProgress='pf-m-in-progress'
-    button--IsAriaDisabled='pf-m-aria-disabled'
-    button--HasNoPadding='pf-m-no-padding'
-    button--IsSmall='pf-m-small'
-    button--IsClicked='pf-m-clicked'
-    button--IsStateful='pf-m-stateful'
-    button--IsRead='pf-m-read'
-    button--IsUnread='pf-m-unread'
-    button--IsAttention='pf-m-attention'
-    button--IsFavorite='pf-m-favorite'
-    button--IsFavorited='pf-m-favorited'
-    button--IsDisplayLg='pf-m-display-lg'
-    button--IsBlock='pf-m-block'
-    button--IsSettings='pf-m-settings'
-    button--IsHamburger='pf-m-hamburger'
-    button--IsCircle='pf-m-circle'
-    button--IsDocked='pf-m-docked'
+    button--IsPrimary=(concat (feltv) 'button--primary')
+    button--IsSecondary=(concat (feltv) 'button--secondary')
+    button--IsTertiary=(concat (feltv) 'button--tertiary')
+    button--IsWarning=(concat (feltv) 'button--warning')
+    button--IsDanger=(concat (feltv) 'button--danger')
+    button--IsGhost=(concat (feltv) 'button--ghost')
+    button--IsActive=(concat (feltv 'unset-prefix') 'm-active')
+    button--IsInline=(concat (feltv) 'button--inline')
+    button--IsControl=(concat (feltv) 'button--control')
+    button--IsProgress=(concat (feltv) 'button--progress')
+    button--IsInProgress=(concat (feltv 'unset-prefix') 'm-in-progress')
+    button--IsAriaDisabled=(concat (feltv 'unset-prefix') 'm-aria-disabled')
+    button--HasNoPadding=(concat (feltv) 'button--no-padding')
+    button--IsSmall=(concat (feltv) 'button--small')
+    button--IsLarge=(concat (feltv) 'button--large')
+    button--IsClicked=(concat (feltv 'unset-prefix') 'm-clicked')
+    button--IsStateful=(concat (feltv) 'button--stateful')
+    button--IsRead=(concat (feltv 'unset-prefix') 'm-read')
+    button--IsUnread=(concat (feltv 'unset-prefix') 'm-unread')
+    button--IsAttention=(concat (feltv) 'button--attention')
+    button--IsFavorite=(concat (feltv) 'button--favorite')
+    button--IsFavorited=(concat (feltv 'unset-prefix') 'm-favorited')
+    button--IsBlock=(concat (feltv) 'button--block')
+    button--IsSettings=(concat (feltv) 'button--settings')
+    button--IsHamburger=(concat (feltv) 'button--hamburger')
+    button--IsDocked=(concat (feltv) 'button--docked')
     button--modifier=button--modifier
   }}
   {{#if button--IsDisabled}}
     {{#if (concat button--type button--IsSpan button--IsAnchor)}}
-      pf-m-disabled
+      felt-m-disabled
     {{/if}}
   {{/if}}"
   {{{ternary  button--id (concat 'id="' button--id '"') null}}}

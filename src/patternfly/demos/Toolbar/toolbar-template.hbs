@@ -25,7 +25,7 @@ Options: [
       {{!-- expand all --}}
       {{#if toolbar-template--HasExpandAll}}
         {{#> toolbar-item toolbar-item--modifier="pf-m-expand-all"}}
-          {{> button button--IsPlain=true button--IsIcon=true button--icon-template="toolbar-expand-all-icon" button--aria-label="Expand all rows"}}
+          {{> button button--IsGhost=true button--IsIcon=true button--icon-template="toolbar-expand-all-icon" button--aria-label="Expand all rows"}}
         {{/toolbar-item}}
       {{/if}}
 
@@ -42,7 +42,7 @@ Options: [
       {{!-- sort --}}
       {{#if toolbar-template--HasSortButton}}
         {{#> toolbar-item}}
-          {{#> button button--IsPlain=true button--IsIcon=true button--aria-label="Sort"}}
+          {{#> button button--IsGhost=true button--IsIcon=true button--aria-label="Sort"}}
             {{#> icon shouldMirrorRTL=true}}
               {{#> icon-content}}
                 {{feltIcon "sort-amount-down"}}
@@ -106,13 +106,13 @@ Options: [
       {{#if toolbar-template--HasIconButtonGroup}}
         {{#> toolbar-group toolbar-group--IsActionGroupPlain=true}}
           {{#> toolbar-item}}
-            {{> button button--IsPlain=true button--IsIcon=true button--icon="edit" button--aria-label="Edit"}}
+            {{> button button--IsGhost=true button--IsIcon=true button--icon="edit" button--aria-label="Edit"}}
           {{/toolbar-item}}
           {{#> toolbar-item}}
-            {{> button button--IsPlain=true button--IsIcon=true button--icon="clone" button--aria-label="Clone"}}
+            {{> button button--IsGhost=true button--IsIcon=true button--icon="clone" button--aria-label="Clone"}}
           {{/toolbar-item}}
           {{#> toolbar-item}}
-            {{> button button--IsPlain=true button--IsIcon=true button--icon="sync" button--aria-label="Sync"}}
+            {{> button button--IsGhost=true button--IsIcon=true button--icon="sync" button--aria-label="Sync"}}
           {{/toolbar-item}}
         {{/toolbar-group}}
       {{/if}}
@@ -121,10 +121,10 @@ Options: [
       {{#if toolbar-template--HasViewToggle}}
         {{#> toolbar-group toolbar-group--IsActionGroupPlain=true toolbar-group--modifier="pf-m-align-end"}}
           {{#> toolbar-item}}
-            {{> button button--IsPlain=true button--IsIcon=true button--icon="th" button--aria-label="Grid view"}}
+            {{> button button--IsGhost=true button--IsIcon=true button--icon="th" button--aria-label="Grid view"}}
           {{/toolbar-item}}
           {{#> toolbar-item}}
-            {{> button button--IsPlain=true button--IsIcon=true button--icon="list-ul" button--aria-label="List view"}}
+            {{> button button--IsGhost=true button--IsIcon=true button--icon="list-ul" button--aria-label="List view"}}
           {{/toolbar-item}}
         {{/toolbar-group}}
       {{/if}}

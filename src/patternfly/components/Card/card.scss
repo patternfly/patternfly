@@ -217,13 +217,13 @@
   }
   // stylelint-enable selector-max-class
 
-  
+
   @at-root .#{$card}__actions:has(> .#{$card}__selectable-actions input.#{$pf-prefix}screen-reader), // targets "card as tile", which are selectable cards with inputs
   &:has(.#{$card}__selectable-actions input.#{$pf-prefix}screen-reader) {
     --#{$card}--BackgroundColor: var(--#{$card}--m-as-tile--BackgroundColor);
     --#{$card}--BorderColor: var(--#{$card}--m-as-tile--BorderColor);
   }
-  
+
   // when the whole card is clickable and the card actions are invisible, remove the padding/margin so it doesn't take up space
   &.pf-m-clickable:not(.pf-m-selectable) {
     --#{$card}__actions--PaddingInlineStart: 0;
@@ -273,13 +273,13 @@
     --#{$card}--BackgroundColor: var(--#{$card}--m-plain--BackgroundColor);
 
     backdrop-filter: none;
-    
+
     // A clickable/selectable plain card should behave like a non-plain card in every way except the background color
     &.pf-m-selectable,
     &.pf-m-clickable {
       --#{$card}--BorderColor: var(--#{$card}--m-selectable--BorderColor);
       --#{$card}--BorderWidth: var(--#{$card}--m-selectable--BorderWidth);
-      
+
       &.pf-m-current {
         --#{$card}--BorderColor: var(--#{$card}--m-selectable--m-clickable--m-current--BorderColor);
         --#{$card}--BorderWidth: var(--#{$card}--m-selectable--m-clickable--m-current--BorderWidth);
@@ -492,8 +492,8 @@
   }
 
   // Normal disabled button color won't show on the disabled card
-  .#{$button}.pf-m-inline:disabled {
-    --#{$button}--disabled--Color: var(--#{$card}--c-button--disabled--Color);
+  .#{$button}--inline:disabled {
+    --_#{$button}-disabled-Color: var(--#{$card}--c-button--disabled--Color);
   }
 }
 

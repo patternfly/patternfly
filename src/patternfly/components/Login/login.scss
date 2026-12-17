@@ -249,7 +249,7 @@
 
 .#{$login}__main-footer-links-item {
   .#{$button}{
-    --#{$button}--FontSize: var(--#{$login}__main-footer-links-item--c-button--FontSize);
+    --_#{$button}-FontSize: var(--#{$login}__main-footer-links-item--c-button--FontSize);
   }
 }
 

@@ -81,7 +81,7 @@ import './Card.css'
               </li>
             {{/list}}
           {{/l-flex}}
-          {{#> button button--IsAnchor=true button--IsLink=true button--IsInline=true button-icon--IsEnd=true button--icon="arrow-right" button--url="#"}}
+          {{#> button button--IsAnchor=true button--IsInline=true button-icon--IsEnd=true button--icon="arrow-right" button--url="#"}}
             View all set up cluster steps {{! TODO - fix the icon in this button in RTL}}
           {{/button}}
         {{/l-flex}}
@@ -98,7 +98,7 @@ import './Card.css'
               </li>
             {{/list}}
           {{/l-flex}}
-         {{#> button button--IsAnchor=true button--IsLink=true button--IsInline=true button-icon--IsEnd=true button--icon="arrow-right" button--url="#"}}
+         {{#> button button--IsAnchor=true button--IsInline=true button-icon--IsEnd=true button--icon="arrow-right" button--url="#"}}
             View all guided tours {{! TODO - fix the icon in this button in RTL}}
           {{/button}}
         {{/l-flex}}
@@ -118,7 +118,7 @@ import './Card.css'
               </li>
             {{/list}}
           {{/l-flex}}
-          {{#> button button--IsAnchor=true button--IsLink=true button--IsInline=true button-icon--IsEnd=true button--icon="arrow-right" button--url="#"}}
+          {{#> button button--IsAnchor=true button--IsInline=true button-icon--IsEnd=true button--icon="arrow-right" button--url="#"}}
             View all quick starts {{! TODO - fix the icon in this button in RTL}}
           {{/button}}
         {{/l-flex}}
@@ -138,7 +138,7 @@ import './Card.css'
               </li>
             {{/list}}
           {{/l-flex}}
-          {{#> button button--IsAnchor=true button--IsLink=true button--IsInline=true button-icon--IsEnd=true button--icon="arrow-right" button--url="#"}}
+          {{#> button button--IsAnchor=true button--IsInline=true button-icon--IsEnd=true button--icon="arrow-right" button--url="#"}}
             View all learning resources {{! TODO - fix the icon in this button in RTL}}
           {{/button}}
         {{/l-flex}}
@@ -547,7 +547,7 @@ import './Card.css'
   {{/card-body}}
   {{#> card-body}}
     {{#> tab-content tab-content--IsActive="true" tab-content--attribute=(concat 'id="' primary-detail-template--id '-tab1-panel"')}}
-      {{#> description-list 
+      {{#> description-list
       description-list--aria-label="Status" description-list--modifier="pf-m-horizontal pf-m-2-col-on-lg"}}
         {{#> description-list-group}}
           {{#> description-list-term}}

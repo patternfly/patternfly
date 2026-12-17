@@ -7,6 +7,7 @@ $pf-global--version: 'v#{$version-root}-' !default;
 
 // Namespace prefix and version
 $pf-prefix: #{$pf-global--namespace} + #{$pf-global--version} !default;
+$felt-prefix: 'felt-' !default;
 
 // Global variable, namespace prefix and version
 $pf-global: #{$pf-prefix} + 'global' !default;

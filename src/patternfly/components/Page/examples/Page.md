@@ -252,7 +252,7 @@ import './Page.css'
         {{/masthead-brand}}
       {{/masthead-main}}
       {{#> masthead-content}}
-        {{> button button--IsPlain=true button--IsIcon=true button--icon="comment-alt" button--aria-label="Chat"}}
+        {{> button button--IsGhost=true button--IsIcon=true button--icon="comment-alt" button--aria-label="Chat"}}
       {{/masthead-content}}
     {{/masthead}}
   {{/page-dock}}

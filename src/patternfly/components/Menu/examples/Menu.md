@@ -872,7 +872,7 @@ import './Menu.css'
     {{> menu--long-list}}
   {{/menu-content}}
   {{#> menu-footer}}
-    {{#> button button--IsLink=true button--IsInline=true}}
+    {{#> button button--IsInline=true}}
       Footer
     {{/button}}
   {{/menu-footer}}
@@ -892,7 +892,7 @@ import './Menu.css'
     {{> menu--long-list}}
   {{/menu-content}}
   {{#> menu-footer}}
-    {{#> button button--IsLink=true button--IsInline=true}}
+    {{#> button button--IsInline=true}}
       Footer
     {{/button}}
   {{/menu-footer}}
@@ -1562,7 +1562,7 @@ import './Menu.css'
   {{/menu-content}}
   {{> divider}}
   {{#> menu-footer}}
-    {{#> button button--IsLink=true button--IsInline=true}}
+    {{#> button button--IsInline=true}}
       Action
     {{/button}}
   {{/menu-footer}}
@@ -1629,7 +1629,7 @@ import './Menu.css'
   {{/menu-content}}
   {{> divider}}
   {{#> menu-footer}}
-    {{#> button button--IsLink=true button--IsInline=true}}
+    {{#> button button--IsInline=true}}
       Footer
     {{/button}}
   {{/menu-footer}}
@@ -1649,7 +1649,7 @@ import './Menu.css'
     {{> menu--long-list}}
   {{/menu-content}}
   {{#> menu-footer}}
-    {{#> button button--IsLink=true button--IsInline=true}}
+    {{#> button button--IsInline=true}}
       Footer
     {{/button}}
   {{/menu-footer}}

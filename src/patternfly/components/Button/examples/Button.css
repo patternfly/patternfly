@@ -1,8 +1,8 @@
-.ws-core-c-button .pf-v6-c-button {
+.ws-core-c-button .felt-c-button {
   margin-inline-end: var(--pf-t--global--spacer--sm);
   margin-block-end: var(--pf-t--global--spacer--sm);
 }
 
-#ws-core-c-button-plain-with-no-padding .pf-v6-c-button {
+#ws-core-c-button-ghost-with-no-padding .felt-c-button {
   margin: 0;
 }

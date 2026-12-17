@@ -122,13 +122,13 @@ The overflow menu relies on groups (`.pf-v6-c-overflow-menu__group`) and items (
     {{/overflow-menu-group}}
     {{#> overflow-menu-group overflow-menu-group--modifier="pf-m-icon-button-group"}}
       {{#> overflow-menu-item}}
-        {{> button button--IsPlain=true button--icon="align-left" button--IsIcon=true button--attribute='aria-label="Align left"'}}
+        {{> button button--IsGhost=true button--icon="align-left" button--IsIcon=true button--attribute='aria-label="Align left"'}}
       {{/overflow-menu-item}}
       {{#> overflow-menu-item}}
-        {{> button button--IsPlain=true button--icon="align-center" button--IsIcon=true button--attribute='aria-label="Align center"'}}
+        {{> button button--IsGhost=true button--icon="align-center" button--IsIcon=true button--attribute='aria-label="Align center"'}}
       {{/overflow-menu-item}}
       {{#> overflow-menu-item}}
-        {{> button button--IsPlain=true button--icon="align-right" button--IsIcon=true button--attribute='aria-label="Align right"'}}
+        {{> button button--IsGhost=true button--icon="align-right" button--IsIcon=true button--attribute='aria-label="Align right"'}}
       {{/overflow-menu-item}}
     {{/overflow-menu-group}}
   {{/overflow-menu-content}}
@@ -177,13 +177,13 @@ The action group consists of a primary and secondary action. Any additional acti
     {{/overflow-menu-group}}
     {{#> overflow-menu-group overflow-menu-group--modifier="pf-m-icon-button-group"}}
       {{#> overflow-menu-item}}
-        {{> button button--IsPlain=true button--icon="align-left" button--IsIcon=true button--attribute='aria-label="Align left"'}}
+        {{> button button--IsGhost=true button--icon="align-left" button--IsIcon=true button--attribute='aria-label="Align left"'}}
       {{/overflow-menu-item}}
       {{#> overflow-menu-item}}
-        {{> button button--IsPlain=true button--icon="align-center" button--IsIcon=true button--attribute='aria-label="Align center"'}}
+        {{> button button--IsGhost=true button--icon="align-center" button--IsIcon=true button--attribute='aria-label="Align center"'}}
       {{/overflow-menu-item}}
       {{#> overflow-menu-item}}
-        {{> button button--IsPlain=true button--icon="align-right" button--IsIcon=true button--attribute='aria-label="Align right"'}}
+        {{> button button--IsGhost=true button--icon="align-right" button--IsIcon=true button--attribute='aria-label="Align right"'}}
       {{/overflow-menu-item}}
     {{/overflow-menu-group}}
   {{/overflow-menu-content}}

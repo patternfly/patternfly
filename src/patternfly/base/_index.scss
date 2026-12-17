@@ -1,5 +1,6 @@
 // @use '../sass-utilities' as *;
 
+@forward './felt-tokens';
 @forward './reset';
 @forward './normalize';
 @forward './patternfly-common';
