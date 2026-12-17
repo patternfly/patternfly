@@ -4169,9 +4169,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@patternfly/documentation-framework@npm:6.55.4":
-  version: 6.55.4
-  resolution: "@patternfly/documentation-framework@npm:6.55.4"
+"@patternfly/documentation-framework@npm:6.56.0":
+  version: 6.56.0
+  resolution: "@patternfly/documentation-framework@npm:6.56.0"
   dependencies:
     "@babel/core": "npm:^7.29.6"
     "@babel/preset-env": "npm:7.29.0"
@@ -4238,7 +4238,7 @@ __metadata:
     react-dom: ^17.0.0 || ^18.0.0
   bin:
     pf-docs-framework: scripts/cli/cli.js
-  checksum: 10c0/218bd1d1eca36b00442b81de5ff672d0a399355ad3bd38bf96b264b1b3da117b722322d591d225a4c0178dddbb83d1f4f277e37f1cd507ae092b078982fe21a8
+  checksum: 10c0/fdb29f19936dd3a06529877a45cd5200380e94e2694ca23dcfd5e317a6689d93d97297e20bb2ad790bd1e7cdcc53d43dcc613d27f9696bc5365645e16faaaa14
   languageName: node
   linkType: hard
 
@@ -4290,7 +4290,7 @@ __metadata:
     "@commitlint/config-conventional": "npm:^19.1.0"
     "@fortawesome/fontawesome": "npm:^1.1.8"
     "@octokit/rest": "npm:^20.1.0"
-    "@patternfly/documentation-framework": "npm:6.55.4"
+    "@patternfly/documentation-framework": "npm:6.56.0"
     "@patternfly/patternfly-a11y": "npm:5.2.3"
     "@patternfly/react-code-editor": "npm:6.7.0"
     "@patternfly/react-core": "npm:6.7.0"
