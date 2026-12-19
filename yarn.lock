@@ -4336,7 +4336,7 @@ __metadata:
     remark-stringify: "npm:^11.0.0"
     resemblejs: "npm:^5.0.0"
     rimraf: "npm:^6.0.1"
-    sass: "npm:^1.74.1"
+    sass: "npm:^2.0.0"
     semantic-release: "npm:25.0.9"
     stylelint: "npm:^18.0.0"
     stylelint-browser-compat: "npm:1.0.0-beta.180"
@@ -20638,9 +20638,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"sass@npm:^1.74.1":
-  version: 1.109.0
-  resolution: "sass@npm:1.109.0"
+"sass@npm:^2.0.0":
+  version: 2.2.0
+  resolution: "sass@npm:2.2.0"
   dependencies:
     "@parcel/watcher": "npm:^2.4.1"
     chokidar: "npm:^5.0.0"
@@ -20651,7 +20651,7 @@ __metadata:
       optional: true
   bin:
     sass: sass.js
-  checksum: 10c0/0f646137f6c0055633e823c2546dac0c7fc8cf0d5010ad60c814b48b94eb46a983c252c56116bec0c3a76a96a5534e95c93e56e49ab0deeda28eee1660c43dd6
+  checksum: 10c0/9dadb5584bf253da46ef358ead1ca9bdf7504dc01bb84d310c1091796a126908a44bf6e13a4fb0dc35a9cd520b786d30371a5b58c0a61ca4b53ef76a3bdd8403
   languageName: node
   linkType: hard
 
